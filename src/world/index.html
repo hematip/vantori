@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vantori World — Good days. Your way.</title>
-  <meta name="description" content="Step into Vantori World. Everyday stories, shared plans and Goods to take along. Find your kind of day and make every sip count.">
+  <meta name="description" content="Step into Vantori World. Everyday stories and shared plans. Find your kind of day and make every sip count.">
   <meta name="theme-color" content="#00285b">
   <link rel="icon" href="../assets/logo-navy.png">
   <link rel="preload" href="../assets/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,21 +15,21 @@
   <link rel="stylesheet" href="world.css">
   <link rel="stylesheet" href="cinema.css?v=vitamin-2d-banner-20261014">
   <link rel="stylesheet" href="life-explorer.css">
-  <link rel="stylesheet" href="../components/site-header.css">
-  <script src="../assets/gsap.min.js" defer></script>
+  <link rel="stylesheet" href="../components/site-header.css?v=goods-1">
+  <script src="../components/goods.js" defer></script><script src="../assets/gsap.min.js" defer></script>
   <script src="../assets/ScrollTrigger.min.js" defer></script>
   <script src="../assets/lenis.min.js" defer></script>
   <script src="../components/site-header.js" defer></script>
   <script src="life-explorer.js" defer></script>
-  <script src="world.js?v=vitamin-2d-banner-20261014" defer></script>
+  <script src="world.js?v=goods-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="top" data-site-header>
     <a class="brand" href="../" aria-label="Vantori home"><img src="../assets/logo-navy.png" alt="Vantori" width="1979" height="958"></a>
-    <nav class="main-nav" aria-label="Main navigation"><a href="../">Home</a><a href="../drinks/">Drinks</a><a href="./" aria-current="page">Vantori World</a><a href="../#story">Our story</a></nav>
+    <nav class="main-nav" aria-label="Main navigation"><a href="../">Home</a><a href="../drinks/">Drinks</a><a href="./" aria-current="page">Vantori World</a></nav>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="compact-nav" aria-label="Open menu">Menu <span aria-hidden="true">+</span></button>
-    <nav id="compact-nav" class="compact-nav" aria-label="Compact navigation" hidden><a href="../">Home</a><a href="../drinks/">Drinks</a><a href="./" aria-current="page">Vantori World</a><a href="../#story">Our story</a><div class="compact-world" aria-label="World chapters"><a href="#life">Life</a><a href="#activities">Activities</a><a href="#goods">Goods</a><a href="#join">Join in</a></div></nav>
+    <nav id="compact-nav" class="compact-nav" aria-label="Compact navigation" hidden><a href="../">Home</a><a href="../drinks/">Drinks</a><a href="./" aria-current="page">Vantori World</a><div class="compact-world" aria-label="World chapters"><a href="#life">Life</a><a href="#activities">Activities</a><a href="#goods">Goods</a><a href="#join">Join in</a></div></nav>
   </header>
   <main id="main" tabindex="-1">
     <section class="world-hero" aria-labelledby="world-title" id="world-index">
@@ -132,9 +132,9 @@
     </div></section>
 
     <section class="faq-section wrap section-space" aria-labelledby="faq-title"><div><p class="eyebrow">A FEW GOOD ANSWERS</p><h2 id="faq-title">BEFORE<br><em>YOU GO.</em></h2></div><div class="faq-list">
-      <details><summary>What is Vantori World?<span aria-hidden="true">+</span></summary><p>The stories, shared plans and everyday things around Vantori. Life is our home for small rituals and fresh ideas. Activities bring people together. Goods let you take a little of the world along.</p></details>
+      <details><summary>What is Vantori World?<span aria-hidden="true">+</span></summary><p>The stories and shared plans around Vantori. Life is our home for small rituals and fresh ideas. Activities bring people together.<span data-goods-only> Goods let you take a little of the world along.</span></p></details>
       <details><summary>Where can I find activity dates?<span aria-hidden="true">+</span></summary><p>Follow <a href="https://www.instagram.com/vantori_me/" target="_blank" rel="noopener">@vantori_me on Instagram</a> for announcements and joining details. If you’d like to bring Vantori into a gathering of your own, <a href="#join">tell us your idea</a>.</p></details>
-      <details><summary>Can I buy Goods here?<span aria-hidden="true">+</span></summary><p>You can explore the edit here. For current availability, colours, prices and ordering details, <a href="mailto:info@vantori.com?subject=Vantori%20Goods%20enquiry">contact our team</a> and tell us which piece caught your eye.</p></details>
+      <details data-goods-only><summary>Can I buy Goods here?<span aria-hidden="true">+</span></summary><p>You can explore the edit here. For current availability, colours, prices and ordering details, <a href="mailto:info@vantori.com?subject=Vantori%20Goods%20enquiry">contact our team</a> and tell us which piece caught your eye.</p></details>
       <details><summary>Where can I find the drinks?<span aria-hidden="true">+</span></summary><p>Explore the <a href="../drinks/">Vantori drinks</a>, then visit <a href="../#find">Find Vantori</a> for retailer and delivery routes in the UAE. Availability varies by location; check with the retailer.</p></details>
       <details><summary>How can I collaborate with Vantori?<span aria-hidden="true">+</span></summary><p>Send your idea to <a href="mailto:info@vantori.com">info@vantori.com</a>. Include the city, the people you’re bringing together and any proposed timing so our team can understand the plan.</p></details>
     </div></section>
@@ -147,7 +147,7 @@
       </div>
     </aside>
   </main>
-  <footer class="site-footer"><div class="wrap"><div class="footer-top"><div class="footer-brand"><a href="../" aria-label="Vantori home"><img src="../assets/logo-white.png" alt="Vantori" width="1979" height="958"></a><p>Tasty Smart Refreshment.</p></div><nav aria-label="Vantori World footer"><span class="eyebrow">THE WORLD</span><a href="#life">Life</a><a href="#activities">Activities</a><a href="#goods">Goods</a><a href="#join">Join in</a></nav><nav aria-label="Vantori footer"><span class="eyebrow">THE DRINKS</span><a href="../drinks/">Explore the range</a><a href="../#find">Find Vantori</a><a href="../#story">Our story</a></nav><div class="footer-contact"><span class="eyebrow">KEEP IN TOUCH</span><a href="https://www.instagram.com/vantori_me/" target="_blank" rel="noopener">Instagram ↗</a><a href="mailto:info@vantori.com">info@vantori.com</a><a href="tel:+97142262384">+971 4 226 2384</a></div></div><div class="footer-bottom"><span>© 2026 Vantori</span><span>UAE distribution: Hashemizadeh Trading Co. LLC</span><a href="#top">Back to top ↑</a></div></div></footer>
+  <footer class="site-footer"><div class="wrap"><div class="footer-top"><div class="footer-brand"><a href="../" aria-label="Vantori home"><img src="../assets/logo-white.png" alt="Vantori" width="1979" height="958"></a><p>Tasty Smart Refreshment.</p></div><nav aria-label="Vantori World footer"><span class="eyebrow">THE WORLD</span><a href="#life">Life</a><a href="#activities">Activities</a><a href="#goods">Goods</a><a href="#join">Join in</a></nav><nav aria-label="Vantori footer"><span class="eyebrow">THE DRINKS</span><a href="../drinks/">Explore the range</a><a href="../#find">Find Vantori</a></nav><div class="footer-contact"><span class="eyebrow">KEEP IN TOUCH</span><a href="https://www.instagram.com/vantori_me/" target="_blank" rel="noopener">Instagram ↗</a><a href="mailto:info@vantori.com">info@vantori.com</a><a href="tel:+97142262384">+971 4 226 2384</a></div></div><div class="footer-bottom"><span>© 2026 Vantori</span><span>UAE distribution: Hashemizadeh Trading Co. LLC</span><a href="#top">Back to top ↑</a></div></div></footer>
   <div class="motion-control"><button class="js-only" id="motion-toggle" type="button" aria-pressed="false">Reduce page motion</button></div>
 </body>
 </html>

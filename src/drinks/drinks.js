@@ -12,7 +12,7 @@
   const colours=['#fff1c8','#e8f2fc','#f4f5c9','#e0f0eb','#eaf3f8'];
   const control=document.querySelector('.motion-toggle');
   let context=null,lenis=null,ticker=null,scene=null,timeline=null,selectionTimes=[],changeTimes=[],active=0;
-  let layoutWidth=innerWidth,layoutHeight=innerHeight,wasMobile=innerWidth<768;
+  let layoutWidth=innerWidth,layoutHeight=innerHeight;
   const offset=()=>document.querySelector('.site-header').offsetHeight+24;
   root.classList.add('drinks-ready');
 
@@ -21,7 +21,7 @@
     features.forEach((feature,i)=>{
       feature.classList.toggle('is-active',i===index);
       feature.setAttribute('aria-hidden',String(i!==index));feature.inert=i!==index;
-      if(innerWidth<768&&previous!==index&&i!==index)feature.querySelector('.hero-specification').open=false;
+      if(previous!==index&&i===index)feature.querySelector('.hero-spec-body').scrollTop=0;
     });
     objects.forEach((object,i)=>{object.classList.toggle('is-active',i===index);if(i===index)object.setAttribute('aria-current','true');else object.removeAttribute('aria-current');});
     steps.forEach((step,i)=>{if(i===index)step.setAttribute('aria-current','true');else step.removeAttribute('aria-current');});
@@ -68,15 +68,6 @@
   });
   const alignHash=()=>{let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}const target=document.getElementById(id);if(target)toDestination(target,false);};
   addEventListener('popstate',alignHash);addEventListener('hashchange',alignHash);
-  features.forEach(feature=>feature.querySelector('.hero-specification').addEventListener('toggle',()=>{
-    if(innerWidth<768&&feature.querySelector('.hero-specification').open&&!feature.inert)selectProduct(features.indexOf(feature),false);
-    if(innerWidth<768&&features[active].querySelector('.hero-specification').open)lenis?.stop();else lenis?.start();
-  }));
-  document.addEventListener('keydown',event=>{
-    const detail=features[active].querySelector('.hero-specification');
-    if(event.key==='Escape'&&innerWidth<768&&detail.open){detail.open=false;selectProduct(active,false);detail.querySelector('summary').focus({preventScroll:true});}
-  });
-
   function build(){
     const token=scene&&scrollY>=scene.start&&scrollY<=scene.end?scene.progress:null;
     const selected=active;
@@ -88,8 +79,7 @@
     if(ticker){gsap.ticker.remove(ticker);ticker=null;}
     lenis?.off('scroll',window.ScrollTrigger?.update);lenis?.destroy();lenis=null;
     const mobile=innerWidth<768;
-    if(mobile!==wasMobile||!stage.dataset.product)features.forEach(feature=>{feature.querySelector('.hero-specification').open=!mobile;});
-    wasMobile=mobile;
+
     const staticMode=reduce()||innerHeight<600;
     root.classList.toggle('motion-reduced',staticMode);
     hero.querySelector('.hero-hint-text').textContent=staticMode?'CHOOSE A DRINK TO EXPLORE':'SCROLL TO FIND YOUR KIND OF COLD';

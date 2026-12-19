@@ -146,26 +146,30 @@
         const track = stage.querySelector('.cinema-track');
         const images = [...stage.querySelectorAll('.scene-image img')];
         const count = stage.querySelector('.cinema-count');
+        const hasGoods = !!track.querySelector('.scene-goods');
+        const initialCount = count.textContent;
         const progressRule = stage.querySelector('.cinema-progress span');
         root.classList.add('cinema-live');
-        restoreScene = () => {root.classList.remove('cinema-live'); count.textContent='01 — 03';};
+        restoreScene = () => {root.classList.remove('cinema-live'); count.textContent=initialCount;};
         cinemaTimeline = gsap.timeline({onUpdate:function(){
           const p = this.progress();
-          count.textContent = `${p < .34 ? '01' : p < .72 ? '02' : '03'} — 03`;
-        },scrollTrigger:{id:'world-cinema',trigger:stage,start:()=>`top ${document.querySelector('.site-header').offsetHeight}`,end:()=>`+=${Math.round(innerHeight * (desktop ? 2.4 : 1.9))}`,pin:true,scrub:.45,invalidateOnRefresh:true,onUpdate:self=>{
+          count.textContent = !hasGoods ? (p < .46 ? "01 — 02" : "02 — 02") : `${p < .34 ? '01' : p < .72 ? '02' : '03'} — 03`;
+        },scrollTrigger:{id:'world-cinema',trigger:stage,start:()=>`top ${document.querySelector('.site-header').offsetHeight}`,end:()=>`+=${Math.round(innerHeight * (desktop ? 2.4 : 1.9) * (hasGoods ? 1 : .55))}`,pin:true,scrub:.45,invalidateOnRefresh:true,onUpdate:self=>{
           if (restoring) return;
           if (self.isActive) sceneCheckpoint={active:true,progress:self.progress};
           else if(window.scrollY < self.start-2 || window.scrollY > self.end+2) sceneCheckpoint=null;
         }}});
         cinemaTimeline.addLabel('life',0).to({}, {duration:.35})
           .to(track,{x:()=>-stage.clientWidth,duration:.85,ease:'none'})
-          .addLabel('activities').to({}, {duration:.5})
+          .addLabel('activities').to({}, {duration:.5});
+        if (hasGoods) cinemaTimeline
           .to(track,{x:()=>-stage.clientWidth*2,duration:.85,ease:'none'})
-          .addLabel('goods').to({}, {duration:.65}).addLabel('handoff');
-        cinemaTimeline.fromTo(progressRule,{scaleX:0},{scaleX:1,duration:3.2,ease:'none'},0);
+          .addLabel('goods').to({}, {duration:.65});
+        cinemaTimeline.addLabel('handoff');
+        cinemaTimeline.fromTo(progressRule,{scaleX:0},{scaleX:1,duration:cinemaTimeline.duration(),ease:'none'},0);
         cinemaTimeline.fromTo(images[0],{xPercent:0},{xPercent:8,duration:1.2,ease:'none'},0);
-        cinemaTimeline.fromTo(images[1],{xPercent:-6},{xPercent:6,duration:2.2,ease:'none'},.35);
-        cinemaTimeline.fromTo(images[2],{xPercent:-8},{xPercent:0,duration:1.5,ease:'none'},1.7);
+        cinemaTimeline.fromTo(images[1],{xPercent:-6},{xPercent:6,duration:hasGoods ? 2.2 : 1.35,ease:'none'},.35);
+        if (hasGoods) cinemaTimeline.fromTo(images[2],{xPercent:-8},{xPercent:0,duration:1.5,ease:'none'},1.7);
         activeTrigger = cinemaTimeline.scrollTrigger;
       }
       if (!reduce) {

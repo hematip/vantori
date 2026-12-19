@@ -3,7 +3,7 @@
  if(!window.gsap||!window.ScrollTrigger)return;
  const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
  const disabled=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('text-zoom');
- const roots=()=>$$('#hero-title,.hero-photo-caption,#intro-title,#drinks-title,.product-copy h3,#prebiotic-title,#ranges-title,.range-information h3,#smart-title,.smart-page h3,#moments-title,.moment-chapter h3,#life-title,#activities-title,#goods-title,#find-title,#questions-title');
+ const roots=()=>$$('#hero-title,.hero-photo-caption,.product-copy h3,#prebiotic-title,#smart-title,.smart-page h3,#moments-title,.moment-chapter h3,#life-title,#activities-title,#goods-title,#find-title,#questions-title');
  const targets=input=>typeof input==='string'?$$(`${input}`):input instanceof Element?[input]:[...(input||[])];
  function wrap(node){
    const mask=document.createElement('span'),word=document.createElement('span');
@@ -100,10 +100,6 @@
    },
    flowing(){
      if(disabled())return;
-     flow('#intro-title','.story-bottom > p',{duration:.78,spread:.20});
-     flow('#drinks-title',null,{duration:.68,spread:.12,x:12});
-     flow('#ranges-title','.visual-heading > p',{duration:.72,spread:.17});
-     $$('.range-information').forEach(el=>flow($('h3',el),$('p',el),{duration:.62,spread:.12,y:80}));
      if(!$('#smart').classList.contains('smart-is-pinned'))flow('#smart-title','.smart-intro > p',{duration:.78,spread:.16});
      flow('#moments-title','.moments-introduction > p',{duration:.72,spread:.18});
      const enhanced=$('#moments').classList.contains('moments-enhanced');

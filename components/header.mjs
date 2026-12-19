@@ -5,9 +5,8 @@ export function header(page) {
   const homeHref = home ? '#top' : '../';
   const worldHref = page === 'world' ? './' : `${base}world/`;
   const drinksHref = page === 'products' ? './' : `${base}drinks/`;
-  const section = id => home ? `#${id}` : `../#${id}`;
   const worldSection = id => page === 'world' ? `#${id}` : `${base}world/#${id}`;
-  const links = `<a href="${homeHref}"${home ? ' aria-current="page"' : ''}>Home</a><a href="${drinksHref}"${page === 'products' ? ' aria-current="page"' : ''}>Drinks</a><a href="${worldHref}"${page === 'world' ? ' aria-current="page"' : ''}>Vantori World</a><a href="${section('story')}">Our story</a>`;
+  const links = `<a href="${homeHref}"${home ? ' aria-current="page"' : ''}>Home</a><a href="${drinksHref}"${page === 'products' ? ' aria-current="page"' : ''}>Drinks</a><a href="${worldHref}"${page === 'world' ? ' aria-current="page"' : ''}>Vantori World</a>`;
   return `<header class="site-header" id="top" data-site-header>
     <a class="brand" href="${homeHref}" aria-label="Vantori home"><img src="${base}assets/logo-navy.png" alt="Vantori" width="1979" height="958"></a>
     <nav class="main-nav" aria-label="Main navigation">${links}</nav>

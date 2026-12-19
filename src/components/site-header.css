@@ -22,3 +22,5 @@
 @media(max-width:900px) and (min-width:768px){.site-header{gap:16px}.site-header .main-nav{gap:20px}}
 @media(max-width:767px){:root{--nav:70px;--header:70px}.site-header{height:70px;gap:12px}.site-header .brand{width:98px}html.header-ready .site-header .main-nav{display:none}html.header-ready .site-header .menu-toggle{display:flex}html:not(.header-ready) .site-header{display:flex;height:auto;min-height:70px;flex-wrap:wrap;padding-block:12px}html:not(.header-ready) .site-header .main-nav{display:flex;flex-wrap:wrap;gap:8px 20px;width:100%}}
 @media(prefers-reduced-motion:reduce){.site-header *{transition:none!important}}
+/* Keep unreleased content out of the first paint, even before scripts load. */
+html:not(.goods-live) :is(#goods, .scene-goods, a[href$="#goods"], [data-goods-only], option[value="goods"]){display:none!important}
