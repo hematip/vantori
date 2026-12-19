@@ -1,0 +1,15 @@
+<svg class="pattern-circle" viewBox="0 0 368 368" xmlns="http://www.w3.org/2000/svg" focusable="false">
+        <defs>
+          <linearGradient id="brand-ring-blue" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#00285b"/><stop offset=".52" stop-color="#079dce"/><stop offset="1" stop-color="#00285b"/></linearGradient>
+          <linearGradient id="brand-ring-cyan" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#079fce"/><stop offset=".52" stop-color="#43bfe1"/><stop offset="1" stop-color="#079fce"/></linearGradient>
+          <linearGradient id="brand-ring-lime" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#86a942"/><stop offset=".52" stop-color="#edf000"/><stop offset="1" stop-color="#82aa45"/></linearGradient>
+          <linearGradient id="brand-ring-slate" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#006777"/><stop offset=".52" stop-color="#66bbba"/><stop offset="1" stop-color="#006777"/></linearGradient>
+        </defs>
+        <circle cx="184" cy="184" r="184" fill="url(#brand-ring-blue)"/>
+        <circle cx="184" cy="184" r="158" fill="url(#brand-ring-cyan)"/>
+        <circle cx="184" cy="184" r="138" fill="url(#brand-ring-lime)"/>
+        <circle cx="184" cy="184" r="112" fill="url(#brand-ring-slate)" stroke="#bfbb51" stroke-width=".45"/>
+        <circle cx="184" cy="184" r="86" fill="url(#brand-ring-blue)" stroke="#bfbb51" stroke-width=".45"/>
+        <circle cx="184" cy="184" r="61" fill="url(#brand-ring-lime)"/>
+        <circle cx="184" cy="184" r="36" fill="url(#brand-ring-cyan)"/>
+      </svg>

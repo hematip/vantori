@@ -1,0 +1,24 @@
+@font-face{font-family:'Vantori Nav';src:url('../assets/dm-sans.woff2') format('woff2');font-weight:100 1000;font-display:swap}
+:root{--nav:84px;--header:84px}
+.site-header{height:84px;padding-inline:clamp(20px,4vw,64px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #ccd4de;color:#00285b;font-family:'Vantori Nav',Arial,sans-serif;line-height:1.6}
+.site-header .brand{display:block;width:113px;flex-shrink:0}.site-header .brand img{display:block;width:100%;height:auto}
+.site-header .main-nav{display:flex;align-items:center;gap:36px;position:relative}.site-header .main-nav a{display:flex;align-items:center;position:relative;min-height:44px;font-size:13px;font-weight:650;color:inherit;white-space:nowrap;text-decoration:none}
+.site-header .main-nav a:after{content:'';position:absolute;bottom:5px;left:0;right:0;height:3px;background:#fac10a;transform:scaleX(0);transform-origin:left;transition:transform 180ms ease-out}
+.site-header .main-nav a[aria-current='page']:after,.site-header .main-nav a:focus-visible:after{transform:scaleX(1)}
+.site-header .main-nav a:hover{color:#00285b;text-decoration:none}
+@media(hover:hover) and (pointer:fine){.site-header .main-nav a:hover:after{transform:scaleX(1)}}
+.site-header .main-nav.nav-tracking a:after{display:none}
+.site-header .nav-indicator{position:absolute;bottom:5px;left:0;width:var(--indicator-width,0px);height:3px;background:#fac10a;transform:translateX(var(--indicator-x,0px));pointer-events:none;transition:none}
+.site-header .main-nav.nav-tracking .nav-indicator{transition:transform 320ms cubic-bezier(.22,1,.36,1),width 320ms cubic-bezier(.22,1,.36,1)}
+.site-header .menu-toggle{display:none;grid-column:3;justify-self:end;border:0;background:none;color:#00285b;align-items:center;justify-content:space-between;gap:20px;min-height:44px;padding:0;font-size:13px;font-weight:700}.site-header .menu-toggle span{font-size:25px}
+.site-header .compact-nav{position:absolute;left:0;right:0;top:100%;background:#fff;padding:24px clamp(20px,4vw,64px) 32px;border-bottom:1px solid #00285b;box-shadow:0 18px 25px #00285b10;max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain}
+.site-header .compact-nav>a{display:block;padding:11px 0;min-height:44px;font-size:23px;line-height:1.4;text-decoration:none}.site-header .compact-nav>a[aria-current='page']{text-decoration:underline;text-decoration-color:#fac10a;text-decoration-thickness:3px;text-underline-offset:6px}
+.site-header .compact-world{display:flex;flex-wrap:wrap;gap:4px 20px;border-top:1px solid #ccd4de;margin-top:20px;padding-top:16px}.site-header .compact-world a{display:flex;align-items:center;min-height:44px;padding-block:8px;font-size:15px;text-decoration:none}
+.site-header .compact-nav a:focus-visible{text-decoration:underline;text-decoration-color:#fac10a;text-decoration-thickness:3px;text-underline-offset:6px}
+@media(hover:hover) and (pointer:fine){.site-header .compact-nav a:hover{text-decoration:underline;text-decoration-color:#fac10a;text-decoration-thickness:3px;text-underline-offset:6px}}
+.motion-reduced .site-header .nav-indicator,.motion-reduced .site-header .main-nav a:after{transition:none!important}
+.site-header a:focus-visible,.site-header button:focus-visible{outline:3px solid #0079b1;outline-offset:5px}.site-header [hidden]{display:none!important}
+@media(min-width:1700px){.site-header{padding-inline:max(64px,calc((100vw - 1440px)/2 + 64px))}}
+@media(max-width:900px) and (min-width:768px){.site-header{gap:16px}.site-header .main-nav{gap:20px}}
+@media(max-width:767px){:root{--nav:70px;--header:70px}.site-header{height:70px;gap:12px}.site-header .brand{width:98px}html.header-ready .site-header .main-nav{display:none}html.header-ready .site-header .menu-toggle{display:flex}html:not(.header-ready) .site-header{display:flex;height:auto;min-height:70px;flex-wrap:wrap;padding-block:12px}html:not(.header-ready) .site-header .main-nav{display:flex;flex-wrap:wrap;gap:8px 20px;width:100%}}
+@media(prefers-reduced-motion:reduce){.site-header *{transition:none!important}}

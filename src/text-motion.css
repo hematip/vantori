@@ -1,0 +1,19 @@
+/* Only text descendants move. Natural wrapping, type metrics and scene owners stay intact. */
+.tm-heading .tm-mask {
+  display:inline-block;overflow:clip;vertical-align:baseline;
+  padding:.17em .035em;margin:-.17em -.035em;
+  font:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;
+}
+.tm-heading .tm-word {
+  display:inline-block;vertical-align:baseline;
+  font:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;
+  transform-origin:50% 100%;
+}
+.hero h1 .tm-mask,.hero h1 .tm-word {display:inline-block;color:inherit}
+.hero-photo-caption span.tm-mask,.hero-photo-caption span.tm-word {display:inline-block;color:inherit}
+/* A focused destination and static reading modes always expose the finished text. */
+.tm-heading:focus-within .tm-word,.text-zoom .tm-word {transform:none!important;opacity:1!important}
+@media(prefers-reduced-motion:reduce){
+  .tm-word {transform:none!important;opacity:1!important}
+  [data-tm-support] {transform:none!important;opacity:1!important}
+}

@@ -1,0 +1,9 @@
+.essence-band{--yellow:#fac10a;--deep:#00285b;--display:Barlow,Arial Narrow,Impact,sans-serif}
+.motion-on .hero-stage>.essence-band{position:absolute;left:0;right:0;bottom:0;z-index:7;will-change:transform}
+.essence-band{display:flex;justify-content:space-around;align-items:center;gap:20px;background:var(--yellow);color:var(--deep);padding:26px 4%;font-family:var(--display);font-size:clamp(2rem,4.2vw,4.3rem);line-height:1;white-space:nowrap;overflow:hidden}
+.essence-band svg{width:35px;height:35px;stroke:currentColor;stroke-width:1.6;fill:none;flex-shrink:0}
+@media(max-width:600px){.essence-band{padding:22px 22px;font-size:1.7rem;gap:16px;justify-content:space-between}
+.essence-band svg{width:18px;height:18px}
+.essence-band svg:last-child{display:none}}
+@media(max-width:360px){.essence-band{gap:8px;font-size:1.35rem}
+.essence-band svg{width:14px}}
