@@ -41,3 +41,6 @@
 
 /* Copy update 2026-09-28: the on-image word is the mood (LIFT / PAUSE); the per-image line moved to the closing note. */
 .moments-enhanced .moment-art-word,.moment-art-word{max-width:calc(100% - 60px)}
+
+/* The five new photographs already include a blue shade near their lower edge. */
+.moment-chapter-art:is(.moment-art-0,.moment-art-1,.moment-art-2,.moment-art-3,.moment-art-5)::after {background:linear-gradient(0deg,rgba(0,40,91,.24) 0%,rgba(0,40,91,.08) 16%,transparent 32%),linear-gradient(180deg,rgba(0,40,91,.25) 0%,transparent 14%)}

@@ -73,6 +73,7 @@
   function scrollToDestination(destination, animate = false) {
     window.ScrollTrigger?.refresh();
     lenis?.resize();
+    if (journal.jump(destination)) return;
     if (lenis) {
       // Native fragment/restoration can move the document before the first ticker.
       lenis.scrollTo(window.scrollY, {immediate:true});
@@ -90,29 +91,55 @@
   }
   listen(window, 'popstate', restoreFragment);
   listen(window, 'hashchange', restoreFragment);
-  listen(document, 'vantori:life-reader', event => {
-    const destination = event.detail;
-    const offset = -document.querySelector('.site-header').offsetHeight - 12;
-    const position = window.scrollY + destination.getBoundingClientRect().top + offset;
-    if (lenis) lenis.scrollTo(position, {duration:.6, immediate:reduceMotion()});
-    else window.scrollTo({top:position, behavior:'instant'});
-  });
-  listen(document, 'vantori:life-seek', event => {
-    if (lenis) lenis.scrollTo(event.detail, {duration:.7,immediate:reduceMotion()});
-    else window.scrollTo({top:event.detail,behavior:'instant'});
+
+  const journal = setupJournal(listen, reduceMotion, (position, immediate) => {
+    if (lenis) lenis.scrollTo(position,{duration:.65,immediate});
+    else window.scrollTo({top:position,behavior:'instant'});
   });
 
-  // Native radios provide keyboard arrows, selected state and an immediate result.
-  const radios = [...document.querySelectorAll('input[name="pace"]')];
-  const panels = [...document.querySelectorAll('[data-pace]')];
-  const updatePace = () => {
-    const selected = radios.find(radio => radio.checked).value;
-    panels.forEach(panel => {panel.hidden = panel.dataset.pace !== selected;});
-    if (window.ScrollTrigger) ScrollTrigger.refresh();
-    lenis?.resize();
-  };
-  radios.forEach(radio => listen(radio, 'change', updatePace));
-  updatePace();
+  // Supply each approved short film here. Empty slots keep the original still with no play button.
+  const films = {play:'', music:'', together:''};
+  const clips = [];
+  document.querySelectorAll('[data-film]').forEach(frame => {
+    const src = films[frame.dataset.film];
+    if (!src) return;
+    const video = document.createElement('video');
+    const poster = frame.querySelector('img');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.hidden = true;
+    video.poster = poster.src;
+    video.loop = video.muted = video.playsInline = true;
+    video.preload = 'metadata';
+    video.setAttribute('aria-hidden','true');
+    frame.append(video,button);
+    let inView = false, paused = false, manual = false;
+    const label = () => {
+      button.classList.toggle('playing',!video.paused);
+      button.setAttribute('aria-label',(video.paused ? 'Play ' : 'Pause ') + frame.dataset.film + ' video');
+    };
+    const sync = () => {
+      if (inView && !document.hidden && !paused && (manual || !reduceMotion())) video.play().catch(label);
+      else video.pause();
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= .4;
+      if (!inView) manual = false;
+      sync();
+    },{threshold:[0,.4]});
+    listen(video,'loadedmetadata',()=>{button.hidden=false;label()});
+    listen(video,'play',label);
+    listen(video,'pause',label);
+    listen(video,'error',()=>{observer.disconnect();video.remove();button.remove()});
+    listen(button,'click',()=>{paused=!video.paused;manual=!paused;sync()});
+    listen(document,'visibilitychange',sync);
+    listen(window,'pagehide',()=>{observer.disconnect();video.pause()});
+    clips.push(()=>{manual=false;sync()});
+    video.src = src;
+    observer.observe(frame);
+  });
+  const refreshLayout = () => {window.ScrollTrigger?.refresh();lenis?.resize();};
+  document.querySelectorAll('.faq-list details').forEach(item=>listen(item,'toggle',refreshLayout));
 
   // Mail links prepare an honest, topic-specific draft; nothing is submitted here.
   const topic = document.querySelector('#join-topic');
@@ -129,7 +156,7 @@
     if (!window.gsap || !window.ScrollTrigger) return;
     gsap.registerPlugin(ScrollTrigger);
     motion = gsap.matchMedia();
-    motion.add({desktop:'(min-width: 768px) and (min-height: 600px)',mobile:'(max-width: 767px), (max-height: 599px)',reduce:'(prefers-reduced-motion: reduce)'}, context => {
+    motion.add({desktop:'(min-width: 768px) and (min-height: 600px)',mobile:'(max-width: 767px), (max-height: 599px)',spread:'(min-width: 900px) and (min-height: 720px)',reduce:'(prefers-reduced-motion: reduce)'}, context => {
       const {desktop} = context.conditions;
       const reduce = context.conditions.reduce || userReduced;
       let restoreScene = () => {};
@@ -167,10 +194,36 @@
         if (hasGoods) cinemaTimeline.fromTo(images[2],{xPercent:-8},{xPercent:0,duration:1.5,ease:'none'},1.7);
         activeTrigger = cinemaTimeline.scrollTrigger;
       }
+
+      let resetJournal;
+      clips.forEach(sync=>sync());
       if (!reduce) {
-        document.querySelectorAll('.section-heading h2, .pace-heading h2, .join-grid h2').forEach(heading => {
-          gsap.fromTo(heading,{y:32},{y:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:heading,start:'top 90%',toggleActions:'play none none reverse'}});
+        if (context.conditions.spread) resetJournal = journal.mount();
+        const entrance = (trigger, end = 'center 62%') => ({
+          trigger, start:'top 98%', end, scrub:.55, invalidateOnRefresh:true
         });
+        const prints = gsap.timeline({scrollTrigger:entrance('.prints')});
+        prints.from('.lift',{xPercent:33,yPercent:13,rotation:11,ease:'power2.out'},0)
+          .from('.pause',{xPercent:-36,yPercent:18,rotation:-14,ease:'power2.out'},0);
+        const cards = gsap.utils.toArray('.activity-card');
+        cards.forEach((card,i)=>{
+          gsap.from(card,{
+            xPercent:desktop ? (1-i)*78 : (i===1 ? 14 : -14),
+            yPercent:desktop ? 12 : 5, rotation:(i-1)*-12,
+            ease:'power2.out',scrollTrigger:entrance(desktop ? '.posters' : card, 'top 38%')
+          });
+        });
+        gsap.from('.postcard',{rotation:-7,yPercent:16,scrollTrigger:entrance('.invitation')});
+        const sip = gsap.timeline({
+          scrollTrigger: entrance('.sip-art', 'center 65%'),
+          defaults: { ease: 'power1.inOut', duration: 1 }
+        });
+        sip.from('.sip-swipe', { clipPath: 'inset(0 100% 0 0)', duration: .65 }, 0)
+          .from('.sip-sun', { scale: .6 }, 0)
+          .fromTo('.bottles',
+            { '--spread': .18, yPercent: 8, scale: .8 },
+            { '--spread': 1, yPercent: 0, scale: 1 }, 0)
+          .from('.sip-fizz', { scale: .65, opacity: 0, duration: .55 }, .45);
       }
       restoring = true;
       ScrollTrigger.refresh();
@@ -183,6 +236,7 @@
       restoring = false;
       return () => {
         restoring = true;
+        resetJournal?.();
         restoreScene();
         if (scrollTicker) gsap.ticker.remove(scrollTicker);
         lenis?.off('scroll', ScrollTrigger.update);
@@ -208,10 +262,10 @@
     mountMotion();
   });
   mountMotion();
-  const refresh = () => {window.ScrollTrigger?.refresh(); lenis?.resize();};
-  document.fonts.ready.then(refresh);
-  listen(window, 'load', () => {refresh(); restoreFragment();});
-  if (document.readyState === 'complete') {refresh(); restoreFragment();}
+
+  document.fonts.ready.then(refreshLayout);
+  listen(window, 'load', () => {refreshLayout(); restoreFragment();});
+  if (document.readyState === 'complete') {refreshLayout(); restoreFragment();}
   // BFCache restores a fresh lifecycle. A full navigation releases owned resources.
   listen(window, 'pagehide', () => {if(fragmentFrame !== null) cancelAnimationFrame(fragmentFrame); resetActivityHover(); motion?.revert(); controller.abort();});
   window.addEventListener('pageshow', event => {if(event.persisted) window.location.reload();});

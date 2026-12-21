@@ -46,7 +46,7 @@
 .is-scrolling #smart-title {grid-area:1/1;align-self:end}
 .is-scrolling .smart-detail {grid-area:3/1}
 .is-scrolling .smart-picker {grid-area:2/1;align-self:end}
-.smart-page[inert] {visibility:hidden}
+.smart-page[inert] {pointer-events:none}
 .smart-picker {
   display:flex;
   align-items:stretch;
@@ -201,16 +201,6 @@
   overflow:hidden;
   clip-path:inset(50%);
 }
-.smart-scroll .smart-page:not([inert]) :is(.smart-packs > *, .smart-seal, .smart-detail) {
-  animation:ingredient-arrival .42s cubic-bezier(.2,.8,.2,1) backwards;
-}
-.smart-scroll .smart-packs > :nth-child(2) {animation-delay:.045s}
-.smart-scroll .smart-packs > :nth-child(3) {animation-delay:.09s}
-.smart-scroll .smart-packs > :nth-child(4) {animation-delay:.135s}
-@keyframes ingredient-arrival {
-  from {opacity:0;translate:0 16px}
-  to {opacity:1;translate:0 0}
-}
 @media(min-width:761px) {
   .smart-scroll .smart-wrap {width:min(91%,1560px,161svh)}
 }
@@ -230,3 +220,15 @@
   .smart-scroll #smart-title {font-size:12cqw}
   .smart-scroll .smart-picker span {min-height:36px}
 }
+
+/* Finish the copy handoff even when scrolling stops at a chapter boundary. */
+.smart-scroll .smart-page :is(.smart-detail,.smart-seal) {
+  transition:opacity .25s ease-out .13s, translate .38s cubic-bezier(.22,1,.36,1) .10s;
+}
+.smart-scroll .smart-page[inert] :is(.smart-detail,.smart-seal) {
+  opacity:0;
+  translate:0 10px;
+  transition:opacity .14s ease-in,translate .2s ease-in;
+}
+
+.smart-scroll .smart-page:not([inert]) .smart-visual {z-index:1}
