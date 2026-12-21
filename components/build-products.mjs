@@ -15,7 +15,7 @@ function pack(p,context){
 }
 const mail=p=>`mailto:info@vantori.com?subject=${encodeURIComponent('Vantori Drinks — '+p.name+' product information')}`;
 const feature=(p,i)=>`<article class="hero-feature${i===0?' is-active':''}" id="${p.id}" data-drink="${p.id}" aria-labelledby="${p.id}-title">
-  <div class="hero-name"><p class="eyebrow">${p.number} / 05 — ${p.family==='vitamin'?'VITAMIN COLLECTION':'SODA WATER'}</p><h2 id="${p.id}-title">${p.name}</h2><p class="hero-taste">${p.taste}.</p><div class="drink-intro"><p class="product-lead">${p.description}</p><ul class="highlight-list">${p.highlights.map(h=>`<li>${h}</li>`).join('')}</ul></div></div>
+  <div class="hero-name"><p class="eyebrow">${p.family==='vitamin'?'VITAMIN COLLECTION':'SODA WATER'}</p><h2 id="${p.id}-title">${p.name}</h2><p class="hero-taste">${p.taste}.</p><div class="drink-intro"><p class="product-lead">${p.description}</p><ul class="highlight-list">${p.highlights.map(h=>`<li>${h}</li>`).join('')}</ul></div></div>
   <div class="hero-specification"><div class="hero-spec-content"><div class="hero-spec-body" data-lenis-prevent tabindex="0" role="region" aria-label="${esc(p.name)} complete product details">
     ${panel(p)}
     <div class="drink-intro"><p class="spec-product-name">${p.name}</p><p class="eyebrow">${p.headline}</p><p class="product-lead">${p.description}</p><ul class="highlight-list">${p.highlights.map(h=>`<li>${h}</li>`).join('')}</ul></div>
@@ -39,9 +39,9 @@ const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
     <h2 class="hero-heading" id="range-title">TAKE YOUR<br>PICK.</h2>
     <div class="hero-focus-anchor" aria-hidden="true"></div>
     <div class="hero-shelf" aria-hidden="true">${[0,1,2,3].map(i=>`<div class="hero-slot" data-slot="${i}"><div class="hero-slot-anchor"></div></div>`).join('')}</div>
-    <div class="hero-family" aria-label="Choose a Vantori drink">${products.map((p,i)=>`<a class="hero-object hero-${p.id}${i===0?' is-active':''}" href="#${p.id}" data-choose="${i}" style="--slot:${Math.max(0,i-1)}" aria-label="Show ${esc(p.name)} and product details"${i===0?' aria-current="true"':''}><div class="hero-pack">${pack(p,'hero')}</div><span class="hero-object-label"><span>${p.number}</span>${p.short}</span></a>`).join('')}</div>
+    <div class="hero-family" aria-label="Choose a Vantori drink">${products.map((p,i)=>`<a class="hero-object hero-${p.id}${i===0?' is-active':''}" href="#${p.id}" data-choose="${i}" style="--slot:${Math.max(0,i-1)}" aria-label="Show ${esc(p.name)} and product details"${i===0?' aria-current="true"':''}><div class="hero-pack">${pack(p,'hero')}</div><span class="hero-object-label">${p.short}</span></a>`).join('')}</div>
     <div class="hero-information">${products.map(feature).join('')}</div>
-    <div class="hero-bottom"><p class="hero-scroll-hint"><span aria-hidden="true">↓</span><span class="hero-hint-text">SCROLL TO FIND YOUR KIND OF COLD</span></p><div class="hero-pagination" aria-label="Choose a featured drink">${products.map((p,i)=>`<a href="#${p.id}" data-step="${i}" aria-label="${p.number} — ${esc(p.name)}"${i===0?' aria-current="true"':''}>${p.number}</a>`).join('')}</div></div>
+    <div class="hero-bottom"><p class="hero-scroll-hint"><span aria-hidden="true">↓</span><span class="hero-hint-text">SCROLL TO FIND YOUR KIND OF COLD</span></p><div class="hero-pagination" aria-label="Choose a featured drink">${products.map((p,i)=>`<a href="#${p.id}" data-step="${i}" aria-label="${esc(p.name)}"${i===0?' aria-current="true"':''}><span aria-hidden="true"></span></a>`).join('')}</div></div>
   </div></section>
 </main>
 

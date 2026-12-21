@@ -13,20 +13,6 @@ $$('[data-product-link]').forEach(link=>link.addEventListener('click',e=>{
   }
 }));
 
-const dialog=$('#story-dialog'),storyContent=$('#story-content');let storyOpener;
-$$('[data-story]').forEach(button=>button.addEventListener('click',()=>{
-  storyOpener=button;storyContent.replaceChildren($(`#story-${button.dataset.story}`).content.cloneNode(true));
-  dialog.showModal();dialog.scrollTop=0;document.documentElement.classList.add('dialog-open');
-  $('.dialog-close').focus();
-}));
-function closeStory(restoreFocus=true){dialog.close();document.documentElement.classList.remove('dialog-open');if(restoreFocus)storyOpener?.focus({preventScroll:true});}
-$('.dialog-close').addEventListener('click',()=>closeStory());
-dialog.addEventListener('cancel',e=>{e.preventDefault();closeStory();});
-dialog.addEventListener('click',e=>{
-  if(e.target.closest('[data-close-story]')){closeStory(false);return;}
-  if(e.target===dialog){const box=dialog.getBoundingClientRect();if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)closeStory();}
-});
-
 $$('[data-goods]').forEach(button=>button.addEventListener('click',()=>{
   $$('[data-goods]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.goods===button.dataset.goods)));
   const link=$('#goods-contact');

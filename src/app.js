@@ -4,7 +4,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const reduced=matchMedia('(prefers-reduced-motion:reduce)'),stage=$('.product-stage'),copies=$$('.product-copy'),bottles=$$('.product-bottle'),words=$$('.product-giant'),controls=$$('[data-product]');
 const colors=['#fef5d8','#ebeae9','#fafbda','#e1f5fb'],inks=['#00285b','#00285b','#00285b','#00285b'];
 let active=0,lenis=null,ctx=null,scene=null,timeline=null,prebioticScene=null;
-function semantic(index){active=index;copies.forEach((c,i)=>{c.setAttribute('aria-hidden',String(i!==index));c.inert=i!==index;});controls.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===index));b.classList.toggle('is-active',i===index);});$('.product-count').innerHTML=String(index+1).padStart(2,'0')+' <small>/ 04</small>';}
+function semantic(index){active=index;copies.forEach((c,i)=>{c.setAttribute('aria-hidden',String(i!==index));c.inert=i!==index;});controls.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===index));b.classList.toggle('is-active',i===index);});}
 function instant(index){semantic(index);stage.style.backgroundColor=colors[index];stage.style.color=inks[index];copies.forEach((c,i)=>{c.style.visibility=i===index?'visible':'hidden';c.style.opacity=i===index?'1':'0';c.style.transform='none';});words.forEach((w,i)=>{w.style.visibility=i===index?'visible':'hidden';w.style.transform='none';});bottles.forEach((b,i)=>{b.style.visibility=i===index?'visible':'hidden';b.style.transform='none';});}
 const lead=1.1, duration=lead+4+.48;
 function collectionY(time){return scene.start+(scene.end-scene.start)*time/duration;}
@@ -63,7 +63,7 @@ function animateOpening(tl){
    .to('.hero-photo-caption',{opacity:1,y:0,duration:.34},'open+=.67')
    .addLabel('together').to({}, {duration:.3});
 }
-function buildMotion(){const smartRestore=window.smartSlideshow?.capture();window.smartSlideshow?.suspend();ctx?.revert();window.smartSlideshow?.reset();scene=null;timeline=null;prebioticScene=null;instant(active);if(!window.gsap||!window.ScrollTrigger)return;gsap.set('.hero-copy,.hero-photo,.hero-bottom,.hero-shade,.hero-photo-caption',{clearProps:'all'});ctx=gsap.context(()=>{if(reduced.matches||document.documentElement.classList.contains('text-zoom'))return;
+function buildMotion(){ctx?.revert();scene=null;timeline=null;prebioticScene=null;instant(active);if(!window.gsap||!window.ScrollTrigger)return;gsap.set('.hero-copy,.hero-photo,.hero-bottom,.hero-shade,.hero-photo-caption',{clearProps:'all'});ctx=gsap.context(()=>{if(reduced.matches||document.documentElement.classList.contains('text-zoom'))return;
  if(window.Lenis){lenis=new Lenis({autoRaf:false,syncTouch:false,duration:1.0,anchors:false});lenis.on('scroll',ScrollTrigger.update);}
  const tick=t=>lenis?.raf(t*1000);gsap.ticker.add(tick);gsap.ticker.lagSmoothing(0);
  document.documentElement.classList.add('motion-on');
@@ -132,15 +132,15 @@ function buildMotion(){const smartRestore=window.smartSlideshow?.capture();windo
   gsap.from('.next-can',{y:45,rotation:5,stagger:.1,ease:'power2.out',scrollTrigger:{trigger:'.next-flavours',start:'top 98%',end:'top 55%',scrub:.4}});
  }
  prebioticScene=window.createPrebioticScene?.();
- window.smartSlideshow?.create((top,options={})=>{if(lenis)lenis.scrollTo(top,options);else window.scrollTo({top,behavior:options.immediate?'instant':'smooth'});});
- return()=>{$('.families').inert=false;$('#drinks').inert=false;const details=$('#prebiotic .soda-details');if(details)details.inert=false;document.documentElement.classList.remove('motion-on');if(band)bandParent.insertBefore(band,bandNext);$('.hero-copy').inert=false;$('.hero-bottom').inert=false;gsap.ticker.remove(tick);lenis?.off('scroll',ScrollTrigger.update);lenis?.destroy();lenis=null;};
-});ScrollTrigger.refresh();lenis?.resize();window.smartSlideshow?.restore(smartRestore);}
+ const resetSmart = window.createSmartScene?.();
+ return()=>{resetSmart?.();$('.families').inert=false;$('#drinks').inert=false;const details=$('#prebiotic .soda-details');if(details)details.inert=false;document.documentElement.classList.remove('motion-on');if(band)bandParent.insertBefore(band,bandNext);$('.hero-copy').inert=false;$('.hero-bottom').inert=false;gsap.ticker.remove(tick);lenis?.off('scroll',ScrollTrigger.update);lenis?.destroy();lenis=null;};
+});ScrollTrigger.refresh();lenis?.resize();}
 if(window.gsap&&window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href');const target=id==='#top'?document.body:$(id);if(!target)return;e.preventDefault();const offset=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav'))+15;const top=id==='#top'?0:id==='#ranges'&&scene?scene.start:id==='#drinks'&&scene?collectionY(lead+.52):id==='#prebiotic'&&prebioticScene?prebioticScene.readScroll():id==='#smart'&&window.smartSlideshow?window.smartSlideshow.entryScroll():target.getBoundingClientRect().top+scrollY-offset;history.replaceState(null,'',id==='#top'?location.pathname:id);const focus=()=>{if(target!==document.body){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}};if(lenis)lenis.scrollTo(top,{onComplete:focus});else{window.scrollTo({top,behavior:reduced.matches?'instant':'smooth'});focus();}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href');const target=id==='#top'?document.body:$(id);if(!target)return;e.preventDefault();const offset=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav'))+15;const top=id==='#top'?0:id==='#ranges'&&scene?scene.start:id==='#drinks'&&scene?collectionY(lead+.52):id==='#prebiotic'&&prebioticScene?prebioticScene.readScroll():target.getBoundingClientRect().top+scrollY-offset;history.replaceState(null,'',id==='#top'?location.pathname:id);const focus=()=>{if(target!==document.body){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}};if(lenis)lenis.scrollTo(top,{onComplete:focus});else{window.scrollTo({top,behavior:reduced.matches?'instant':'smooth'});focus();}});
 const probe=document.createElement('i');probe.style.cssText='position:absolute;visibility:hidden;pointer-events:none;width:1rem;height:1px';document.body.append(probe);
 function textZoom(){const zoom=probe.getBoundingClientRect().width>=24;const before=document.documentElement.classList.contains('text-zoom');document.documentElement.classList.toggle('text-zoom',zoom);if(before!==zoom)buildMotion();}
 new ResizeObserver(textZoom).observe(probe);reduced.addEventListener('change',buildMotion);
-let resizeTimer,layoutWidth=innerWidth;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(layoutWidth!==innerWidth||window.smartSlideshow?.needsRebuild()){layoutWidth=innerWidth;buildMotion();}else{window.ScrollTrigger?.refresh();lenis?.resize();}},180);});
+let resizeTimer,layoutWidth=innerWidth;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(layoutWidth!==innerWidth){layoutWidth=innerWidth;buildMotion();}else{window.ScrollTrigger?.refresh();lenis?.resize();}},180);});
 textZoom();buildMotion();if(document.fonts.status!=='loaded')document.fonts.ready.then(buildMotion);
 addEventListener('load',()=>{document.fonts.ready.then(()=>{
  window.ScrollTrigger?.refresh();
@@ -150,7 +150,7 @@ addEventListener('load',()=>{document.fonts.ready.then(()=>{
   let target;try{target=document.getElementById(decodeURIComponent(initialHash.slice(1)));}catch{return;}
   if(!target)return;
   lenis?.resize();
-  const top=target.id==='ranges'&&scene?scene.start:target.id==='drinks'&&scene?collectionY(lead+.52):target.id==='prebiotic'&&prebioticScene?prebioticScene.readScroll():target.id==='smart'&&window.smartSlideshow?window.smartSlideshow.entryScroll():target.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav'));
+  const top=target.id==='ranges'&&scene?scene.start:target.id==='drinks'&&scene?collectionY(lead+.52):target.id==='prebiotic'&&prebioticScene?prebioticScene.readScroll():target.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav'));
   if(lenis)lenis.scrollTo(top,{immediate:true,force:true});else window.scrollTo({top,behavior:'instant'});
   window.ScrollTrigger?.update();
  };

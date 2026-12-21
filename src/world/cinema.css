@@ -102,3 +102,5 @@
  .handoff-signoff{font-size:7px;bottom:24px}
 }
 @media(prefers-reduced-motion:reduce){.handoff-link span{transform:none!important}}
+
+.cinema-bottom{grid-template-columns:1fr auto 1fr}.cinema-nav{justify-self:center}.cinema-progress{justify-self:end}@media(max-width:767px){.cinema-bottom{grid-template-columns:1fr auto}.cinema-nav{justify-self:end}}

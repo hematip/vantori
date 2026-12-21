@@ -3,7 +3,7 @@
  if(!window.gsap||!window.ScrollTrigger)return;
  const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
  const disabled=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('text-zoom');
- const roots=()=>$$('#hero-title,.hero-photo-caption,.product-copy h3,#prebiotic-title,#smart-title,.smart-page h3,#moments-title,.moment-chapter h3,#life-title,#activities-title,#goods-title,#find-title,#questions-title');
+ const roots=()=>$$('#hero-title,.hero-photo-caption,.product-copy h3,#prebiotic-title,#moments-title,.moment-chapter h3,#activities-title,#goods-title,#find-title,#questions-title');
  const targets=input=>typeof input==='string'?$$(`${input}`):input instanceof Element?[input]:[...(input||[])];
  function wrap(node){
    const mask=document.createElement('span'),word=document.createElement('span');
@@ -52,7 +52,7 @@
    return tl;
  }
  let heroPlayed=false;
- const swaps=new WeakMap();
+
  window.vantoriText={
    headline,support,words,
    hero(timeline){
@@ -76,51 +76,25 @@
      support(timeline,'.prebiotic-product-copy > .eyebrow',.1,{duration:.55,y:9});
      support(timeline,'.soda-details > p,.soda-facts > div',2.46,{duration:.62,spread:.15,y:12});
    },
-   smart(timeline,slides){
-     // The persistent message is already readable as the pin enters; emphasis resolves on scroll.
-     headline(timeline,'#smart-title',0,{duration:.30,spread:.09,y:0,opacity:.72});
-     support(timeline,'.smart-intro > p',.025,{duration:.28,spread:.05,y:10});
-     slides.forEach((slide,i)=>{
-       const at=i?.85+(i-1)*1.7+.18:0;
-       headline(timeline,$('h3',slide),at,{duration:i?.60:.30,spread:.1,y:i?112:0,opacity:i?.22:.72});
-       support(timeline,$('.smart-page-copy > p',slide),at+.07,{duration:i?.48:.23,y:12});
-     });
-   },
    moments(timeline,chapters){
      chapters.slice(1).forEach((chapter,i)=>{
        headline(timeline,$('h3',chapter),i+.28,{duration:.5,spread:.1});
        support(timeline,$('.moment-chapter-description',chapter),i+.4,{duration:.43,y:14});
      });
    },
-   editorial(timeline,kind){
-     if(kind==='life'){
-       headline(timeline,'#life-title',.04,{duration:.79,spread:.18});
-       support(timeline,'.journal-cover-copy > p',.15,{duration:.65,spread:.08});
-     }
-   },
    flowing(){
      if(disabled())return;
-     if(!$('#smart').classList.contains('smart-is-pinned'))flow('#smart-title','.smart-intro > p',{duration:.78,spread:.16});
      flow('#moments-title','.moments-introduction > p',{duration:.72,spread:.18});
      const enhanced=$('#moments').classList.contains('moments-enhanced');
      $$('.moment-chapter').forEach((el,i)=>{
        if(!enhanced||i===0)flow($('h3',el),$('.moment-chapter-description',el),{duration:.76,spread:.12});
      });
-     // Stacked mobile copy appears before its artwork and therefore owns its entrance.
-     if(innerWidth<=700){
-       flow('#life-title','.journal-cover-copy > p',{duration:.78,spread:.18});
-     }
      flow('#activities-title','.activity-title-row > div:last-child > p',{duration:.76,spread:.17,x:12});
      flow('#goods-title','.goods-edit-heading > p',{duration:.75,spread:.18,x:15});
      flow('#find-title','.find-heading > p',{duration:.65,spread:.12,y:75});
      flow('#questions-title',null,{duration:.65,spread:.12,y:80});
    },
-   swap(slide){
-     if(disabled())return;
-     swaps.get(slide)?.revert();
-     const tl=gsap.timeline();headline(tl,$('h3',slide),0,{duration:.48,spread:.08,y:65});
-     support(tl,$('.smart-page-copy > p',slide),.08,{duration:.36,y:8});swaps.set(slide,tl);
-   }
+
  };
  prepare();
  // No new scroll owner, splitter dependency, global hiding class or permanent compositor hints.

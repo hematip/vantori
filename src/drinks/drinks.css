@@ -47,3 +47,5 @@ html:not(.drinks-ready) .range-hero-stage{height:auto;max-height:none;overflow:v
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 .spec-product-name{display:none}@media(max-width:767px){.spec-product-name{display:block;font:800 28px/.98 Barlow,Arial,sans-serif;margin-bottom:14px}.hero-spec-body>.spec-product-name+.eyebrow{margin-top:0}}
 .hero-spec-body>.spec-product-name+.eyebrow{margin-top:0}
+
+.hero-pagination a{border:0;min-width:28px;position:relative}.hero-pagination a span{display:block;width:9px;height:9px;border-radius:50%;background:#00285b50}.hero-pagination a[aria-current] span,.hero-pagination a:hover span{background:#00285b}

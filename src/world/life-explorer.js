@@ -5,7 +5,6 @@
   const stage = explorer.querySelector('.life-gallery');
   const tabs = [...explorer.querySelectorAll('[role="tab"]')];
   const scenes = [...stage.querySelectorAll('.life-scene')];
-  const count = explorer.querySelector('[data-life-count]');
   const status = explorer.querySelector('.life-status');
   const controller = new AbortController();
   const on = (node, name, handler) => node.addEventListener(name, handler, {signal:controller.signal});
@@ -26,7 +25,6 @@
     active = index;
     tabs.forEach((tab, i) => {tab.setAttribute('aria-selected', String(i === active)); tab.tabIndex = i === active ? 0 : -1;});
     scenes.forEach((scene, i) => {scene.inert = i !== active; scene.setAttribute('aria-hidden', String(i !== active));});
-    count.textContent = `${String(active + 1).padStart(2,'0')} / 03`;
     status.textContent = `Moment ${active + 1} of 3: ${tabs[active].querySelector('[data-moment-label]').textContent}.`;
   }
   function settle() {

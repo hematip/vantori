@@ -8,7 +8,7 @@
   selected=button;const store=stores[button.dataset.mapRetailer],cityName=city.selectedOptions[0].textContent;
   const query=store.query+' '+(city.value==='United Arab Emirates'?city.value:city.value+' United Arab Emirates');
   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-  $('#map-partner-title').textContent=store.name;$('#map-category').textContent=button.dataset.kind==='go'?'ON THE GO':'SUPERMARKET';$('#map-index').textContent=button.querySelector('.map-number').textContent;
+  $('#map-partner-title').textContent=store.name;$('#map-category').textContent=button.dataset.kind==='go'?'ON THE GO':'SUPERMARKET';
   $('#map-city-label').textContent=cityName;$('#map-status').textContent=store.name+' stores · '+cityName;
   $('#map-open').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query);
   frame.title='Map of '+store.name+' stores in '+cityName;
@@ -19,7 +19,7 @@
  filters.forEach(button=>button.addEventListener('click',()=>{
   filter=button.dataset.mapFilter;filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
   buttons.forEach(b=>b.hidden=filter!=='all'&&b.dataset.kind!==filter);
-  const visible=buttons.filter(b=>!b.hidden);$('#map-count').textContent=String(visible.length).padStart(2,'0');
+  const visible=buttons.filter(b=>!b.hidden);
   if(selected.hidden)showStore(visible[0]);
   window.ScrollTrigger?.refresh();
  }));

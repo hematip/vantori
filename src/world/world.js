@@ -145,16 +145,11 @@
         const stage = document.querySelector('.cinema-stage');
         const track = stage.querySelector('.cinema-track');
         const images = [...stage.querySelectorAll('.scene-image img')];
-        const count = stage.querySelector('.cinema-count');
         const hasGoods = !!track.querySelector('.scene-goods');
-        const initialCount = count.textContent;
         const progressRule = stage.querySelector('.cinema-progress span');
         root.classList.add('cinema-live');
-        restoreScene = () => {root.classList.remove('cinema-live'); count.textContent=initialCount;};
-        cinemaTimeline = gsap.timeline({onUpdate:function(){
-          const p = this.progress();
-          count.textContent = !hasGoods ? (p < .46 ? "01 — 02" : "02 — 02") : `${p < .34 ? '01' : p < .72 ? '02' : '03'} — 03`;
-        },scrollTrigger:{id:'world-cinema',trigger:stage,start:()=>`top ${document.querySelector('.site-header').offsetHeight}`,end:()=>`+=${Math.round(innerHeight * (desktop ? 2.4 : 1.9) * (hasGoods ? 1 : .55))}`,pin:true,scrub:.45,invalidateOnRefresh:true,onUpdate:self=>{
+        restoreScene = () => {root.classList.remove('cinema-live');};
+        cinemaTimeline = gsap.timeline({scrollTrigger:{id:'world-cinema',trigger:stage,start:()=>`top ${document.querySelector('.site-header').offsetHeight}`,end:()=>`+=${Math.round(innerHeight * (desktop ? 2.4 : 1.9) * (hasGoods ? 1 : .55))}`,pin:true,scrub:.45,invalidateOnRefresh:true,onUpdate:self=>{
           if (restoring) return;
           if (self.isActive) sceneCheckpoint={active:true,progress:self.progress};
           else if(window.scrollY < self.start-2 || window.scrollY > self.end+2) sceneCheckpoint=null;
