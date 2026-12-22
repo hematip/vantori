@@ -10,7 +10,7 @@ export function header(page) {
   return `<header class="site-header" id="top" data-site-header>
     <a class="brand" href="${homeHref}" aria-label="Vantori home"><img src="${base}assets/logo-navy.png" alt="Vantori" width="1979" height="958"></a>
     <nav class="main-nav" aria-label="Main navigation">${links}</nav>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="compact-nav" aria-label="Open menu">Menu <span aria-hidden="true">+</span></button>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="compact-nav" aria-label="Open menu"></button>
     <nav id="compact-nav" class="compact-nav" aria-label="Compact navigation" hidden>${links}<div class="compact-world" aria-label="World chapters"><a href="${worldSection('life')}">Life</a><a href="${worldSection('activities')}">Activities</a><a href="${worldSection('goods')}">Goods</a><a href="${worldSection('join')}">Join in</a></div></nav>
   </header>`;
 }

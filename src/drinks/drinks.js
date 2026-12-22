@@ -1,5 +1,4 @@
 (() => {
-  const button = document.querySelector('.motion-toggle');
   const media = matchMedia('(prefers-reduced-motion: reduce)');
   let manual = new URLSearchParams(location.search).get('motion') === 'reduce';
   if (!window.gsap || !window.ScrollTrigger) return;
@@ -79,9 +78,6 @@
     context?.revert();
     const reduced = media.matches || manual;
     document.documentElement.classList.toggle('motion-reduced',reduced);
-    button.hidden = media.matches;
-    button.setAttribute('aria-pressed',String(manual));
-    button.textContent = manual ? 'Enable page motion' : 'Reduce page motion';
     if (reduced) {
       showFrame(1);
       return;
@@ -124,7 +120,6 @@
     });
   }
   media.addEventListener('change',build);
-  button.addEventListener('click',()=>{manual=!manual;build()});
   build();
   document.fonts.ready.then(()=>ScrollTrigger.refresh());
 })();

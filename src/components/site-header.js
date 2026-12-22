@@ -8,7 +8,6 @@
     nav.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    toggle.querySelector('span').textContent = open ? '−' : '+';
     if (returnFocus) toggle.focus();
   };
   setOpen(false);

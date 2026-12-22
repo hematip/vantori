@@ -53,6 +53,10 @@ a[data-text-hover] > .cta-label {
   background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0 1px;
 }
 
+.site-header a[data-text-hover] > .cta-label {
+  background: none;
+}
+
 a[data-text-hover] > .cta-arrow {
   display: inline-block;
   font-size: inherit;

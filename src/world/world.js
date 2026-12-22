@@ -245,22 +245,6 @@
       };
     });
   }
-  const motionButton = document.querySelector('#motion-toggle');
-  function syncMotionButton() {
-    motionButton.setAttribute('aria-pressed', String(userReduced));
-    motionButton.textContent = userReduced ? 'Restore page motion' : 'Reduce page motion';
-  }
-  syncMotionButton();
-  listen(motionButton, 'click', () => {
-    userReduced = !userReduced;
-    resetActivityHover();
-    const url = new URL(location.href);
-    if(userReduced) url.searchParams.set('motion', 'reduce'); else url.searchParams.delete('motion');
-    history.replaceState(null, '', url);
-    syncMotionButton();
-    motion?.revert();
-    mountMotion();
-  });
   mountMotion();
 
   document.fonts.ready.then(refreshLayout);
