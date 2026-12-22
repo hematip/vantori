@@ -1,0 +1,110 @@
+/* Shared page grid. Full-bleed artwork and scroll tracks keep their own geometry. */
+:root {
+  --site-inset:max(20px,5vw);
+  --section-space:clamp(56px,6vw,108px);
+  --column-gap:clamp(24px,4vw,112px);
+  --site-gap:clamp(20px,2.5vw,48px);
+}
+.site-header, .vf, .world-section, .film-section.is-static .fs-stage,
+.wrap, section#coming-soon, .essence-band {
+  padding-inline:var(--site-inset);
+}
+.drink {--edge:var(--site-inset)}
+.scene-copy, .cinema-topline, .cinema-bottom {--gutter:var(--site-inset)}
+.vf-inner, .world-section .world-wrap, .drink .fineprint,
+.answers header, .answers .faq-list, #coming-soon .upcoming {max-width:none}
+.world-section, .daybook, .journal, .outings, .invitation, .answers {
+  --space:var(--section-space);
+  --world-space:var(--section-space);
+}
+section#coming-soon, .world-activities.activity-studio, .world-find,
+.world-questions, .outings, .invitation, .answers.wrap, .day-layout,
+.film-section.is-static .fs-stage {padding-block:var(--section-space)}
+.moment-story {padding-top:var(--section-space)}
+.questions-list p, .faq-list p, .fineprint p {max-width:72ch}
+#coming-soon .upcoming .soda-pack {max-width:min(210px,21svh)}
+@media (min-width: 901px) {
+  .wrap {width:100%}
+  .hero-stage {--side:var(--site-inset);--center:69%}
+  .product-copy-stack {left:var(--site-inset)}
+  html:not(.text-zoom) .product-copy-stack {
+    top: 50%;
+    height: auto;
+    display: grid;
+    translate: 0 -50%;
+  }
+  html:not(.text-zoom) .product-copy {
+    position: relative;
+    grid-area: 1 / 1;
+    align-self: center;
+  }
+  .prebiotic-product-copy {margin-left:var(--site-inset)}
+  .product-bottom {left:var(--site-inset);right:var(--site-inset)}
+  .smart-wrap, .smart-scroll .smart-wrap {width:calc(100% - 2 * var(--site-inset))}
+  .smart-layout {container-type:inline-size;width:100%;padding-block:min(3vw,50px)}
+  .questions-layout, .day-layout, .invitation .wrap {grid-template-columns:4fr 5fr}
+  .questions-layout, .day-layout, .invitation .wrap, .drink .fineprint,
+  .moments-heading, .moment-chapter, .moments-enhanced .moment-story-body {
+    column-gap:var(--column-gap);
+  }
+  .outings .posters {margin-inline:0;column-gap:var(--site-gap)}
+  .last-sip .invitation-copy {padding-left:0}
+  .drink .story {padding-inline:var(--site-inset)}
+  .drink .voice h2, #magnesium .voice h2 {font-size:min(10cqw,170px)}
+  .vf-grid, #coming-soon .upcoming {column-gap:var(--site-gap)}
+}
+@media (min-width:1700px) {
+  .smart-layout {--smart-unit:min(1cqw,1.61svh,18px)}
+  #smart-title {font-size:calc(7.65 * var(--smart-unit))}
+  .smart-picker {max-width:calc(42 * var(--smart-unit));margin-block:calc(4 * var(--smart-unit)) calc(1.55 * var(--smart-unit))}
+  .smart-picker span {font-size:calc(2.85 * var(--smart-unit))}
+  .smart-layout .smart-visual {max-width:76svh}
+  .journal-pinned .journal-page {grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--column-gap)}
+  .journal-pinned .journal-images {height:min(56svh,30vw)}
+  .moment-art-stack {height:min(74svh,980px)}
+}
+@media (min-width: 1400px) {
+  .smart-scroll .smart-wrap {padding-block:min(2vw,3svh)}
+  .smart-scroll .smart-layout {padding-block:min(2vw,3svh)}
+  .smart-scroll .smart-visual {max-width:74svh}
+}
+
+/* Anchor decorative lettering to the same artwork area at every width. */
+.product-words {
+  inset: 0 0 0 43%;
+  container-type: inline-size;
+}
+.product-giant {
+  top: 47%;
+  right: auto;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  translate: 0 -50%;
+  font-size: min(27cqw, 38svh);
+}
+.stage-orbit {
+  top: 47%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(86%, 70svh);
+  max-height: none;
+}
+@media (min-width:601px) {
+  .product-copy h3 {white-space:normal}
+}
+@media (max-width:600px) {
+  .product-words {inset:195px 0 95px 38%}
+  .product-giant {font-size:27cqw;top:50%}
+  .stage-orbit {top:50%;width:95%}
+  .essence-band {min-width:0;font-size:5.3vw;gap:1vw}
+  .essence-band svg {width:3vw;height:3vw}
+}
+
+@media (min-width:601px) and (max-width:760px) {
+  .vf .vf-line {font-size:8.5cqw;column-gap:3cqw}
+}
+@media (max-width:600px) {
+  .vf .vf-line {font-size:17cqw}
+  .product-copy h3 {white-space:normal;max-width:100%}
+}

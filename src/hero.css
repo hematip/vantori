@@ -62,7 +62,17 @@
     radial-gradient(circle at 54% 46%,transparent 56%,#fff9 64%,#65b9dc80 71%);
   box-shadow:inset 1px 2px 6px #088cc449,inset -2px -3px 4px #fff9,1px 4px 8px #00679812;
 }
-.fizz:nth-child(1){width:8%;top:14%;left:3%}
+/* Refract the sun's edge inside the upper-left drop. */
+.fizz:nth-child(1){
+  width:8%;top:14%;left:5%;
+  background:
+    radial-gradient(ellipse 10% 8% at 27% 23%,white 12%,#fffe 36%,transparent 100%),
+    radial-gradient(circle at 40% 16%,#fff9 0 1%,transparent 4%),
+    radial-gradient(circle at 46% 42%,transparent 53%,#ffffff18 61%,#ffffff85 65%,#ffffff24 69%,transparent 71%),
+    radial-gradient(ellipse 244% 244% at 259% 213%,#ffe68a 88%,#ffce3e 96%,#ffc429 99.2%,transparent 100.5%),
+    radial-gradient(circle at 59% 70%,#f8feff 5%,#e4f6ff 54%,#b0dcef 85%,#79bddc);
+  box-shadow:inset 1px 1px 3px #218db854,inset -1px -2px 3px #fff9,1px 4px 7px #004f7c24;
+}
 .fizz:nth-child(2){width:3.6%;top:8%;left:12%}
 .fizz:nth-child(3){width:11%;right:-2%;bottom:16%}
 .fizz:nth-child(4){width:4%;right:-6%;bottom:30%}

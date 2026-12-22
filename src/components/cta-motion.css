@@ -1,0 +1,113 @@
+@media (hover: hover) and (pointer: fine) {
+  main a:is(.button, .action), .smart-links a,
+  main a.action > span {
+    transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease;
+  }
+  main a:is(.button, .action):hover {
+    background-color: #fac10a;
+    color: #00285b;
+    border-color: #fac10a;
+  }
+  main a.action:hover > span { background-color: #00285b; color: #fac10a; transform: none; }
+  main a:is(.text-link, .contact):hover { color: #005c86; border-color: currentColor; }
+  main #zero a.contact:hover, .smart-links a:hover { color: #fac10a; }
+  main .wrap a.text-link:hover { border-bottom-width: 1px; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  main a:is(.button, .action) > :is(svg.icon, span[aria-hidden="true"]),
+  .smart-links a::after {
+    display: inline-block;
+    transition: translate 240ms ease, background-color 280ms ease, color 280ms ease;
+  }
+  main a.action > span[aria-hidden="true"] { display: grid; }
+  main a:is(.button, .action):hover > :is(svg.icon, span[aria-hidden="true"]),
+  .smart-links a:hover::after { translate: 2px -2px; }
+  main a.text-link:hover > span.cta-down { translate: 0 2px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .family-action {
+    transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease;
+  }
+  .family-action:hover, .family:focus-visible .family-action {
+    background-color: #fac10a;
+    color: #00285b;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .family-action .icon { transition: translate 240ms ease; }
+  .family-action:hover .icon { translate: 0 2px; }
+}
+@media (max-width: 700px) and (hover: hover) and (pointer: fine) {
+  .family-action:hover, .family:focus-visible .family-action {
+    background-color: transparent;
+    color: #005c86;
+    border-color: currentColor;
+  }
+}
+a[data-text-hover] {
+  transition: color 280ms ease, background-color 280ms ease;
+}
+
+a[data-text-hover] > .cta-label {
+  font: inherit;
+  background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0 1px;
+}
+
+a[data-text-hover] > .cta-arrow {
+  display: inline-block;
+  font-size: inherit;
+  vertical-align: middle;
+}
+
+.cta-arrow > svg { display: block; }
+
+@media (hover: hover) and (pointer: fine) {
+  main a[data-text-hover]:hover, .site-header a[data-text-hover]:hover {
+    color: #005c86;
+  }
+
+  main :is(.smart-links, #zero, .outings, .scene-life, .scene-activities) a[data-text-hover]:hover,
+  .vf a[data-text-hover]:hover { color: #fac10a; }
+
+  a[data-text-hover]:is(:hover, :focus-visible) > .cta-label { background-size: 100% 1px; }
+
+  a[data-text-hover]:is(.product-find, .contact, .text-link, .back-water, .skip-collection, .cinema-discover):hover {
+    text-decoration-color: transparent;
+    border-bottom-color: transparent;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+
+  a[data-text-hover] > .cta-label {
+    display:inline-block;
+    transition:background-size 320ms cubic-bezier(.22,.7,.3,1), translate 280ms ease;
+  }
+  a[data-text-hover]:hover > .cta-label {translate:0 -1px}
+
+  a[data-text-hover] > .cta-arrow {
+    transition: rotate 300ms cubic-bezier(.2,.7,.25,1), translate 300ms ease;
+  }
+
+  a[data-text-hover]:hover > .cta-arrow {
+    rotate: var(--arrow-turn, 45deg);
+    translate: 3px 0;
+  }
+
+  .smart-links a[data-text-hover]::after { transition: rotate 300ms ease, translate 300ms ease; }
+  .smart-links a[data-text-hover]:hover::after { rotate: 45deg; translate: 3px 0; }
+}
+
+a.product-find[data-text-hover] { text-decoration: none; }
+a.product-find[data-text-hover] > .cta-label { background-size: 100% 1px; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  a.product-find[data-text-hover]:hover > .cta-label {
+    animation: redraw-product-link 430ms ease;
+  }
+}
+
+@keyframes redraw-product-link {
+  0%, 100% { background-size: 100% 1px; }
+  45% { background-size: 0 1px; }
+}

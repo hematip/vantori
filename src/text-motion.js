@@ -66,9 +66,11 @@
    },
    collection(timeline,copies){
      copies.forEach((copy,i)=>{
-       const at=i?i-.12:.02;
-       headline(timeline,$('h3',copy),at,{duration:.36,spread:.08});
-       support(timeline,$$('.product-small,.product-description,.product-benefit',copy),at+.07,{duration:.35,spread:.09,y:10});
+       // The first product appears with the range crossfade.
+       if (i === 0) return;
+       const at=i-.08;
+       headline(timeline,$('h3',copy),at,{duration:.24,spread:.06});
+       support(timeline,$$('.product-small,.product-description,.product-benefit',copy),at+.035,{duration:.24,spread:.06,y:10});
      });
    },
    prebiotic(timeline){

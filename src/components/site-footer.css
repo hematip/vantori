@@ -1,0 +1,66 @@
+@font-face{font-family:FooterDisplay;src:url('../assets/barlow-condensed.woff2') format('woff2');font-weight:800;font-display:swap}
+
+.vf {
+  --sun:#ffc400;
+  background:#00295b;
+  color:white;
+  font:500 16px/1.35 'Vantori Nav',sans-serif;
+  padding:clamp(44px,4vw,70px) 5% 24px;
+  text-align:left;
+}
+.vf-inner {max-width:1440px;margin:auto;container-type:inline-size}
+.vf-grid {display:grid;grid-template-columns:1.25fr 1fr 1fr 1.2fr auto;gap:3cqw;align-items:start}
+.vf a {color:inherit;text-decoration:none;transition:color .2s}
+.vf a:hover,.vf a:focus-visible {color:var(--sun)}
+.vf a:focus-visible {outline:2px solid var(--sun);outline-offset:5px}
+.vf-logo {width:clamp(100px,9cqw,120px)}
+.vf-logo img {display:block;width:100%;height:auto}
+.vf nav,.vf-contact {display:flex;flex-direction:column;align-items:flex-start}
+.vf nav a,.vf-contact a {padding:7px 0}
+.vf .vf-label {font-size:12px;text-transform:uppercase;letter-spacing:.13em;font-weight:850;color:#80deff;padding:0;margin:0 0 14px}
+.vf .vf-up {
+  width:44px;aspect-ratio:1;display:grid;place-items:center;
+  background:var(--sun);color:#00295b;border-radius:50%;margin:12px;
+  box-shadow:0 0 0 4px #00295b,0 0 0 8px #00b3e5,0 0 0 12px #005799;
+  transition:box-shadow .35s,background .25s;
+}
+.vf .vf-up:is(:hover,:focus-visible) {color:#00295b;background:white;box-shadow:0 0 0 3px #00295b,0 0 0 8px #00b3e5,0 0 0 15px #005799;outline-offset:18px}
+.vf-up svg {width:52%;transition:transform .3s}
+.vf-up:hover svg {transform:translateY(-8%)}
+.vf .vf-line {
+  display:flex;align-items:center;justify-content:center;column-gap:4cqw;
+  margin:clamp(32px,3.6cqw,54px) 0 clamp(32px,3.8cqw,56px);font:800 9.5cqw/.95 FooterDisplay,sans-serif;
+  text-transform:uppercase;letter-spacing:-.025em;color:#ffffff24;
+}
+.vf-line > span {white-space:nowrap}
+.vf-line .vf-letter {display:inline-block;transform-origin:50% 90%}
+.vf-legal {display:flex;justify-content:space-between;gap:10px;border-top:1px solid #ffffff40;padding-top:24px;color:#d1e6f6;font-size:13px}
+@media(max-width:900px){
+  .vf-grid {grid-template-columns:1fr 1fr 1.15fr;row-gap:38px}
+  .vf-logo {width:106px;align-self:center;grid-column:1/3}
+  .vf-up {grid-area:1/3;justify-self:end}
+}
+@media(max-width:600px){
+  .vf {padding:28px 6% 26px;font-size:15px}
+  .vf-grid {grid-template-columns:1fr 1fr;row-gap:22px}
+  .vf-logo {grid-column:1;width:94px}
+  .vf-up {grid-area:1/2}
+  .vf-contact {grid-column:1/-1}
+  .vf nav a,.vf-contact a {padding:10px 0}
+  .vf .vf-label {margin-bottom:4px}
+  .vf .vf-line {margin:8cqw 0 6cqw;flex-wrap:wrap;font-size:19cqw;gap:1cqw 5cqw}
+  .vf-legal {flex-direction:column-reverse;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .vf a,.vf .vf-up,.vf-up svg {transition:none}
+  .vf-up:hover svg {transform:none}
+}
+.vf-legal {align-items:center;flex-wrap:wrap}
+.vf .motion-control {padding:0;background:none;border:0}
+.vf .motion-control button {cursor:pointer;font:inherit;font-size:12px}
+@media(max-width:600px){
+  .vf-legal {align-items:start}
+  .vf .motion-control {order:1;margin-bottom:8px}
+
+}
+.vf .motion-control button {margin:0;background:transparent;color:white;border:1px solid #ffffff70;border-radius:80px;padding:8px 14px;min-height:44px}

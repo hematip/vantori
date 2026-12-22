@@ -22,14 +22,18 @@
   <script src="../components/site-header.js" defer></script>
   <script src="life-explorer.js?v=prints" defer></script>
   <script src="world.js?v=cold-one" defer></script>
+<link rel="stylesheet" href="../components/site-footer.css">
+<script defer src="../components/site-footer.js"></script>
+<link rel="stylesheet" href="../components/site-grid.css?v=responsive-collection">
+<link rel="stylesheet" href="../components/cta-motion.css?v=site-text-hover">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="top" data-site-header>
     <a class="brand" href="../" aria-label="Vantori home"><img src="../assets/logo-navy.png" alt="Vantori" width="1979" height="958"></a>
-    <nav class="main-nav" aria-label="Main navigation"><a href="../">Home</a><a href="../drinks/">Drinks</a><a href="./" aria-current="page">Vantori World</a></nav>
+    <nav class="main-nav" aria-label="Main navigation"><a href="../" data-text-hover><span class="cta-label">Home</span></a><a href="../drinks/" data-text-hover><span class="cta-label">Drinks</span></a><a href="./" aria-current="page" data-text-hover><span class="cta-label">Vantori World</span></a></nav>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="compact-nav" aria-label="Open menu">Menu <span aria-hidden="true">+</span></button>
-    <nav id="compact-nav" class="compact-nav" aria-label="Compact navigation" hidden><a href="../">Home</a><a href="../drinks/">Drinks</a><a href="./" aria-current="page">Vantori World</a><div class="compact-world" aria-label="World chapters"><a href="#life">Life</a><a href="#activities">Activities</a><a href="#goods">Goods</a><a href="#join">Join in</a></div></nav>
+    <nav id="compact-nav" class="compact-nav" aria-label="Compact navigation" hidden><a href="../" data-text-hover><span class="cta-label">Home</span></a><a href="../drinks/" data-text-hover><span class="cta-label">Drinks</span></a><a href="./" aria-current="page" data-text-hover><span class="cta-label">Vantori World</span></a><div class="compact-world" aria-label="World chapters"><a href="#life" data-text-hover><span class="cta-label">Life</span></a><a href="#activities" data-text-hover><span class="cta-label">Activities</span></a><a href="#goods" data-text-hover><span class="cta-label">Goods</span></a><a href="#join" data-text-hover><span class="cta-label">Join in</span></a></div></nav>
   </header>
   <main id="main" tabindex="-1">
     <section class="world-hero" aria-labelledby="world-title" id="world-index">
@@ -55,7 +59,7 @@
             <span class="scene-note">TAKE THE GOOD PART WITH YOU. ↙</span>
           </article>
         </div>
-        <div class="cinema-bottom"><a class="cinema-discover" href="#your-day">Find your good part <span aria-hidden="true">↓</span></a><nav class="cinema-nav" aria-label="World destinations"><a href="#life"><span>Life</span></a><a href="#activities"><span>Activities</span></a><a href="#goods"><span>Goods</span></a></nav><div class="cinema-progress" aria-hidden="true"><span></span></div></div>
+        <div class="cinema-bottom"><a class="cinema-discover" href="#your-day" data-text-hover><span class="cta-label">Find your good part</span> <span class="cta-arrow" aria-hidden="true" style="--arrow-turn:-90deg">↓</span></a><nav class="cinema-nav" aria-label="World destinations"><a href="#life"><span>Life</span></a><a href="#activities"><span>Activities</span></a><a href="#goods"><span>Goods</span></a></nav><div class="cinema-progress" aria-hidden="true"><span></span></div></div>
       </div>
     </section>
 
@@ -152,7 +156,7 @@
               <div class="activity-media" data-film="play"><img src="../assets/activity-play.jpg" alt="Play a little. A padel night under floodlights with spectators around the court." width="880" height="1168" loading="lazy"></div>
               <svg aria-hidden="true" viewBox="0 0 120 120"><circle cx="60" cy="60" r="55" fill="#e1f669"/><path d="M28 16Q87 54 29 105M91 15Q33 61 91 105" stroke="white" stroke-width="7" fill="none"/></svg>
               <h3>Play a little.</h3><p>Padel, tennis, a casual kickabout. Make room for the game and the pause after.</p>
-              <a href="https://www.instagram.com/vantori_me/" target="_blank" rel="noopener">Explore with us <span aria-hidden="true">↗</span></a>
+              <a href="https://www.instagram.com/vantori_me/" target="_blank" rel="noopener" data-text-hover><span class="cta-label">Explore with us</span> <span class="cta-arrow" aria-hidden="true" style="--arrow-turn:45deg">↗</span></a>
             </div>
           </article>
           <article class="activity-card">
@@ -160,7 +164,7 @@
               <div class="activity-media" data-film="music"><img src="../assets/activity-music.jpg" alt="Turn it up. A music pop-up at sunset with a crowd in front of the stage." width="880" height="1168" loading="lazy"></div>
               <svg aria-hidden="true" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#00285b"/><path d="M17 55A44 44 0 0 1 55 16M103 65A44 44 0 0 1 65 104M27 54A34 34 0 0 1 54 27M93 66A34 34 0 0 1 66 93" fill="none" stroke="#45c0e5" stroke-width="3"/><circle cx="60" cy="60" r="22" fill="#fac10a"/><circle cx="60" cy="60" r="5" fill="#00285b"/></svg>
               <h3>Turn it up.</h3><p>The song everyone knows. The evening nobody wants to end. Bring your people.</p>
-              <a href="https://www.instagram.com/vantori_me/" target="_blank" rel="noopener">Find the good moments <span aria-hidden="true">↗</span></a>
+              <a href="https://www.instagram.com/vantori_me/" target="_blank" rel="noopener" data-text-hover><span class="cta-label">Find the good moments</span> <span class="cta-arrow" aria-hidden="true" style="--arrow-turn:45deg">↗</span></a>
             </div>
           </article>
           <article class="activity-card">
@@ -168,11 +172,11 @@
               <div class="activity-media" data-film="together"><img src="../assets/activity-community.jpg" alt="Make it together. Neighbours gathered around a table at a community garden." width="880" height="1168" loading="lazy"></div>
               <svg aria-hidden="true" viewBox="0 0 120 120"><path fill="#fac10a" d="M41 25C48 -5 72 -5 79 25C110 7 118 37 97 49C133 59 116 90 93 83C109 116 73 122 60 99C43 126 14 112 27 83C-6 93 -8 56 23 49C-6 24 29 7 41 25Z"/><path stroke="#00285b" stroke-width="5" stroke-linecap="round" d="M51 44v8M69 44v8M41 63Q60 88 79 63" fill="none"/></svg>
               <h3>Make it together.</h3><p>A neighbourhood meet-up, a creative idea, a reason to gather. Start something good.</p>
-              <a href="#join">Bring us your idea <span aria-hidden="true">↗</span></a>
+              <a href="#join" data-text-hover><span class="cta-label">Bring us your idea</span> <span class="cta-arrow" aria-hidden="true" style="--arrow-turn:45deg">↗</span></a>
             </div>
           </article>
         </div>
-        <p class="follow">For dates and ways to join, follow <a href="https://www.instagram.com/vantori_me/" target="_blank" rel="noopener">@vantori_me ↗</a></p>
+        <p class="follow">For dates and ways to join, follow <a href="https://www.instagram.com/vantori_me/" target="_blank" rel="noopener" data-text-hover><span class="cta-label">@vantori_me</span> <span class="cta-arrow" aria-hidden="true" style="--arrow-turn:45deg">↗</span></a></p>
       </div>
     </section>
 
@@ -183,7 +187,7 @@
         <article class="goods-card"><div class="goods-image"><img src="../assets/world-w13.webp" alt="Vantori canvas tote with its blue concentric ring artwork" width="1024" height="1536" loading="lazy"><span class="goods-tag">FOR THE LITTLE PLANS</span></div><div class="goods-caption"><div><h3>Bags</h3><p>Bring a little extra.</p></div><a class="round-arrow" href="mailto:info@vantori.com?subject=Vantori%20Goods%20%E2%80%94%20Bags" aria-label="Ask about bags availability">↗</a></div></article>
         <article class="goods-card"><div class="goods-image"><img src="../assets/world-w14.webp" alt="White Vantori tumbler with its blue graphic in a quiet interior" width="1024" height="1536" loading="lazy"><span class="goods-tag">FOR THE NEXT SIP</span></div><div class="goods-caption"><div><h3>Drinkware</h3><p>Your everyday companion.</p></div><a class="round-arrow" href="mailto:info@vantori.com?subject=Vantori%20Goods%20%E2%80%94%20Drinkware" aria-label="Ask about drinkware availability">↗</a></div></article>
       </div>
-      <div class="goods-bottom"><p>Looking for apparel or another Vantori piece?</p><a class="text-link" href="mailto:info@vantori.com?subject=Vantori%20Goods%20enquiry">Ask the team <span aria-hidden="true">↗</span></a></div>
+      <div class="goods-bottom"><p>Looking for apparel or another Vantori piece?</p><a class="text-link" href="mailto:info@vantori.com?subject=Vantori%20Goods%20enquiry" data-text-hover><span class="cta-label">Ask the team</span> <span class="cta-arrow" aria-hidden="true" style="--arrow-turn:45deg">↗</span></a></div>
     </section>
 
 
@@ -204,7 +208,7 @@
           <label for="join-topic">What do you have in mind?</label><select id="join-topic"><option value="community">A community or local meet-up</option><option value="sport">A court or sports gathering</option><option value="culture">Music, culture or a creative project</option><option value="goods">A question about Vantori Goods</option><option value="other">Another good idea</option></select>
           <p>Include your city, who’s coming and when you’d like to get together.</p>
           <a class="action" id="join-email" href="mailto:info@vantori.com">Write to Vantori <span aria-hidden="true">↗</span></a>
-          <small>Opens a draft in your email app. Or write to <a href="mailto:info@vantori.com">info@vantori.com</a>.</small>
+          <small>Opens a draft in your email app. Or write to <a href="mailto:info@vantori.com" data-text-hover><span class="cta-label">info@vantori.com</span></a>.</small>
         </div>
       </div>
     </section>
@@ -213,10 +217,10 @@
       <header><h2 id="faq-title">BEFORE <em>YOU GO.</em></h2><p class="hand">A few good answers</p></header>
       <div class="faq-list">
       <details><summary>What is Vantori World?<span aria-hidden="true">+</span></summary><p>The stories and shared plans around Vantori. Life is our home for small rituals and fresh ideas. Activities bring people together.<span data-goods-only> Goods let you take a little of the world along.</span></p></details>
-      <details><summary>Where can I find activity dates?<span aria-hidden="true">+</span></summary><p>Follow <a href="https://www.instagram.com/vantori_me/" target="_blank" rel="noopener">@vantori_me on Instagram</a> for announcements and joining details. If you’d like to bring Vantori into a gathering of your own, <a href="#join">tell us your idea</a>.</p></details>
-      <details data-goods-only><summary>Can I buy Goods here?<span aria-hidden="true">+</span></summary><p>You can explore the edit here. For current availability, colours, prices and ordering details, <a href="mailto:info@vantori.com?subject=Vantori%20Goods%20enquiry">contact our team</a> and tell us which piece caught your eye.</p></details>
-      <details><summary>Where can I find the drinks?<span aria-hidden="true">+</span></summary><p>Explore the <a href="../drinks/">Vantori drinks</a>, then visit <a href="../#find">Find Vantori</a> for retailer and delivery routes in the UAE. Availability varies by location; check with the retailer.</p></details>
-      <details><summary>How can I collaborate with Vantori?<span aria-hidden="true">+</span></summary><p>Send your idea to <a href="mailto:info@vantori.com">info@vantori.com</a>. Include the city, the people you’re bringing together and any proposed timing so our team can understand the plan.</p></details>
+      <details><summary>Where can I find activity dates?<span aria-hidden="true">+</span></summary><p>Follow <a href="https://www.instagram.com/vantori_me/" target="_blank" rel="noopener" data-text-hover><span class="cta-label">@vantori_me on Instagram</span></a> for announcements and joining details. If you’d like to bring Vantori into a gathering of your own, <a href="#join" data-text-hover><span class="cta-label">tell us your idea</span></a>.</p></details>
+      <details data-goods-only><summary>Can I buy Goods here?<span aria-hidden="true">+</span></summary><p>You can explore the edit here. For current availability, colours, prices and ordering details, <a href="mailto:info@vantori.com?subject=Vantori%20Goods%20enquiry" data-text-hover><span class="cta-label">contact our team</span></a> and tell us which piece caught your eye.</p></details>
+      <details><summary>Where can I find the drinks?<span aria-hidden="true">+</span></summary><p>Explore the <a href="../drinks/" data-text-hover><span class="cta-label">Vantori drinks</span></a>, then visit <a href="../#find" data-text-hover><span class="cta-label">Find Vantori</span></a> for retailer and delivery routes in the UAE. Availability varies by location; check with the retailer.</p></details>
+      <details><summary>How can I collaborate with Vantori?<span aria-hidden="true">+</span></summary><p>Send your idea to <a href="mailto:info@vantori.com" data-text-hover><span class="cta-label">info@vantori.com</span></a>. Include the city, the people you’re bringing together and any proposed timing so our team can understand the plan.</p></details>
     </div>
     </section>
 
@@ -260,7 +264,37 @@
       </div>
     </aside>
   </main>
-  <footer class="site-footer"><div class="wrap"><div class="footer-top"><div class="footer-brand"><a href="../" aria-label="Vantori home"><img src="../assets/logo-white.png" alt="Vantori" width="1979" height="958"></a><p>Tasty Smart Refreshment.</p></div><nav aria-label="Vantori World footer"><span class="eyebrow">THE WORLD</span><a href="#life">Life</a><a href="#activities">Activities</a><a href="#goods">Goods</a><a href="#join">Join in</a></nav><nav aria-label="Vantori footer"><span class="eyebrow">THE DRINKS</span><a href="../drinks/">Explore the range</a><a href="../#find">Find Vantori</a></nav><div class="footer-contact"><span class="eyebrow">KEEP IN TOUCH</span><a href="https://www.instagram.com/vantori_me/" target="_blank" rel="noopener">Instagram ↗</a><a href="mailto:info@vantori.com">info@vantori.com</a><a href="tel:+97142262384">+971 4 226 2384</a></div></div><div class="footer-bottom"><span>© 2026 Vantori</span><span>UAE distribution: Hashemizadeh Trading Co. LLC</span><a href="#top">Back to top ↑</a></div></div></footer>
-  <div class="motion-control"><button class="js-only" id="motion-toggle" type="button" aria-pressed="false">Reduce page motion</button></div>
+  <footer class="vf">
+  <div class="vf-inner">
+    <div class="vf-grid">
+      <a class="vf-logo" href="../" aria-label="Vantori home"><img src="../assets/logo-white.png" width="1979" height="958" alt="Vantori"></a>
+      <nav aria-label="Drinks links">
+        <a class="vf-label" href="../drinks/" data-text-hover><span class="cta-label">Drinks</span></a>
+        <a href="../drinks/#original" data-text-hover><span class="cta-label">Vitamin C</span></a>
+        <a href="../drinks/#prebiotic" data-text-hover><span class="cta-label">Prebiotic Soda</span></a>
+        <a href="../#find" data-text-hover><span class="cta-label">Find Vantori</span></a>
+      </nav>
+      <nav aria-label="Explore Vantori World">
+        <a class="vf-label" href="#top" data-text-hover><span class="cta-label">Vantori World</span></a>
+        <a href="../#moments" data-text-hover><span class="cta-label">Your moments</span></a>
+        <a href="#life" data-text-hover><span class="cta-label">Vantori Life</span></a>
+        <a href="#activities" data-text-hover><span class="cta-label">Activities</span></a>
+        <a href="#join" data-text-hover><span class="cta-label">Join in</span></a>
+      </nav>
+      <div class="vf-contact">
+        <span class="vf-label">Say hello</span>
+        <a href="mailto:info@vantori.com" data-text-hover><span class="cta-label">info@vantori.com</span></a>
+        <a href="tel:+97142262384">+971 4 226 2384</a>
+        <a href="https://www.instagram.com/vantori_me/" target="_blank" rel="noopener noreferrer" data-text-hover><span class="cta-label">Instagram</span> <span class="cta-arrow" aria-hidden="true" style="--arrow-turn:45deg">↗</span></a>
+      </div>
+      <a class="vf-up" href="#top" aria-label="Back to top">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 35V5M6 19 20 5l14 14"/></svg>
+      </a>
+    </div>
+    <p class="vf-line"><span>Tasty</span> <span>Smart</span> <span>Refreshment</span></p>
+    <div class="vf-legal"><span>© 2026 Vantori</span><div class="motion-control"><button class="js-only" id="motion-toggle" type="button" aria-pressed="false">Reduce page motion</button></div><span>UAE distribution: Hashemizadeh Trading Co. LLC</span></div>
+  </div>
+</footer>
+
 </body>
 </html>
