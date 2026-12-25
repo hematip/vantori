@@ -64,7 +64,7 @@ const feature = p => `<article class="drink" id="${p.id}" aria-labelledby="${p.i
       <h3>Ingredients</h3><p>${nutrition[p.id].ingredients}</p>
       <p class="note">Check your pack for allergen information.</p>
       ${nutrition[p.id].warning?`<h3>Pack warning</h3><p>${nutrition[p.id].warning}</p>`:''}
-      <a class="contact" href="${mail(p)}">Ask about ${esc(p.short)} &#8599;</a>
+      <a class="contact" href="${mail(p)}">Ask about ${esc(p.short)} <svg class="link-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10M7 17 17 7" transform="rotate(0 12 12)"/></svg></a>
     </div>
   </div>
 </article>`;
@@ -89,7 +89,7 @@ const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
   ${feature(products[4])}
   ${upcoming()}
 </main>
-<footer class="site-footer wrap"><a class="footer-brand" href="../" aria-label="Vantori home"><img src="../assets/logo-navy.png" alt="Vantori" width="1979" height="958"></a><p>Tasty Smart Refreshment.</p><nav aria-label="Drinks footer"><a href="#top">The drinks</a><a href="../world/">Vantori World</a><a href="../#find">Find Vantori</a></nav><div class="footer-bottom"><span>© 2026 Vantori</span><a href="mailto:info@vantori.com">info@vantori.com</a><a href="https://www.instagram.com/vantori_me/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="#top">Back to top ↑</a></div></footer>
+<footer class="site-footer wrap"><a class="footer-brand" href="../" aria-label="Vantori home"><img src="../assets/logo-navy.png" alt="Vantori" width="1979" height="958"></a><p>Tasty Smart Refreshment.</p><nav aria-label="Drinks footer"><a href="#top">The drinks</a><a href="../world/">Vantori World</a><a href="../#find">Find Vantori</a></nav><div class="footer-bottom"><span>© 2026 Vantori</span><a href="mailto:info@vantori.com">info@vantori.com</a><a href="https://www.instagram.com/vantori_me/" target="_blank" rel="noopener noreferrer">Instagram <svg class="link-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10M7 17 17 7" transform="rotate(0 12 12)"/></svg></a><a href="#top">Back to top <svg class="link-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10M7 17 17 7" transform="rotate(-45 12 12)"/></svg></a></div></footer>
 <button class="motion-toggle" type="button" aria-pressed="false" hidden>Reduce page motion</button>
 </body></html>`;
 const dir=new URL('../src/drinks/',import.meta.url);mkdirSync(dir,{recursive:true});writeFileSync(new URL('index.html',dir),html.replace(/[ \t]+$/gm,''));

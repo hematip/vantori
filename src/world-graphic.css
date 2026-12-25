@@ -56,6 +56,28 @@
 .activity-poster.has-photo[aria-pressed=true]{outline:none}
 .activity-poster.has-photo:focus-visible{outline:2px solid #00285b;outline-offset:4px}
 
+@media (max-width: 700px) {
+  .activity-poster.has-photo[aria-pressed="true"] .poster-bottom {
+    background: #fac10a;
+    font-weight: 650;
+  }
+  .activity-poster.has-photo[aria-pressed="true"] .poster-bottom > span {
+    display: inline-grid;
+    place-items: center;
+    width: 1.25rem;
+    font-size: 0;
+    transform: none;
+  }
+  .activity-poster.has-photo[aria-pressed="true"] .poster-bottom > span::after {
+    content: "";
+    width: .38rem;
+    height: .7rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+}
+
 /* Goods photos (2026-09-28): one photo per tile, replacing the shared sprite. */
 .goods-shelf .goods-object .goods-object-image{background-size:cover!important;background-position:50% 55%!important;background-color:#00285b}
 .goods-shelf .goods-object.object-headwear .goods-object-image{background-image:url('assets/goods-headwear.webp')}

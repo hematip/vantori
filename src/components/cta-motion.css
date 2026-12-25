@@ -63,6 +63,11 @@ a[data-text-hover] > .cta-arrow {
   vertical-align: middle;
 }
 
+.link-arrow {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: -.125em;
+}
 .cta-arrow > svg { display: block; }
 
 @media (hover: hover) and (pointer: fine) {

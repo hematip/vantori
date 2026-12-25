@@ -17,6 +17,8 @@
   position: relative;
   width: 44px;
   height: 44px;
+  /* Align the visible strokes with the header gutter and retain the touch area. */
+  margin-right: -8px;
   padding: 0;
   border: 0;
   background: none;

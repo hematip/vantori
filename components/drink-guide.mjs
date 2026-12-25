@@ -16,7 +16,7 @@ export function guide(products,pack){
         <span>Prebiotic Soda<small>With inulin fibre</small>${arrow}</span>
       </a>
     </div>
-    <div class="scroll-hint" aria-hidden="true">&#8595;</div>
+    <div class="scroll-hint" aria-hidden="true"><svg class="link-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10M7 17 17 7" transform="rotate(135 12 12)"/></svg></div>
   </section>`;
 }
 export function upcoming(){
