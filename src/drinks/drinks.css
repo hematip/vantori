@@ -19,7 +19,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #005d9c;outline-offset:3p
 #zero{--paper:#00285b;--ink:white;--accent:#90dfff}
 #magnesium{--paper:#e9f69d;--ink:#003c38;--accent:#376014}
 #ginger{--paper:#00644e;--ink:white;--accent:#bcfda1}
-#prebiotic{--paper:#e2f6ff;--ink:#00285b;--glow:#68ccfd;--accent:#0071ab}
 .drink{
   position:relative;isolation:isolate;color:var(--ink);background:var(--paper);
   padding:0 var(--edge) clamp(74px,8vw,160px);
@@ -37,10 +36,7 @@ main {
 }
 .drink:has(.label-arch) {scroll-margin-top:var(--arch-height)}
 .drink:has(+ .drink .label-arch) {padding-bottom:calc(var(--arch-height) + clamp(16px, 2vw, 48px))}
-#prebiotic:before,#coming-soon:before{
-  content:"";position:absolute;inset:auto 0 calc(100% - 1px);height:min(4vw,70px);
-  background:inherit;clip-path:ellipse(55% 100% at 50% 100%);pointer-events:none;
-}
+
 .story,.fineprint{max-width:1450px;margin:auto}
 .story{
   position:relative;
@@ -83,17 +79,6 @@ td{text-align:right;font-weight:750}
 .recipe h3:not(:first-child){font-size:23px;margin-top:24px}
 .recipe .note,.note{font-size:13px;font-weight:600}
 .contact{display:inline-block;margin-top:22px;border-bottom:1px solid;font-weight:700}
-.pop{background:#0b1528;color:white;display:flex;align-items:center;justify-content:center;position:relative;height:min(80svh,880px);overflow:clip;isolation:isolate}
-.pop img{position:absolute;right:2%;height:110%;width:auto;mask-image:linear-gradient(90deg,transparent,black 24%,black 76%,transparent);z-index:-1}
-.pop span{width:86%;font:800 min(15vw,26vh)/.84 Barlow;text-transform:uppercase;letter-spacing:-.03em}
-#coming-soon{position:relative;text-align:center;background:#ffdd4d;padding:clamp(58px,6vw,98px) var(--edge)}
-#soon-title{font-size:clamp(50px,11vw,190px);margin-top:14px}
-.upcoming{display:flex;max-width:1230px;margin:46px auto 0;gap:2vw}
-figure{flex:1;min-width:0}
-.soda-pack{width:36%;margin:0 auto 30px;filter:drop-shadow(6px 11px 7px #00285b32);rotate:7deg}
-.strawberry .soda-pack{rotate:-6deg}
-figcaption{font-size:clamp(21px,2.8vw,46px)}
-figcaption small{display:block;font:600 14px DM,sans-serif;letter-spacing:0;text-transform:none;margin-top:10px}
 .site-footer{margin:auto;padding:58px var(--edge) 30px;display:flex;align-items:center;flex-wrap:wrap;gap:24px;font-size:14px;font-weight:600}
 .site-footer nav,.footer-bottom{display:flex;gap:20px;flex-wrap:wrap}
 .site-footer nav{margin-left:auto}

@@ -3,7 +3,7 @@
  if(!window.gsap||!window.ScrollTrigger)return;
  const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
  const disabled=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('text-zoom');
- const roots=()=>$$('#hero-title,.hero-photo-caption,.product-copy h3,#prebiotic-title,#moments-title,.moment-chapter h3,#activities-title,#goods-title,#find-title,#questions-title');
+ const roots=()=>$$('#hero-title,.hero-photo-caption,#moments-title,.moment-chapter h3,#activities-title,#goods-title,#find-title,#questions-title');
  const targets=input=>typeof input==='string'?$$(`${input}`):input instanceof Element?[input]:[...(input||[])];
  function wrap(node){
    const mask=document.createElement('span'),word=document.createElement('span');
@@ -63,20 +63,6 @@
      headline(opening,'#hero-title',.04,{duration:.82,spread:.19,y:112});
      support(opening,'.hero-copy > .eyebrow',0,{duration:.45,y:8});
      support(opening,'.hero-support > p',.24,{duration:.62,y:14});
-   },
-   collection(timeline,copies){
-     copies.forEach((copy,i)=>{
-       // The first product appears with the range crossfade.
-       if (i === 0) return;
-       const at=i-.08;
-       headline(timeline,$('h3',copy),at,{duration:.24,spread:.06});
-       support(timeline,$$('.product-small,.product-description,.product-benefit',copy),at+.035,{duration:.24,spread:.06,y:10});
-     });
-   },
-   prebiotic(timeline){
-     headline(timeline,'#prebiotic-title',.16,{duration:.78,spread:.15});
-     support(timeline,'.prebiotic-product-copy > .eyebrow',.1,{duration:.55,y:9});
-     support(timeline,'.soda-details > p,.soda-facts > div',2.46,{duration:.62,spread:.15,y:12});
    },
    moments(timeline,chapters){
      chapters.slice(1).forEach((chapter,i)=>{

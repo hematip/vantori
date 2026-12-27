@@ -6,23 +6,23 @@
   --site-gap:clamp(20px,2.5vw,48px);
 }
 .site-header, .vf, .world-section, .film-section.is-static .fs-stage,
-.wrap, section#coming-soon, .essence-band {
+.wrap, .essence-band {
   padding-inline:var(--site-inset);
 }
 .drink {--edge:var(--site-inset)}
 .scene-copy, .cinema-topline, .cinema-bottom {--gutter:var(--site-inset)}
 .vf-inner, .world-section .world-wrap, .drink .fineprint,
-.answers header, .answers .faq-list, #coming-soon .upcoming {max-width:none}
+.answers header, .answers .faq-list {max-width:none}
 .world-section, .daybook, .journal, .outings, .invitation, .answers {
   --space:var(--section-space);
   --world-space:var(--section-space);
 }
-section#coming-soon, .world-activities.activity-studio, .world-find,
+.world-activities.activity-studio, .world-find,
 .world-questions, .outings, .invitation, .answers.wrap, .day-layout,
 .film-section.is-static .fs-stage {padding-block:var(--section-space)}
 .moment-story {padding-top:var(--section-space)}
 .questions-list p, .faq-list p, .fineprint p {max-width:72ch}
-#coming-soon .upcoming .soda-pack {max-width:min(210px,21svh)}
+
 @media (min-width: 901px) {
   .wrap {width:100%}
   .hero-stage {--side:var(--site-inset);--center:69%}
@@ -38,10 +38,10 @@ section#coming-soon, .world-activities.activity-studio, .world-find,
     grid-area: 1 / 1;
     align-self: center;
   }
-  .prebiotic-product-copy {margin-left:var(--site-inset)}
+
   .product-bottom {left:var(--site-inset);right:var(--site-inset)}
-  .smart-wrap, .smart-scroll .smart-wrap {width:calc(100% - 2 * var(--site-inset))}
-  .smart-layout {container-type:inline-size;width:100%;padding-block:min(3vw,50px)}
+
+
   .questions-layout, .day-layout, .invitation .wrap {grid-template-columns:4fr 5fr}
   .questions-layout, .day-layout, .invitation .wrap, .drink .fineprint,
   .moments-heading, .moment-chapter, .moments-enhanced .moment-story-body {
@@ -51,22 +51,22 @@ section#coming-soon, .world-activities.activity-studio, .world-find,
   .last-sip .invitation-copy {padding-left:0}
   .drink .story {padding-inline:var(--site-inset)}
   .drink .voice h2, #magnesium .voice h2 {font-size:min(10cqw,170px)}
-  .vf-grid, #coming-soon .upcoming {column-gap:var(--site-gap)}
+  .vf-grid {column-gap:var(--site-gap)}
 }
 @media (min-width:1700px) {
-  .smart-layout {--smart-unit:min(1cqw,1.61svh,18px)}
-  #smart-title {font-size:calc(7.65 * var(--smart-unit))}
-  .smart-picker {max-width:calc(42 * var(--smart-unit));margin-block:calc(4 * var(--smart-unit)) calc(1.55 * var(--smart-unit))}
-  .smart-picker span {font-size:calc(2.85 * var(--smart-unit))}
-  .smart-layout .smart-visual {max-width:76svh}
+
+
+
+
+
   .journal-pinned .journal-page {grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--column-gap)}
   .journal-pinned .journal-images {height:min(56svh,30vw)}
   .moment-art-stack {height:min(74svh,980px)}
 }
 @media (min-width: 1400px) {
-  .smart-scroll .smart-wrap {padding-block:min(2vw,3svh)}
-  .smart-scroll .smart-layout {padding-block:min(2vw,3svh)}
-  .smart-scroll .smart-visual {max-width:74svh}
+
+
+
 }
 
 /* Anchor decorative lettering to the same artwork area at every width. */

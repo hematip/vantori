@@ -4,26 +4,6 @@
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
   let context;
-  const still = document.querySelector('.pop img');
-  const frames = new Map();
-  const url = i => '../assets/first-sip-can/f'+String(i).padStart(3,'0')+'.webp';
-  let desired = 1;
-  function showFrame(index) {
-    desired = index;
-    if (!frames.has(index)) {
-      // Keep a small window of decoded frames for reverse scrolling.
-      for (const key of frames.keys()) {
-        if (Math.abs(key - index) > 5) frames.delete(key);
-      }
-      const frame = new Image();
-      frames.set(index,frame);
-      frame.onload = () => { if (index === desired || (Math.abs(index - desired) < 3 && !frames.get(desired)?.naturalWidth)) still.src = frame.src; };
-      frame.src = url(index);
-    }
-    const frame = frames.get(index);
-    if (frame.complete && frame.naturalWidth) still.src = frame.src;
-  }
-
   function curlLabel(story, pattern, direction) {
     const arch = story.previousElementSibling;
     const bands = [...arch.querySelectorAll('.arch-band')];
@@ -78,10 +58,7 @@
     context?.revert();
     const reduced = media.matches || manual;
     document.documentElement.classList.toggle('motion-reduced',reduced);
-    if (reduced) {
-      showFrame(1);
-      return;
-    }
+    if (reduced) return;
     context = gsap.context(() => {
       const cleanups = [];
       const hero = gsap.timeline({scrollTrigger:{
@@ -90,7 +67,7 @@
       hero.to('.splash',{scale:1.16},0)
           .to('#drinks-title',{yPercent:-60},0)
           .to('.bottle',{rotation:24,yPercent:35,xPercent:24},0)
-          .to('.soda',{rotation:-18,yPercent:-50,xPercent:40},0)
+          .to('.shot-link',{rotation:-18,yPercent:-50,xPercent:40},0)
           .to('.duet span,.scroll-hint',{opacity:0,duration:.14},0);
 
       document.querySelectorAll('.story').forEach((story,i) => {
@@ -110,12 +87,6 @@
           motion.from(story.querySelector('.aura'),{scale:.5,duration:.45},0);
         }
       });
-      ScrollTrigger.create({
-        trigger:'.pop',start:'top bottom',end:'bottom top',
-        onUpdate:({progress}) => showFrame(1+Math.round(60*gsap.utils.clamp(0,1,(progress-.12)/.65)))
-      });
-      gsap.from('.soda-pack',{y:60,rotation:-16,stagger:.13,
-        scrollTrigger:{trigger:'.upcoming',start:'top bottom',end:'center 56%',scrub:true}});
       return () => cleanups.forEach(remove => remove());
     });
   }

@@ -3,16 +3,6 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 
-// Both ranges are visible; product links retain the Vitamin collection controls.
-$$('[data-product-link]').forEach(link=>link.addEventListener('click',e=>{
-  const control=$(`[data-product="${link.dataset.productLink}"]`);
-  control.click();
-  if(!reduced.matches&&!document.documentElement.classList.contains('text-zoom')&&window.ScrollTrigger){
-    e.preventDefault();e.stopPropagation();history.replaceState(null,'','#drinks');
-    control.focus({preventScroll:true});
-  }
-}));
-
 $$('[data-goods]').forEach(button=>button.addEventListener('click',()=>{
   $$('[data-goods]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.goods===button.dataset.goods)));
   const link=$('#goods-contact');

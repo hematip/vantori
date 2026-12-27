@@ -14,7 +14,7 @@
 .duet{position:absolute;inset:0 0 var(--hero-tail);display:grid;place-items:center}
 .duet a{position:absolute;top:27%;height:min(57cqh,34cqw);width:max-content;max-width:22%;display:block}
 .duet .bottle{right:50%;rotate:-13deg;z-index:1}
-.duet .soda{left:51.5%;rotate:13deg;top:30%;height:min(54cqh,32cqw)}
+.duet .shot-link{left:51.5%;rotate:13deg;top:30%;height:min(54cqh,32cqw)}
 .duet .packshot{width:auto;height:100%;max-width:none;filter:drop-shadow(1.3cqw 2cqh 1.4cqh #00468952);transition:scale .45s,rotate .45s}
 .duet span{
   position:absolute;white-space:nowrap;top:47%;color:var(--navy);
@@ -23,27 +23,27 @@
 .duet small{display:block;font:700 clamp(13px,1.15cqw,21px)/1.4 DM,sans-serif;margin-top:.4em}
 .duet span svg{position:absolute;width:min(8cqw,14cqh);top:100%;transition:translate .4s}
 .bottle span{right:123%;rotate:6deg}
-.soda span{left:130%;rotate:-7deg}
+.shot-link span{left:130%;rotate:-7deg}
 .bottle span svg{left:77%}
-.soda span svg{right:80%;scale:-1 1}
+.shot-link span svg{right:80%;scale:-1 1}
 .duet a:focus-visible{outline-color:white}
 .scroll-hint{position:absolute;bottom:calc(var(--hero-tail) + 6cqh);left:50%;translate:-50%;font:600 min(36px,4cqh) DM;color:var(--navy)}
 @media(hover:hover){
   .duet a:hover .packshot{scale:1.085;rotate:7deg}
-  .duet .soda:hover .packshot{rotate:-7deg}
+  .duet .shot-link:hover .packshot{rotate:-7deg}
   .duet a:hover span svg{translate:13% -5%}
-  .duet .soda:hover span svg{translate:-13% -5%}
+  .duet .shot-link:hover span svg{translate:-13% -5%}
 }
 @media(max-aspect-ratio:6/5){
   #families{height:clamp(500px,calc(100svh - var(--nav)),108vw)}
   .splash{object-fit:cover;object-position:30%}
   .duet a{top:29%;height:min(51cqh,50cqw)}
-  .duet .soda{top:31%;height:min(48cqh,47cqw)}
+  .duet .shot-link{top:31%;height:min(48cqh,47cqw)}
   .duet span{top:74%;font-size:4.7cqw}
   .bottle span{right:109%}
-  .soda span{left:104%}
+  .shot-link span{left:104%}
   .duet span svg{top:auto;bottom:105%;scale:1 -1}
-  .soda span svg{scale:-1 -1}
+  .shot-link span svg{scale:-1 -1}
 }
 @media(max-width:700px) and (max-aspect-ratio:6/5){
   #families{height:clamp(510px,calc(100svh - var(--nav)),183vw)}
@@ -51,10 +51,10 @@
   #drinks-title{font-size:min(20cqw,13cqh);top:5cqh}
   #drinks-title em{display:block;font-size:1.4em}
   .duet a{top:33%;height:min(40cqh,69cqw);max-width:35%}
-  .duet .soda{top:35%;height:min(38cqh,66cqw);left:53%}
+  .duet .shot-link{top:35%;height:min(38cqh,66cqw);left:53%}
   .duet span{top:106%;font-size:7.1cqw}
   .bottle span{right:57%;rotate:10deg}
-  .soda span{left:34%;rotate:-10deg;top:105%}
+  .shot-link span{left:34%;rotate:-10deg;top:105%}
   .duet small{font-size:clamp(10px,2.7cqw,15px)}
   .duet span svg{display:none}
   .scroll-hint{bottom:calc(var(--hero-tail) + 3cqh);font-size:26px}
