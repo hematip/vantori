@@ -1,9 +1,1 @@
-.vercel/
-.vercel-old/
-node_modules/
-.env
-.env.*
-!.env.example
-/drinks-preview/
-/world-preview/
-/image-briefs/
+.vercel
