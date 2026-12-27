@@ -25,7 +25,7 @@
 .motion-on .vitamins .p0>span{transition:none}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
  .family:is(:hover,:focus-visible){flex:1.5}
- .family:is(:hover,:focus-visible) .piece>span{transform:translateX(calc(var(--x)*1.22)) rotate(calc(var(--angle,0deg)*.45)) scale(var(--size,1))}
+ .vitamins:is(:hover,:focus-visible) .piece>span{transform:translateX(calc(var(--x)*1.22)) rotate(calc(var(--angle,0deg)*.45)) scale(var(--size,1))}
 }
 @media(min-width:701px) and (max-width:850px){
  .motion-on .families{min-height:700px}
