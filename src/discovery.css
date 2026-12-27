@@ -63,7 +63,20 @@
   clip-path:polygon(35% 1%,65% 1%,74% 2%,78% 4%,78% 7%,75% 8%,77% 13%,75% 15%,78% 21%,84% 25%,94% 30%,97% 33%,97% 92%,95% 96%,88% 98%,72% 99.3%,28% 99.3%,12% 98%,5% 96%,3% 92%,3% 33%,6% 30%,16% 25%,22% 21%,17% 21%,16% 12%,24% 9%,22% 7%,22% 4%,26% 2%);
 }
 .shot-glass{width:auto;max-width:none;aspect-ratio:426/1188}
-.moment-story .moment-art-1 img.moment-photo{height:142%;object-position:center 16%}
+/* Keep both friends in frame, including the sticky desktop copies. */
+.moment-story .moment-art-stack {
+  height: auto;
+  aspect-ratio: 1.24;
+  max-height: min(610px, calc(100svh - var(--nav) - 120px));
+}
+.moment-story .moment-chapter > .moment-chapter-art { aspect-ratio: 1.24; }
+.moment-story .moment-art-0 .moment-photo { object-position: 45% 20%; }
+.moment-story .moment-art-1 .moment-photo { object-position: center 12%; }
+.moment-story .moment-art-2 .moment-photo { object-position: 75% 16%; }
+#moments .moment-chapter-art::after {
+  background: radial-gradient(ellipse 75% 58% at bottom left, #001c46db, transparent);
+}
+.moment-story .moment-art-word > span { margin-top: 8px; font-size: .65rem; }
 @media(min-width:701px) and (max-aspect-ratio:1/1){
  .shot-view{flex-direction:column;text-align:center;background:radial-gradient(ellipse 75% 52% at 50% 30%,var(--light),var(--bg))}
  .shot-art{order:0;width:min(48svh,78vw)}
