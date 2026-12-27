@@ -1,13 +1,6 @@
-.vitamin-view,.shot-view{min-height:calc(100svh - var(--nav));display:flex;align-items:center;justify-content:center;overflow:hidden;padding:5svh 5vw}
-.vitamin-view{flex-direction:column;text-align:center;background:radial-gradient(ellipse at 50% 40%,#fffdf3,#ffe889)}
+.shot-view{min-height:calc(100svh - var(--nav));display:flex;align-items:center;justify-content:center;overflow:hidden;padding:5svh 5vw}
 .range-tag{font-size:.77rem;letter-spacing:.15em;font-weight:750;text-transform:uppercase}
-.vitamin-view h2,.shot-copy h2{font:800 min(8vw,11svh)/.91 Barlow,Impact,sans-serif;letter-spacing:-.025em;text-transform:uppercase;margin:2svh 0}
-.vitamin-row{display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,1200px);margin-top:4svh;gap:2svh 1vw}
-.vitamin-row a{display:grid;gap:4px}
-.vitamin-glass{width:100%;height:min(42svh,32vw);object-fit:contain;filter:drop-shadow(0 14px 10px #6e410735);margin-bottom:2svh;transition:rotate .4s}
-.vitamin-row a:hover .vitamin-glass{rotate:6deg}
-.vitamin-row strong{font-size:clamp(1rem,1.8vw,2rem);letter-spacing:-.04em}
-.vitamin-row small{font-size:.9rem}
+.shot-copy h2{font:800 min(8vw,11svh)/.91 Barlow,Impact,sans-serif;letter-spacing:-.025em;text-transform:uppercase;margin:2svh 0}
 .shot-panel{--fg:#781027;--accent:#bc2440;--bg:#ffd0c8;--light:#fff4e8;--button:#fff}
 .r3charge{--fg:#fff;--accent:#63edff;--bg:#001337;--light:#0075ac;--button:#001337}
 .shot-view{color:var(--fg);background:radial-gradient(ellipse 52% 82% at 72% 48%,var(--light),var(--bg));gap:2vw}
@@ -43,11 +36,7 @@
 .shot-info td{text-align:right}
 .shot-info a{text-decoration:underline}
 @media(max-width:700px){
- .vitamin-view,.shot-view{padding:3svh 4vw;text-align:center;font-size:.87rem}
- .vitamin-view h2{font-size:10vw}
- .vitamin-row{grid-template-columns:1fr 1fr;margin-top:2svh}
- .vitamin-glass{height:min(20svh,47vw);margin-bottom:4px}
- .vitamin-row small{font-size:.76rem}
+ .shot-view{padding:3svh 4vw;text-align:center;font-size:.87rem}
  .shot-view{flex-direction:column;background:radial-gradient(ellipse 80% 47% at 50% 27%,var(--light),var(--bg))}
  .shot-art{order:0;width:min(46svh,86vw)}
  .shot-copy{width:100%}
@@ -60,10 +49,7 @@
  .moment-story .moment-chapter-art{max-height:42svh}
 }
 @media(prefers-reduced-motion:no-preference){
- .arrived .vitamin-glass,.arrived .shot-copy{animation:rise-in .75s cubic-bezier(.16,.85,.3,1) both}
- .arrived a:nth-child(2) .vitamin-glass{animation-delay:.09s}
- .arrived a:nth-child(3) .vitamin-glass{animation-delay:.18s}
- .arrived a:nth-child(4) .vitamin-glass{animation-delay:.27s}
+ .arrived .shot-copy{animation:rise-in .75s cubic-bezier(.16,.85,.3,1) both}
  .arrived .shot-glass{animation:pour-in 1s cubic-bezier(.2,.82,.22,1.15) both}
  .arrived .shot-art i{animation:bloom 1.3s ease-out both}
  .r3charge .arrived .shot-art:after{animation:flash 1s ease-out both}
@@ -93,4 +79,147 @@
  .moment-story .moment-match{padding-top:10px;gap:6px}
  .moment-story .moment-match h4{font-size:.94rem;margin:4px 0}
  .moment-story .moment-match .text-link{gap:6px;font-size:.7rem}
+}
+
+/* The full collection stays visible while one blend is highlighted. */
+.vitamin-view {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100svh - var(--nav));
+  padding: 2.5svh 4vw;
+  text-align: center;
+  background: #fffbef;
+}
+.vitamin-view h2 {
+  font: 800 min(9vw, 12svh)/.95 Barlow, Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -.025em;
+  margin: 1.2svh 0 2.5svh;
+}
+.vitamin-view h2 span { position: relative; }
+.vitamin-view h2 svg {
+  position: absolute;
+  width: 106%;
+  left: -3%;
+  top: 89%;
+  stroke: #0093d7;
+  stroke-width: 6;
+}
+.vitamin-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 1640px);
+  margin-top: 5svh;
+}
+.blend-original { --color: #ffc624; --tilt: -9deg; --start: 150%; --origin: 15%; --delay: 0s; }
+.blend-zero { --color: #91dafe; --tilt: 6deg; --start: 50%; --origin: 38%; --delay: .06s; }
+.blend-magnesium { --color: #c9e865; --tilt: -6deg; --start: -50%; --origin: 62%; --delay: .12s; }
+.blend-ginger { --color: #ffa47a; --tilt: 9deg; --start: -150%; --origin: 85%; --delay: .18s; }
+.blend {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .4rem;
+  padding-block: .5rem;
+}
+/* The section is the containing block for each expanding wash. */
+.blend::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: color-mix(in srgb, var(--color) 42%, #fff);
+  clip-path: circle(0 at var(--origin) 56%);
+}
+.blend-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: min(42svh, 33vw, 530px);
+  margin-bottom: 2.5svh;
+}
+.blend-rays {
+  position: absolute;
+  height: 15%;
+  top: -2%;
+  right: 50%;
+  transform: translateX(-115%);
+  stroke-width: 5;
+}
+.blend-ginger .blend-rays { left: 50%; transform: translateX(115%) scaleX(-1); }
+.blend-sun {
+  position: absolute;
+  width: min(86%, 34svh, 420px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color);
+}
+.blend-sun .fizz:first-child { left: 3%; top: 17%; width: 9%; }
+.blend-sun .fizz:nth-child(2) { left: 13%; top: 8%; width: 4%; }
+.blend-sun .fizz:last-child { right: 1%; bottom: 12%; width: 12%; }
+.blend:nth-child(even) .blend-sun { rotate: 154deg; }
+.blend-pack {
+  position: absolute;
+  inset: 0;
+  rotate: var(--tilt);
+}
+.vitamin-glass {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(4px 12px 8px #502d0821) drop-shadow(8px 18px 14px #00285b22);
+}
+.blend strong {
+  display: flex;
+  gap: .27em;
+  align-items: center;
+  font: 800 clamp(1.6rem, 3vw, 3.2rem)/1 Barlow, Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -.015em;
+}
+.blend .icon { width: .56em; height: .56em; stroke-width: 2.3; }
+.blend small { font-size: clamp(.85rem, 1.15vw, 1.15rem); font-weight: 550; }
+.blend:focus-visible { outline-offset: -2px; }
+@media (hover: hover) {
+  .blend:hover::before { clip-path: circle(140% at var(--origin) 56%); }
+  .blend:hover .blend-pack { translate: 0 -3%; scale: 1.08; rotate: 0deg; }
+}
+.blend:focus-visible::before { clip-path: circle(140% at var(--origin) 56%); }
+.blend:focus-visible .blend-pack { translate: 0 -3%; scale: 1.08; rotate: 0deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .blend::before { transition: clip-path .55s cubic-bezier(.22,.7,.25,1); }
+  .blend-pack { transition: translate .35s, scale .35s, rotate .35s; }
+  .arrived .blend-art {
+    animation: unpack .78s cubic-bezier(.16,.78,.28,1) var(--delay) backwards;
+  }
+  .arrived .blend-sun {
+    animation: sun-open .6s cubic-bezier(.15,.82,.22,1) calc(.2s + var(--delay)) backwards;
+  }
+}
+@keyframes unpack {
+  from { transform: translate(var(--start), var(--rise, 12%)) rotate(calc(var(--tilt) * -2)); opacity: 0; }
+  30% { opacity: 1; }
+}
+@keyframes sun-open { from { transform: scale(0); } }
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  .vitamin-view { padding: 2.5svh 3vw; }
+  .vitamin-view h2 { font-size: min(12vw, 8svh); margin: 1svh 0 1.7svh; }
+  .vitamin-view h2 + p { font-size: clamp(.76rem, 3.4vw, 1rem); }
+  .vitamin-row { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 2.5svh; row-gap: 2svh; }
+  .blend { gap: .25rem; padding: 0; }
+  .blend:nth-child(odd) { --start: 50%; --origin: 26%; }
+  .blend:nth-child(even) { --start: -50%; --origin: 74%; }
+  .blend:nth-child(-n+2) { --rise: 62%; }
+  .blend:nth-child(n+3) { --rise: -62%; }
+  .blend-art { height: min(22svh, 50vw); margin-bottom: 1.4svh; }
+  .blend-sun { width: min(80%, 17svh); }
+  .blend strong { font-size: clamp(1.25rem, 6vw, 2.15rem); }
+  .blend small { font-size: clamp(.76rem, 3.2vw, 1rem); }
 }

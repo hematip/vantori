@@ -63,7 +63,7 @@
   box-shadow:inset 1px 2px 6px #088cc449,inset -2px -3px 4px #fff9,1px 4px 8px #00679812;
 }
 /* Refract the sun's edge inside the upper-left drop. */
-.fizz:nth-child(1){
+.hero .fizz:nth-child(1){
   width:8%;top:14%;left:5%;
   background:
     radial-gradient(ellipse 10% 8% at 27% 23%,white 12%,#fffe 36%,transparent 100%),

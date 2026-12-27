@@ -40,7 +40,7 @@ function animateOpening(tl){
    .to('.hero-copy',{y:'-=48',autoAlpha:0,duration:.32,ease:'power1.in'},'open')
    .to('.hero-bottom',{autoAlpha:0,duration:.22},'open')
    .to('.glass-sheen',{x:635,duration:.48,ease:'sine.inOut'},'open')
-   .to('.flavour-note,.sun-rays,.fizz',{autoAlpha:0,duration:.16},'open')
+   .to('.flavour-note,.sun-rays,.hero .fizz',{autoAlpha:0,duration:.16},'open')
    .to('.hero-sun',{scale:1.28,autoAlpha:0,duration:.38,ease:'sine.in'},'open+=.09')
    // Keep the photographed bottle directly behind the pack as the frame opens.
    .fromTo('.hero-photo>img',{
