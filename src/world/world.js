@@ -101,16 +101,12 @@
   const refreshLayout = () => {window.ScrollTrigger?.refresh();lenis?.resize();};
   document.querySelectorAll('.faq-list details').forEach(item=>listen(item,'toggle',refreshLayout));
 
-  // Mail links prepare an honest, topic-specific draft; nothing is submitted here.
   const topic = document.querySelector('#join-topic');
-  const composeLink = () => {
-    const names = {community:'Community / meet-up',sport:'Court / sports gathering',culture:'Music / culture / creative project',goods:'Vantori Goods',other:'Another good idea'};
-    const subject = `Vantori World — ${names[topic.value]}`;
-    const body = topic.value === 'goods' ? 'Hello Vantori,\n\nI would like to ask about:\nPiece / category:\nPreferred colour:\nCity:\n\nPlease share current availability and ordering details.\n' : 'Hello Vantori,\n\nHere is my idea:\nCity:\nWho it is for:\nProposed timing:\nA little about the plan:\n\n';
-    document.querySelector('#join-email').href = `mailto:info@vantori.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const updateContactLink = () => {
+    document.querySelector('#join-contact').href = '../contact/?topic=' + encodeURIComponent(topic.value);
   };
-  listen(topic, 'change', composeLink);
-  composeLink();
+  listen(topic, 'change', updateContactLink);
+  updateContactLink();
 
   function mountMotion() {
     if (!window.gsap || !window.ScrollTrigger) return;

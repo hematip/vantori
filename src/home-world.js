@@ -6,7 +6,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 $$('[data-goods]').forEach(button=>button.addEventListener('click',()=>{
   $$('[data-goods]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.goods===button.dataset.goods)));
   const link=$('#goods-contact');
-  link.href='mailto:info@vantori.com?subject='+encodeURIComponent('Vantori Goods — '+button.dataset.goods);
+  link.href='contact/?topic=goods&item='+encodeURIComponent(button.dataset.goods);
   link.replaceChildren(document.createTextNode('Ask about '+button.dataset.goods+' '));
   const arrow=document.createElement('span');arrow.setAttribute('aria-hidden','true');arrow.innerHTML='<svg class="link-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10M7 17 17 7" transform="rotate(0 12 12)"/></svg>';link.append(arrow);
   const notes={Headwear:'For sunny plans and everyday outings.',Bags:'For what you take along, wherever the day goes.',Apparel:'A little Vantori in your everyday rotation.',Drinkware:'For the drink you bring and the pause you make.'};

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Us | Vantori</title><link rel="icon" href="../assets/logo-navy.png">
+<link rel="stylesheet" href="../world/world.css"><link rel="stylesheet" href="../components/site-header.css">
+<link rel="stylesheet" href="../components/site-footer.css"><link rel="stylesheet" href="../components/site-grid.css">
+<link rel="stylesheet" href="contact.css"><script defer src="../components/site-header.js"></script><script defer src="contact.js"></script>
+</head><body><a class="skip-link" href="#main">Skip to contact form</a>
+<header class="site-header" id="top" data-site-header>
+    <a class="brand" href="../" aria-label="Vantori home"><img src="../assets/logo-navy.png" alt="Vantori" width="1979" height="958"></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="../" data-text-hover><span class="cta-label">Home</span></a><a href="../drinks/" data-text-hover><span class="cta-label">Drinks</span></a><a href="../world/" data-text-hover><span class="cta-label">Vantori World</span></a></nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="compact-nav" aria-label="Open menu"></button>
+    <nav id="compact-nav" class="compact-nav" aria-label="Compact navigation" hidden><a href="../" data-text-hover><span class="cta-label">Home</span></a><a href="../drinks/" data-text-hover><span class="cta-label">Drinks</span></a><a href="../world/" data-text-hover><span class="cta-label">Vantori World</span></a><div class="compact-world" aria-label="World chapters"><a href="../world/#life" data-text-hover><span class="cta-label">Life</span></a><a href="../world/#series" data-text-hover><span class="cta-label">Series</span></a><a href="../world/#goods" data-text-hover><span class="cta-label">Goods</span></a><a href="../world/#join" data-text-hover><span class="cta-label">Join in</span></a></div></nav>
+  </header>
+<main id="main" class="contact">
+ <div class="intro"><h1>CONTACT<br><em>US.</em></h1>
+ <p>Got a question about a drink, a shop in mind or an idea to share? Get in touch.</p>
+ <img src="../assets/world-w06.webp" width="2000" height="1131" alt="Two friends sharing a Vantori after padel">
+ <address><a href="mailto:info@vantori.com">info@vantori.com</a><a href="tel:+97142262384">+971 4 226 2384</a></address></div>
+ <form id="enquiry" action="/api/contact" method="post">
+ <h2>Send a message</h2>
+ <label>What’s it about?<select name="topic" required><option value="general">General enquiry</option><option value="product">Product information</option><option value="distribution">Distribution & retail</option><option value="community">Community & meet-ups</option><option value="sport">Sport & events</option><option value="culture">Music & creative projects</option><option value="goods">Vantori Goods</option><option value="other">Something else</option></select></label>
+ <div class="pair"><label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
+ <label>Company<input name="company" autocomplete="organization" required maxlength="140"></label></div>
+ <div class="pair"><label>Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+ <label>Phone<input type="tel" name="phone" autocomplete="tel" required maxlength="40"></label></div>
+ <label>Your message<textarea name="message" rows="5" required maxlength="3000"></textarea></label>
+ <div class="trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+ <button type="submit">Send message <span aria-hidden="true">↗</span></button>
+ <p role="status" aria-live="polite"></p></form></main><footer class="vf">
+  <div class="vf-inner">
+    <div class="vf-grid">
+      <a class="vf-logo" href="../" aria-label="Vantori home"><img src="../assets/logo-white.png" width="1979" height="958" alt="Vantori"></a>
+      <nav aria-label="Drinks links">
+        <a class="vf-label" href="../drinks/" data-text-hover><span class="cta-label">Drinks</span></a>
+        <a href="../drinks/#original" data-text-hover><span class="cta-label">Vitamin C</span></a>
+        <a href="../drinks/#collag3n" data-text-hover><span class="cta-label">COLLAG3N Shot</span></a>
+        <a href="../drinks/#r3charge" data-text-hover><span class="cta-label">R3CHARGE Shot</span></a>
+        <a href="../#find" data-text-hover><span class="cta-label">Find Vantori</span></a>
+      </nav>
+      <nav aria-label="Explore Vantori World">
+        <a class="vf-label" href="../world/" data-text-hover><span class="cta-label">Vantori World</span></a>
+        <a href="../#moments" data-text-hover><span class="cta-label">Your moments</span></a>
+        <a href="../world/#life" data-text-hover><span class="cta-label">Vantori Life</span></a>
+        <a href="../world/#series" data-text-hover><span class="cta-label">Series</span></a>
+        <a href="../world/#join" data-text-hover><span class="cta-label">Join in</span></a>
+      </nav>
+      <div class="vf-contact">
+        <a class="vf-label" href="../contact/">Contact us</a>
+        <a href="mailto:info@vantori.com" data-text-hover><span class="cta-label">info@vantori.com</span></a>
+        <a href="tel:+97142262384">+971 4 226 2384</a>
+        <a href="https://www.instagram.com/vantori_me/" target="_blank" rel="noopener noreferrer" data-text-hover><span class="cta-label">Instagram</span> <span class="cta-arrow" aria-hidden="true" style="--arrow-turn:45deg"><svg class="link-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10M7 17 17 7" transform="rotate(0 12 12)"/></svg></span></a>
+      </div>
+      <a class="vf-up" href="#top" aria-label="Back to top">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 35V5M6 19 20 5l14 14"/></svg>
+      </a>
+    </div>
+    <p class="vf-line"><span>Tasty</span> <span>Smart</span> <span>Refreshment</span></p>
+    <div class="vf-legal"><span>© 2026 Vantori</span><span>UAE distribution: Hashemizadeh Trading Co. LLC</span></div>
+  </div>
+</footer></body></html>

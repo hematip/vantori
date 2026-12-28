@@ -98,11 +98,12 @@ addEventListener('load',()=>{document.fonts.ready.then(()=>{
  // Measure only after font/pin refresh has restored the final document geometry.
  requestAnimationFrame(()=>{align();requestAnimationFrame(align);});
  // On narrow screens the hero pin can settle after the initial fragment jump.
- if(initialHash==='#drinks'){
+ const section=document.getElementById(initialHash.slice(1));
+ if(section && section.closest('main')){
   const controller=new AbortController();
   const timer=setTimeout(()=>{
    controller.abort();
-   if(Math.abs($('#drinks').getBoundingClientRect().top-$('.site-header').offsetHeight)>2)align();
+   if(Math.abs(section.getBoundingClientRect().top-$('.site-header').offsetHeight)>2)align();
   },320);
   for(const event of ['pointerdown','touchstart','wheel','keydown']){
    window.addEventListener(event,()=>{clearTimeout(timer);controller.abort();},{passive:true,signal:controller.signal});

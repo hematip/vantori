@@ -6,6 +6,7 @@ const mime = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8
 const server = http.createServer((request,response) => {
   let pathname;
   try {pathname=decodeURIComponent(new URL(request.url,'http://localhost').pathname);} catch {response.writeHead(400);return response.end();}
+  if (pathname === '/api/contact') return require('./src/api/contact.js')(request, response);
   let file=path.resolve(root,'.'+pathname);
   if(file!==root&&!file.startsWith(root+path.sep)){response.writeHead(403);return response.end();}
   if(fs.existsSync(file)&&fs.statSync(file).isDirectory()) file=path.join(file,'index.html');
