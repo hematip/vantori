@@ -19,7 +19,7 @@
 
   // CSS owns the image transform; pointer input supplies only a small pan offset.
   const hoverPointer = matchMedia('(hover: hover) and (pointer: fine)');
-  const activityMedia = [...document.querySelectorAll('.activity-media,.goods-image')];
+  const activityMedia = [...document.querySelectorAll('.goods-image')];
   let activityHoverFrame = null;
   let activityHoverPoint = null;
   const resetActivityHover = () => {
@@ -79,6 +79,7 @@
       lenis.scrollTo(window.scrollY, {immediate:true});
       lenis.scrollTo(destination.id === 'top' ? 0 : destination, {offset:0, immediate:!animate, duration:.8});
     }
+    else if (destination.closest('.vantori-series')) destination.scrollIntoView({block:'start',behavior:'instant'});
     else window.scrollTo({top:destination.id === 'top' ? 0 : window.scrollY + destination.getBoundingClientRect().top - headerOffset(), behavior:'instant'});
   }
   function restoreFragment() {
@@ -97,47 +98,6 @@
     else window.scrollTo({top:position,behavior:'instant'});
   });
 
-  // Supply each approved short film here. Empty slots keep the original still with no play button.
-  const films = {play:'', music:'', together:''};
-  const clips = [];
-  document.querySelectorAll('[data-film]').forEach(frame => {
-    const src = films[frame.dataset.film];
-    if (!src) return;
-    const video = document.createElement('video');
-    const poster = frame.querySelector('img');
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.hidden = true;
-    video.poster = poster.src;
-    video.loop = video.muted = video.playsInline = true;
-    video.preload = 'metadata';
-    video.setAttribute('aria-hidden','true');
-    frame.append(video,button);
-    let inView = false, paused = false, manual = false;
-    const label = () => {
-      button.classList.toggle('playing',!video.paused);
-      button.setAttribute('aria-label',(video.paused ? 'Play ' : 'Pause ') + frame.dataset.film + ' video');
-    };
-    const sync = () => {
-      if (inView && !document.hidden && !paused && (manual || !reduceMotion())) video.play().catch(label);
-      else video.pause();
-    };
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.intersectionRatio >= .4;
-      if (!inView) manual = false;
-      sync();
-    },{threshold:[0,.4]});
-    listen(video,'loadedmetadata',()=>{button.hidden=false;label()});
-    listen(video,'play',label);
-    listen(video,'pause',label);
-    listen(video,'error',()=>{observer.disconnect();video.remove();button.remove()});
-    listen(button,'click',()=>{paused=!video.paused;manual=!paused;sync()});
-    listen(document,'visibilitychange',sync);
-    listen(window,'pagehide',()=>{observer.disconnect();video.pause()});
-    clips.push(()=>{manual=false;sync()});
-    video.src = src;
-    observer.observe(frame);
-  });
   const refreshLayout = () => {window.ScrollTrigger?.refresh();lenis?.resize();};
   document.querySelectorAll('.faq-list details').forEach(item=>listen(item,'toggle',refreshLayout));
 
@@ -196,7 +156,6 @@
       }
 
       let resetJournal;
-      clips.forEach(sync=>sync());
       if (!reduce) {
         if (context.conditions.spread) resetJournal = journal.mount();
         const entrance = (trigger, end = 'center 62%') => ({
@@ -205,14 +164,6 @@
         const prints = gsap.timeline({scrollTrigger:entrance('.prints')});
         prints.from('.lift',{xPercent:33,yPercent:13,rotation:11,ease:'power2.out'},0)
           .from('.pause',{xPercent:-36,yPercent:18,rotation:-14,ease:'power2.out'},0);
-        const cards = gsap.utils.toArray('.activity-card');
-        cards.forEach((card,i)=>{
-          gsap.from(card,{
-            xPercent:desktop ? (1-i)*78 : (i===1 ? 14 : -14),
-            yPercent:desktop ? 12 : 5, rotation:(i-1)*-12,
-            ease:'power2.out',scrollTrigger:entrance(desktop ? '.posters' : card, 'top 38%')
-          });
-        });
         gsap.from('.postcard',{rotation:-7,yPercent:16,scrollTrigger:entrance('.invitation')});
         const sip = gsap.timeline({
           scrollTrigger: entrance('.sip-art', 'center 65%'),

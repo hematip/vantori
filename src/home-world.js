@@ -13,19 +13,6 @@ $$('[data-goods]').forEach(button=>button.addEventListener('click',()=>{
   $('.goods-selection').textContent=notes[button.dataset.goods];
 }));
 
-const activityContent={
-  play:{title:'For the social side of sport.',copy:'Padel with friends. A kickabout after work. If you bring people together through play, let’s talk.',subject:'Vantori sport collaboration'},
-  music:{title:'Give your city a little volume.',copy:'Music, makers and fresh ideas. Have a creative gathering or a pop-up in mind? We’d love to hear about it.',subject:'Vantori creative collaboration'},
-  community:{title:'Good things start with your people.',copy:'A shared interest. A neighbourhood plan. If your idea brings people together, let’s find a place for Vantori.',subject:'Vantori community collaboration'}
-};
-$$('[data-activity]').forEach(button=>button.addEventListener('click',()=>{
-  const content=activityContent[button.dataset.activity];
-  $$('[data-activity]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-  $('.activity-detail-title h3').textContent=content.title;
-  $('.activity-detail-copy').textContent=content.copy;
-  const link=$('#activity-contact');
-  link.href='mailto:info@vantori.com?subject='+encodeURIComponent(content.subject);
-}));
 // Disclosure content changes page length; keep the existing pinned scenes measured.
 $$('.world-section details').forEach(detail=>detail.addEventListener('toggle',()=>window.ScrollTrigger?.refresh()));
 })();

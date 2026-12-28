@@ -20,7 +20,8 @@
 :is(.daybook,.journal,.outings,.invitation,.answers,.last-sip){scroll-margin-top:-24px}
 :is(.daybook,.outings,.invitation,.last-sip){overflow:clip;position:relative;isolation:isolate}
 :is(.daybook,.outings,.invitation,.last-sip) :focus-visible{outline-color:var(--navy)}
-.journal :focus-visible,.site-footer :focus-visible{outline-color:var(--yellow)}
+.journal :focus-visible{outline-color:var(--pool)}
+.site-footer :focus-visible{outline-color:var(--yellow)}
 #next-sip:focus{outline:0}
 
 /* Two photographs, one decision. Rotation on the inner print stays independent of scroll. */
@@ -67,33 +68,33 @@
 }
 
 /* A magazine spread. The selected story gets the whole photograph. */
-.journal{background:var(--navy);color:white}
+.journal{background:white;color:var(--navy)}
 .journal-page{
-  display:grid;grid-template-columns:57% 37%;gap:clamp(28px,4vw,64px) 6%;
+  display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,4vw,64px) var(--column-gap);
   align-content:center;align-items:center;padding-block:var(--space)
 }
 .journal-page header{grid-column:1/-1;display:flex;align-items:end;justify-content:space-between;gap:28px}
 .journal h2{font-size:clamp(86px,10.4vw,168px)}
-.journal h2 em,.journal-page .hand{color:var(--yellow)}
-.journal-page .hand{transform:rotate(-4deg);margin:0 1% 1% 0}
+.journal h2 em{color:#0099da}
+.journal-page .hand{color:var(--ink-soft);margin-bottom:.4em;font:500 clamp(17px,1.55vw,26px)/1.3 var(--body);letter-spacing:-.03em}
 .journal-images{position:relative;aspect-ratio:1.5;isolation:isolate;touch-action:pan-y pinch-zoom}
-.journal-images figure{position:absolute;inset:0;margin:0;overflow:hidden;border-radius:4px 66px 4px 4px}
+.journal-images figure{position:absolute;inset:0;margin:0;overflow:hidden;border-radius:14px}
 .journal-images img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;user-select:none}
-.journal-images figcaption{position:absolute;left:20px;bottom:20px;background:var(--yellow);color:var(--navy);font-size:11px;font-weight:800;letter-spacing:.1em;padding:7px 12px;transform:rotate(-3deg)}
+.journal-images figcaption{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#00152dc2);color:white;font-size:12px;font-weight:700;letter-spacing:.1em;padding:60px 5% 4%}
 .journal-images figure:last-child img{object-position:68% 50%}
 .journal-images figure:nth-child(2) img{object-position:72% 50%}
 .journal-images figure:not(:first-child){clip-path:inset(0 100% 0 0)}
 .journal-images figure.show{clip-path:inset(0)}
-.journal-index{border-top:1px solid #ffffff52}
-.entry{border-bottom:1px solid #ffffff52;padding:clamp(14px,1.65vw,27px) 0}
+.journal-index{border-top:1px solid var(--line)}
+.entry{border-bottom:1px solid var(--line);padding:clamp(14px,1.65vw,27px) 0}
 .entry button{
-  color:white;width:100%;border:0;text-align:left;background:none;padding:0;display:flex;align-items:center;
+  color:var(--navy);width:100%;border:0;text-align:left;background:none;padding:0;display:flex;align-items:center;
   justify-content:space-between;gap:8px;font:800 clamp(32px,3.65vw,59px)/1 var(--display);text-transform:uppercase;
   letter-spacing:-.016em;min-height:44px;transition:color .25s
 }
-.entry button span{padding-right:.15em;font:400 .7em/1 var(--body);transition:transform .45s var(--ease)}
-.entry button:is(:hover,[aria-pressed="true"]){color:var(--yellow)}
-.entry button[aria-pressed="true"] span{transform:rotate(90deg)}
+.entry button span{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;font:400 22px/1 var(--body);transition:transform .45s var(--ease),background .25s}
+.entry button:is(:hover,[aria-pressed="true"]){color:var(--pool)}
+.entry button[aria-pressed="true"] span{background:var(--yellow);color:var(--navy);transform:rotate(90deg)}
 
 .journal-ready .entry{display:grid;grid-template-rows:auto 1fr;transition:grid-template-rows .5s var(--ease)}
 .journal-ready .excerpt{min-height:0;overflow:clip;transition:opacity .35s .1s;overflow-clip-margin:10px}
@@ -103,14 +104,16 @@
 html:not(.has-js) .entry button{pointer-events:none}
 html:not(.has-js) .entry button span{display:none}
 
-.excerpt>p{font-size:clamp(15px,1.2vw,19px);max-width:33ch;margin:15px 0 9px}
+.excerpt>p{color:var(--ink-soft);font-size:clamp(15px,1.2vw,19px);max-width:40ch;margin:12px 0 8px}
 .excerpt summary,.poster a{display:inline-flex;align-items:center;gap:18px;font-size:14px;font-weight:700;min-height:44px;border-bottom:2px solid currentColor;cursor:pointer}
 .excerpt summary span,.poster a span{font-size:22px}
-.excerpt summary:hover{color:var(--yellow)}
+.excerpt summary:hover{color:var(--pool)}
 summary::-webkit-details-marker{display:none}
 .journal-pinned .journal-page{height:calc(100svh - var(--header));padding-block:28px;row-gap:min(6vh,64px)}
-.journal-pinned .journal-images{height:min(54svh,33vw,510px);aspect-ratio:auto}
-.journal-pinned h2{font-size:min(10.4vw,16svh,166px)}
+@media(min-width:768px){
+  .journal-ready .journal-page .journal-images{align-self:stretch;aspect-ratio:auto;height:auto}
+}
+.journal-pinned h2{font-size:min(9vw,14svh,158px)}
 .journal-pinned .entry{padding-block:min(2.4vh,25px)}
 .journal-pinned .entry button{font-size:min(3.65vw,6.4svh,59px)}
 .reader{width:min(720px,94%);max-height:88svh;border:0;padding:0;background:var(--paper);color:var(--navy);border-radius:18px;overscroll-behavior:contain}
@@ -141,8 +144,8 @@ html:has(.reader[open]){overflow:hidden}
   .invitation h2{font-size:8.3vw}
   .journal-page{grid-template-columns:54% 42%;gap:32px 4%}
   .journal-images{aspect-ratio:1.35}
-  .journal-images figure{border-radius:4px 38px 4px 4px}
-  .journal-page .hand{font-size:2.8vw}
+  .journal-images figure{border-radius:14px}
+  .journal-page .hand{font-size:17px}
   .journal h2{font-size:10vw}
   .footer-top{grid-template-columns:1.3fr 1fr 1fr 1.15fr}
   .footer-top a:not(.footer-brand a){font-size:14px}
@@ -162,12 +165,14 @@ html:has(.reader[open]){overflow:hidden}
   .day-copy h3{font-size:clamp(18px,4.7vw,23px)}
   .day-copy p{font-size:15px;margin-bottom:22px}
   .journal-page{grid-template-columns:100%;gap:24px;max-width:580px}
-  .journal-page header,.answers header{flex-direction:column;align-items:center;gap:14px;text-align:center}
+  .journal-page header{flex-direction:column;align-items:start;gap:12px}
+  .answers header{flex-direction:column;align-items:center;gap:14px;text-align:center}
   .journal h2{font-size:clamp(56px,14.6vw,88px)}
-  .journal-page .hand,.answers .hand{font-size:clamp(23px,5.7vw,32px)}
+  .journal-page .hand{font-size:16px;margin:0}
+  .answers .hand{font-size:clamp(23px,5.7vw,32px)}
   .journal-images{aspect-ratio:1.44}
   .journal-images img{object-position:61% 50%}
-  .journal-images figcaption{font-size:9px;bottom:12px;left:12px;padding:5px 10px}
+  .journal-images figcaption{font-size:11px}
   .entry{padding-block:12px}
   .entry button{font-size:clamp(32px,8.7vw,44px)}
   .excerpt>p{margin:8px 0 2px}

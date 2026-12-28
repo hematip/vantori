@@ -3,7 +3,7 @@
  if(!window.gsap||!window.ScrollTrigger)return;
  const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
  const disabled=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('text-zoom');
- const roots=()=>$$('#hero-title,.hero-photo-caption,#moments-title,.moment-chapter h3,#activities-title,#goods-title,#find-title,#questions-title');
+ const roots=()=>$$('#hero-title,.hero-photo-caption,#moments-title,.moment-chapter h3,#goods-title,#find-title,#questions-title');
  const targets=input=>typeof input==='string'?$$(`${input}`):input instanceof Element?[input]:[...(input||[])];
  function wrap(node){
    const mask=document.createElement('span'),word=document.createElement('span');
@@ -77,7 +77,6 @@
      $$('.moment-chapter').forEach((el,i)=>{
        if(!enhanced||i===0)flow($('h3',el),$('.moment-chapter-description',el),{duration:.76,spread:.12});
      });
-     flow('#activities-title','.activity-title-row > div:last-child > p',{duration:.76,spread:.17,x:12});
      flow('#goods-title','.goods-edit-heading > p',{duration:.75,spread:.18,x:15});
      flow('#find-title','.find-heading > p',{duration:.65,spread:.12,y:75});
      flow('#questions-title',null,{duration:.65,spread:.12,y:80});

@@ -4,14 +4,7 @@
  const mm=gsap.matchMedia();
  mm.add({mobile:'(max-width: 700px)',desktop:'(min-width: 701px)',reduce:'(prefers-reduced-motion: reduce)'},context=>{
    if(context.conditions.reduce||document.documentElement.classList.contains('text-zoom'))return;
-   const mobile=context.conditions.mobile;
    const clearMoments=window.createMomentsStory?.();
-   if(mobile){
-     gsap.utils.toArray('.activity-poster').forEach((poster,i)=>gsap.fromTo(poster,{rotation:i%2?7:-7,x:i%2?35:-35},{rotation:0,x:0,ease:'sine.inOut',scrollTrigger:{trigger:poster,start:'top 95%',end:'top 45%',scrub:.7,invalidateOnRefresh:true}}));
-   }else{
-     gsap.timeline({scrollTrigger:{id:'posters-unfold',trigger:'.activity-posters',start:'top 96%',end:'top 27%',scrub:.85,invalidateOnRefresh:true}})
-       .fromTo('.activity-poster',{x:(i,e)=>(1-i)*e.offsetWidth*.75,rotation:i=>(i-1)*-12,y:i=>i===1?60:20},{x:0,rotation:0,y:0,stagger:.08,duration:1,ease:'sine.inOut'});
-   }
    window.vantoriText?.flowing();
    return()=>clearMoments?.();
  });
