@@ -4,42 +4,67 @@
   if (target && document.querySelector(target)) location.replace(target);
 
   if (!('IntersectionObserver' in window)) return;
-  // Observe the stationary link so each row enters when it comes into view.
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const bottles = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.intersectionRatio < .28) continue;
-        entry.target.classList.replace('waiting', 'entering');
-        bottles.unobserve(entry.target);
-      }
-    }, {threshold: .28});
-    const links = document.querySelectorAll('.vitamin-row .blend');
-    links.forEach(link => link.classList.add('waiting'));
-    const observe = () => links.forEach(link => bottles.observe(link));
-    if (location.hash === '#drinks') {
-      window.addEventListener('load', () => document.fonts.ready.then(() => setTimeout(observe, 350)), {once:true});
-    } else observe();
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+  // Reset only after the stage leaves the viewport. A small scroll reversal
+  // inside the stage must not interrupt an entrance or hide the product.
+  function watchEntrances(elements, {threshold, delay, pending, active, wrapper}) {
+    const timers = new Map();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const element = entry.target;
+        const stage = wrapper(element);
+        if (!entry.isIntersecting) {
+          stage.classList.remove(active);
+          stage.classList.add(pending);
+        }
+        if (entry.intersectionRatio < threshold) {
+          clearTimeout(timers.get(element));
+          timers.delete(element);
+          continue;
+        }
+        if (!stage.classList.contains(pending) || timers.has(element)) continue;
+
+        const play = () => {
+          timers.delete(element);
+          stage.classList.replace(pending, active);
+        };
+        if (delay) timers.set(element, setTimeout(play, delay));
+        else play();
+      }
+    }, {threshold: [0, threshold]});
+
+    elements.forEach(element => {
+      wrapper(element).classList.add(pending);
+      observer.observe(element);
+    });
+    return () => {
+      observer.disconnect();
+      timers.forEach(timer => clearTimeout(timer));
+      elements.forEach(element => wrapper(element).classList.remove(pending, active));
+    };
   }
 
-  // Start once the product stage is in view. Ignore quick passes through it.
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const threshold = .65;
-  const timers = new Map();
-  const shots = new IntersectionObserver(entries => {
-    for (const {target: stage, intersectionRatio} of entries) {
-      clearTimeout(timers.get(stage));
-      timers.delete(stage);
-      if (intersectionRatio < threshold) continue;
-      timers.set(stage, setTimeout(() => {
-        stage.parentElement.classList.replace('shot-pending', 'arrived');
-        shots.unobserve(stage);
-        timers.delete(stage);
-      }, 150));
-    }
-  }, {threshold});
-  document.querySelectorAll('.takeover[data-reveal] > .shot-stage').forEach(stage => {
-    stage.parentElement.classList.add('shot-pending');
-    shots.observe(stage);
-  });
+  let cleanup = [];
+  function updateMotion() {
+    cleanup.forEach(stop => stop());
+    cleanup = [];
+    if (reducedMotion.matches) return;
+    cleanup.push(watchEntrances(document.querySelectorAll('.vitamin-row .blend'), {
+      threshold: .28, pending: 'waiting', active: 'entering', wrapper: link => link
+    }));
+    cleanup.push(watchEntrances(document.querySelectorAll('.takeover[data-reveal] > .shot-stage'), {
+      threshold: .65, delay: 150, pending: 'shot-pending', active: 'arrived',
+      wrapper: stage => stage.parentElement
+    }));
+  }
+
+  // Let the Home hero finish measuring its pin before an initial deep link
+  // positions the page. Ordinary scrolling can start observing immediately.
+  if (document.querySelector('.hero') && location.hash && location.hash !== '#top' && document.readyState !== 'complete') {
+    window.addEventListener('load', () => document.fonts.ready.then(() => setTimeout(updateMotion, 350)), {once: true});
+  } else {
+    updateMotion();
+  }
+  reducedMotion.addEventListener('change', updateMotion);
 })();
