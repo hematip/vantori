@@ -114,8 +114,7 @@
   .series-hook + p { max-width: 58ch; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .series-watch { transition: background .2s, transform .2s; }
-  .series-watch:hover { transform: translateY(-3px); }
+  .series-watch { transition: background .2s; }
   @supports (animation-timeline: view()) {
     .series-banner { view-timeline-name: --series-reveal; }
     .series-art img {

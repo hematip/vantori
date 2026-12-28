@@ -11,7 +11,7 @@
 #enquiry :is(input,textarea,select){min-width:0;width:100%;padding:11px 12px;min-height:46px;color:var(--navy);font:400 1rem/1.45 var(--body);background:white;border:1px solid #9aafbf;border-radius:6px}
 #enquiry textarea{resize:vertical}#enquiry :focus-visible{outline:3px solid #0074a9;outline-offset:2px}
 #enquiry button{justify-self:start;display:flex;align-items:center;gap:22px;padding:13px 22px;background:var(--navy);color:white;border:0;border-radius:32px;font-weight:700}
-#enquiry button span{color:var(--yellow)}#enquiry button:disabled{opacity:.65}
+#enquiry button .link-arrow{width:1em;height:1em;color:var(--yellow)}#enquiry button:disabled{opacity:.65}
 #enquiry [role=status]{font-size:.95rem;font-weight:600}#enquiry [role=status]:empty{display:none}
 .trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:800px){.contact{grid-template-columns:1fr;max-width:730px;gap:28px}.intro h1 br{display:none}.intro h1 em{margin-left:.12em}.intro img{display:none}.intro p{margin:14px 0 4px}}

@@ -15,7 +15,6 @@
   background:var(--yellow);color:var(--navy);font:25px/1 var(--body);transition:transform .4s var(--ease);
 }
 .action:hover{background:#004588}
-.action:hover span{transform:rotate(45deg)}
 :is(.daybook,.journal,.outings,.invitation,.answers,.last-sip) h2{line-height:.88}
 :is(.daybook,.journal,.outings,.invitation,.answers,.last-sip){scroll-margin-top:-24px}
 :is(.daybook,.outings,.invitation,.last-sip){overflow:clip;position:relative;isolation:isolate}

@@ -25,8 +25,7 @@
   transition:box-shadow .35s,background .25s;
 }
 .vf .vf-up:is(:hover,:focus-visible) {color:#00295b;background:white;box-shadow:0 0 0 3px #00295b,0 0 0 8px #00b3e5,0 0 0 15px #005799;outline-offset:18px}
-.vf-up svg {width:52%;transition:transform .3s}
-.vf-up:hover svg {transform:translateY(-8%)}
+.vf-up svg {width:52%}
 .vf .vf-line {
   display:flex;align-items:center;justify-content:center;column-gap:4cqw;
   margin:clamp(32px,3.6cqw,54px) 0 clamp(32px,3.8cqw,56px);font:800 9.5cqw/.95 FooterDisplay,sans-serif;
@@ -53,7 +52,6 @@
 }
 @media(prefers-reduced-motion:reduce){
   .vf a,.vf .vf-up,.vf-up svg {transition:none}
-  .vf-up:hover svg {transform:none}
 }
 .vf-legal {align-items:center;flex-wrap:wrap}
 .vf .motion-control {padding:0;background:none;border:0}

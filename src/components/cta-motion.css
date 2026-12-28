@@ -1,44 +1,31 @@
 @media (hover: hover) and (pointer: fine) {
-  main a:is(.button, .action), .smart-links a,
+  main a:is(.button, .action), #enquiry button, .smart-links a,
   main a.action > span {
     transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease;
   }
-  main a:is(.button, .action):hover {
+  main a:is(.button, .action):hover, #enquiry button:enabled:hover {
     background-color: #fac10a;
     color: #00285b;
     border-color: #fac10a;
   }
+  .map-partner:focus-visible > .icon { opacity: 1; }
+  #enquiry button:enabled:hover .link-arrow { color: currentColor; }
   main a.action:hover > span { background-color: #00285b; color: #fac10a; transform: none; }
   main a:is(.text-link, .contact):hover { color: #005c86; border-color: currentColor; }
   main #zero a.contact:hover, .smart-links a:hover { color: #fac10a; }
   main .wrap a.text-link:hover { border-bottom-width: 1px; }
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  main a:is(.button, .action) > :is(svg.icon, span[aria-hidden="true"]),
-  .smart-links a::after {
-    display: inline-block;
-    transition: translate 240ms ease, background-color 280ms ease, color 280ms ease;
-  }
-  main a.action > span[aria-hidden="true"] { display: grid; }
-  main a:is(.button, .action):hover > :is(svg.icon, span[aria-hidden="true"]),
-  .smart-links a:hover::after { translate: 2px -2px; }
-  main a.text-link:hover > span.cta-down { translate: 0 2px; }
-}
 @media (hover: hover) and (pointer: fine) {
   .family-action {
     transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease;
   }
-  .family-action:hover, .family:focus-visible .family-action {
+  .family:hover .family-action, .family:focus-visible .family-action {
     background-color: #fac10a;
     color: #00285b;
   }
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .family-action .icon { transition: translate 240ms ease; }
-  .family-action:hover .icon { translate: 0 2px; }
-}
 @media (max-width: 700px) and (hover: hover) and (pointer: fine) {
-  .family-action:hover, .family:focus-visible .family-action {
+  .family:hover .family-action, .family:focus-visible .family-action {
     background-color: transparent;
     color: #005c86;
     border-color: currentColor;
@@ -86,25 +73,57 @@ a[data-text-hover] > .cta-arrow {
   }
 }
 
+/* Move the control itself, then lift its directional icon independently. */
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+    button, summary,
+    a:is(.button, .action, .range-link, .series-watch, .round-arrow, .text-link, .contact,
+         .product-find, .back-water, .skip-collection, .cinema-discover, .vf-up),
+    .family > .family-action
+  ) {
+    translate: 0 var(--cta-button-offset, 0px);
+    transition: translate 200ms ease, background-color 280ms ease, color 280ms ease,
+      border-color 280ms ease, box-shadow 280ms ease, opacity 200ms ease, transform 250ms ease;
+  }
+
+  :where(a, button, summary) :is(
+    .link-arrow:not(.entry button .link-arrow),
+    .cta-arrow > svg,
+    svg:has(> use:is([href$="#arrow-up-right"], [href$="#arrow-down"], [href$="#arrow-up"])),
+    .vf-up > svg,
+    .series-actions button > svg
+  ),
+  .entry button > span,
+  .series-watch::before {
+    translate: 0 var(--cta-icon-offset, 0px);
+    transition: translate 240ms ease;
+  }
+
+  .entry button > span {
+    transition: translate 240ms ease, transform .45s var(--ease), background .25s;
+  }
+
+  .map-partner > .icon {
+    transition: translate 240ms ease, opacity 200ms ease;
+  }
+
+  :where(a, button:not(:disabled), summary):focus-visible {
+    --cta-button-offset: -3px;
+    --cta-icon-offset: -3px;
+  }
+}
+
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :where(a, button:not(:disabled), summary):hover {
+    --cta-button-offset: -3px;
+    --cta-icon-offset: -3px;
+  }
 
   a[data-text-hover] > .cta-label {
-    display:inline-block;
-    transition:background-size 320ms cubic-bezier(.22,.7,.3,1), translate 280ms ease;
+    display: inline-block;
+    transition: background-size 320ms cubic-bezier(.22,.7,.3,1);
   }
-  a[data-text-hover]:hover > .cta-label {translate:0 -1px}
-
-  a[data-text-hover] > .cta-arrow {
-    transition: rotate 300ms cubic-bezier(.2,.7,.25,1), translate 300ms ease;
-  }
-
-  a[data-text-hover]:hover > .cta-arrow {
-    rotate: var(--arrow-turn, 45deg);
-    translate: 3px 0;
-  }
-
-  .smart-links a[data-text-hover]::after { transition: rotate 300ms ease, translate 300ms ease; }
-  .smart-links a[data-text-hover]:hover::after { rotate: 45deg; translate: 3px 0; }
 }
 
 a.product-find[data-text-hover] { text-decoration: none; }

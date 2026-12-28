@@ -307,6 +307,8 @@
 .shot-drops i:nth-child(3) { --period: 4.8s; --phase: -.4s; --drift: -2cqh; --lift: 9cqh; width: 4cqh; left: 18%; bottom: 13%; }
 .shot-drops i:nth-child(4) { --period: 6.2s; --phase: -3.1s; --drift: 2.6cqh; --lift: 8cqh; width: 8cqh; right: 25%; bottom: 8%; }
 .shot-drops i:nth-child(5) { --period: 4.3s; --phase: -1.8s; --drift: -1.7cqh; --lift: 6cqh; width: 3cqh; right: 14%; top: 15%; }
+.collag3n .shot-drops i:nth-child(6) { --period: 4.7s; --phase: -2.2s; --drift: 1.8cqh; --lift: 6cqh; width: 3cqh; left: 31%; bottom: 11%; }
+.collag3n .shot-drops i:nth-child(7) { --period: 5.3s; --phase: -.8s; --drift: -1.6cqh; --lift: 7cqh; width: 4.5cqh; right: 28%; top: 21%; }
 .takeover .shot-line { font-size: clamp(1.1rem,3.4svh,2.4rem); }
 .takeover .shot-facts { margin: 1svh 0 2.4svh; }
 .takeover .range-link:hover { color: var(--button); }
@@ -323,6 +325,8 @@
   .shot-drops i:nth-child(2) { left: 22%; top: 35%; }
   .shot-drops i:nth-child(4) { right: 12%; bottom: 17%; }
   .shot-drops i:nth-child(5) { top: 33%; }
+  .collag3n .shot-drops i:nth-child(6) { left: 25%; bottom: 16%; }
+  .collag3n .shot-drops i:nth-child(7) { right: 22%; top: 56%; }
   .takeover .shot-line { font-size: min(5.5vw, 2rem); }
   .takeover .shot-facts { font-size: clamp(.76rem, 3.5vw, 1rem); }
 }
