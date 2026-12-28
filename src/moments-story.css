@@ -90,3 +90,17 @@
 
 /* The five new photographs already include a blue shade near their lower edge. */
 .moment-chapter-art:is(.moment-art-0,.moment-art-1,.moment-art-2,.moment-art-3,.moment-art-5)::after {background:linear-gradient(0deg,rgba(0,40,91,.24) 0%,rgba(0,40,91,.08) 16%,transparent 32%),linear-gradient(180deg,rgba(0,40,91,.25) 0%,transparent 14%)}
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  #moments.moments-stacked .moment-chapters { isolation: isolate; }
+  #moments.moments-stacked .moment-chapter {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: sticky;
+    /* A tall episode reaches its final lines before the next card covers it. */
+    top: min(calc(var(--nav) + 10px), calc(100svh - var(--moment-card-height) - 12px));
+    background: white;
+  }
+  #moments.moments-stacked .moment-chapter:has(:focus-visible) { z-index: 1; }
+}

@@ -1,0 +1,29 @@
+/* Keep the mobile homepage rhythm consistent across its different sections. */
+@media (max-width: 700px) {
+  :root {
+    --home-section-padding: clamp(72px, 12vw, 88px);
+    --home-stage-padding: clamp(32px, 6vw, 44px);
+  }
+
+  .essence-band { padding-block: 28px; }
+  .families-head { padding-block: 38px 34px; }
+  .vitamin-view { padding-block: var(--home-stage-padding); }
+
+  #moments,
+  #goods,
+  #find,
+  #questions,
+  .film-section.is-static .fs-stage {
+    padding-block: var(--home-section-padding);
+  }
+
+  #moments .moment-chapter { padding-block: clamp(24px, 4vw, 32px); }
+  .series-banner { padding-block: calc(51vw + 12px) 52px; }
+  .vf { padding-block: 48px 40px; }
+}
+
+@media (max-width: 700px) and (min-height: 580px) {
+  .hero-copy {
+    padding-block: clamp(21px, 4.7cqh, 50px) clamp(23px, 5.2cqh, 56px);
+  }
+}

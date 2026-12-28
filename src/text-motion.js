@@ -90,9 +90,11 @@
    flowing(){
      if(disabled())return;
      flow('#moments-title','.moments-introduction > p',{duration:.72,spread:.18});
-     const enhanced=$('#moments').classList.contains('moments-enhanced');
+     const momentClasses = $('#moments').classList;
+     const enhanced = momentClasses.contains('moments-enhanced');
+     const stacked = momentClasses.contains('moments-stacked');
      $$('.moment-chapter').forEach((el,i)=>{
-       if(!enhanced||i===0)flow($('h3',el),$('.moment-chapter-description',el),{duration:.76,spread:.12});
+       if (!stacked && (!enhanced || i === 0))flow($('h3',el),$('.moment-chapter-description',el),{duration:.76,spread:.12});
      });
      flow('#goods-title','.goods-edit-heading > p',{duration:.75,spread:.18,x:15});
      flow('#find-title','.find-heading > p',{duration:.65,spread:.12,y:75});

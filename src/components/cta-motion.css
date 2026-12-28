@@ -100,7 +100,7 @@ main a.cinema-discover::after { opacity: .47; }
     button, summary,
     a:is(.button, .action, .range-link, .series-watch, .round-arrow, .text-link, .contact,
          .product-find, .back-water, .skip-collection, .cinema-discover, .vf-up),
-    .family > .family-action
+    .family .family-action
   ) {
     translate: 0 var(--cta-button-offset, 0px);
     transition: translate 200ms ease, background-color 280ms ease, color 280ms ease,

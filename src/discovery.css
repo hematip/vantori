@@ -202,7 +202,7 @@
   flex-direction: column;
   align-items: center;
   min-height: calc(100svh - var(--nav));
-  padding: 4svh 3vw;
+  padding: clamp(56px, 8svh, 88px) 3vw;
   text-align: center;
   overflow: hidden;
   color: var(--fg);
@@ -286,7 +286,6 @@
 .takeover .shot-facts { margin: 1svh 0 2.4svh; }
 .takeover .range-link:hover { color: var(--button); }
 @media (max-aspect-ratio: 1/1), (max-width: 700px) {
-  .takeover { padding-block: 3svh; }
   .shot-stage h2 {
     position: absolute;
     top: 2%;
@@ -330,7 +329,7 @@
   60% { scale: 2.5 1.6; opacity: 1; }
 }
 @media (max-height: 540px) and (orientation: landscape) {
-  .takeover { padding-block: 1.5svh; }
+  .takeover { padding-block: 32px; }
   .takeover .shot-line { font-size: 1rem; }
   .takeover .shot-facts { margin: .5svh 0 1svh; font-size: .75rem; }
   .takeover .range-link { padding: 10px 20px; font-size: .8rem; }

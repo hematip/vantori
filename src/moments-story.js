@@ -7,7 +7,26 @@
  const stack=section.querySelector('.moment-art-stack');
  chapters.forEach(chapter=>stack.append(chapter.querySelector('.moment-chapter-art').cloneNode(true)));
  const layers=[...stack.children];
+ function createMobileStack() {
+   section.classList.add('moments-stacked');
+   const measure = chapter => {
+     chapter.style.setProperty('--moment-card-height', `${chapter.offsetHeight}px`);
+   };
+   const resize = new ResizeObserver(entries => {
+     entries.forEach(({target}) => measure(target));
+   });
+   chapters.forEach(chapter => {
+     measure(chapter);
+     resize.observe(chapter);
+   });
+   return () => {
+     resize.disconnect();
+     section.classList.remove('moments-stacked');
+     chapters.forEach(chapter => chapter.style.removeProperty('--moment-card-height'));
+   };
+ }
  window.createMomentsStory=()=>{
+   if (matchMedia('(max-width:700px)').matches) return createMobileStack();
    if(!matchMedia('(min-width:851px) and (min-height:650px)').matches)return;
    section.classList.add('moments-enhanced');
    const header=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav'));
