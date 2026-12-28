@@ -1,0 +1,107 @@
+/* Spacing by role, shared across the four pages. */
+:root {
+  --space-label: 12px;
+  --space-copy: 16px;
+  --space-action: 24px;
+  --space-group: clamp(24px, 3vw, 40px);
+  --space-stage: clamp(32px, 5vw, 64px);
+  --space-control: 24px;
+  --target-text: 44px;
+  --target-primary: 52px;
+}
+
+.vf { padding-block: clamp(48px, 4vw, 70px) 40px; }
+.section-space, main.contact,
+.film-section.is-static .fs-stage,
+.last-sip .wrap { padding-block: var(--section-space); }
+.world-section:not(.moment-story) { padding-block: var(--section-space); }
+.home-page .moment-story { padding-block: var(--section-space); }
+
+/* Labels and text use smaller gaps than the actions that follow them. */
+.moments-heading .eyebrow,
+.hero-copy .eyebrow { margin-block-end: var(--space-label); }
+#ranges-title,
+.section-heading h2 { margin-block-start: var(--space-label); }
+.intro h1 + p,
+.invitation header p:last-child { margin-block-start: var(--space-copy); }
+.moments-introduction > p,
+.hero-support p,
+.day-copy p { margin-block-end: var(--space-action); }
+.hero-support { margin-block-start: var(--space-copy); }
+.series-watch,
+.last-sip .action,
+.recipe a.contact { margin-block-start: var(--space-action); }
+.takeover .shot-facts { margin-block: var(--space-label) var(--space-action); }
+.series-intro .series-follow { margin-block-start: var(--space-copy); }
+.series-intro .series-hook { margin-block-end: var(--space-copy); }
+.moment-story .moment-chapter-description { margin-block-end: var(--space-copy); }
+.moment-match .text-link { margin-block-start: var(--space-label); }
+.map-finder .find-heading,
+.section-heading { margin-block-end: var(--space-group); }
+
+.hero .button,
+.series-watch,
+.takeover .range-link,
+.family-action,
+#enquiry button {
+  min-block-size: var(--target-primary);
+  padding-inline: var(--space-control);
+}
+.hero .button,
+.series-watch,
+.takeover .range-link,
+#enquiry button { padding-block: 12px; }
+.moment-story .text-link,
+.goods-bottom .text-link,
+.recipe a.contact,
+.excerpt summary { min-block-size: var(--target-text); }
+.recipe a.contact { display: inline-flex; align-items: center; gap: 8px; }
+
+.drink .story { padding-block: var(--space-stage); }
+.drink .voice h2 { margin-block: var(--space-label) var(--space-copy); }
+.drink .serve { margin-block-start: var(--space-copy); }
+.drink .fineprint { padding-block: var(--space-group); }
+.recipe p { margin-block-start: var(--space-label); }
+.recipe h3:not(:first-child) { margin-block-start: var(--space-action); }
+
+.intro p { margin-block-end: var(--space-copy); }
+#enquiry { padding: clamp(20px, 3vw, 48px); gap: var(--space-copy); }
+#enquiry label { gap: 8px; }
+#enquiry .pair { gap: var(--space-copy); }
+#enquiry button,
+.intro address { margin-block-start: 8px; }
+
+@media (max-width: 800px) {
+  main.contact { grid-template-columns: minmax(0, 1fr); gap: var(--space-group); }
+}
+
+@media (max-width: 380px) {
+  main.contact .intro h1 { font-size: clamp(56px, 17vw, 64px); }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --section-space: clamp(72px, 12vw, 88px);
+    --space-stage: clamp(32px, 6vw, 44px);
+  }
+  .home-page .essence-band { padding-block: 28px; }
+  .home-page .families-head { padding-block: 38px 34px; }
+  .home-page .vitamin-view { padding-block: var(--space-stage); }
+  .home-page #moments .moment-chapter { padding-block: var(--space-action); }
+  .home-page .series-banner { padding-block: calc(51vw + 12px) var(--target-primary); }
+  .home-page .family-action {
+    min-block-size: var(--target-text);
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 700px) and (min-height: 580px) {
+  .home-page .hero-copy {
+    padding-block: clamp(21px, 4.7cqh, 50px) clamp(23px, 5.2cqh, 56px);
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .takeover .shot-facts { margin-block: 8px 12px; }
+  .takeover .range-link { min-block-size: var(--target-text); padding-block: 10px; }
+}
