@@ -165,3 +165,30 @@ td{text-align:right;font-weight:750}
   pointer-events:none;
 }
 .drink:nth-of-type(even) .label-turn {left:auto;right:0;scale:-1 1}
+
+/* The shot label, artwork and facts share the same spread as Vitamin C. */
+.drink.shot-panel{--paper:var(--bg);--ink:var(--fg)}
+.shot-view.story .float.shot-art{
+  width:min(40cqw,56svh,700px);height:auto;min-height:0;aspect-ratio:1;
+  justify-self:center;align-self:center;
+  background:radial-gradient(closest-side,var(--light),transparent);
+}
+.shot-panel.r3charge .contact:hover{color:var(--accent)}
+.shot-panel td{white-space:nowrap;padding-left:8px}
+.collag3n .drink-pattern{
+  --pattern-ink-edge:#791027;--pattern-ink-light:#be244b;
+  --pattern-cyan-edge:#ec5369;--pattern-cyan-light:#ff9187;
+  --pattern-accent-left:#ffac72;--pattern-accent-light:#ffe3b8;--pattern-accent-right:#ffac72;
+  --pattern-slate-edge:#a71e45;--pattern-slate-light:#f98883;
+}
+.r3charge .drink-pattern{
+  --pattern-ink-edge:#00327a;--pattern-ink-light:#1266c9;
+  --pattern-cyan-edge:#008bda;--pattern-cyan-light:#44d7ff;
+  --pattern-accent-left:#58e5ff;--pattern-accent-light:#dbfbff;--pattern-accent-right:#58e5ff;
+  --pattern-slate-edge:#003a87;--pattern-slate-light:#008cca;
+}
+@media(max-width:760px){
+  .shot-view.story .float.shot-art{width:min(44svh,80vw)}
+  .shot-copy .serve{font-size:clamp(14px,4vw,15px)}
+  .r3charge .shot-art:after{inset:-4% 10%}
+}

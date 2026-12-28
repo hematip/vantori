@@ -49,13 +49,17 @@
   function updateMotion() {
     cleanup.forEach(stop => stop());
     cleanup = [];
-    if (reducedMotion.matches) return;
+    if (reducedMotion.matches || document.documentElement.classList.contains('motion-reduced')) return;
     cleanup.push(watchEntrances(document.querySelectorAll('.vitamin-row .blend'), {
       threshold: .28, pending: 'waiting', active: 'entering', wrapper: link => link
     }));
     cleanup.push(watchEntrances(document.querySelectorAll('.takeover[data-reveal] > .shot-stage'), {
       threshold: .65, delay: 150, pending: 'shot-pending', active: 'arrived',
       wrapper: stage => stage.parentElement
+    }));
+    cleanup.push(watchEntrances(document.querySelectorAll('.shot-view[data-reveal] > .shot-art'), {
+      threshold: .55, delay: 120, pending: 'shot-preview-pending', active: 'arrived',
+      wrapper: artwork => artwork.parentElement
     }));
   }
 

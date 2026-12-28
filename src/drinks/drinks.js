@@ -4,7 +4,8 @@
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
   let context;
-  function curlLabel(story, pattern, direction) {
+  const scrollSmoothing = .25;
+  function curlLabel(story, pattern, direction, animate = true) {
     const arch = story.previousElementSibling;
     const bands = [...arch.querySelectorAll('.arch-band')];
     const turn = document.createElementNS(pattern.namespaceURI, 'svg');
@@ -40,17 +41,26 @@
       });
     }
     measure();
+    if (!animate) {
+      const resize = new ResizeObserver(measure);
+      resize.observe(arch);
+      resize.observe(pattern);
+      resize.observe(story);
+      return () => {
+        resize.disconnect();
+        turn.remove();
+      };
+    }
+
     const draw = gsap.timeline({defaults:{ease:'none'},scrollTrigger:{
-      trigger:arch, start:'top 91%', end:'top 16%', scrub:.18, onRefresh:measure
+      trigger:arch, start:'top 91%', end:'top 16%', scrub:scrollSmoothing, onRefresh:measure
     }});
     const hidden = direction === 1 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
     draw.fromTo(bands, {clipPath:hidden},
       {clipPath:'inset(0 0% 0 0%)', duration:.38, stagger:.017}, 0)
       .fromTo(paths, {opacity:0}, {opacity:1,duration:.016,stagger:.017}, .38)
       .fromTo(paths, {strokeDashoffset:1}, {strokeDashoffset:0,duration:.14,stagger:.017}, .38)
-      .fromTo(pattern, {'--sweep':'0deg'}, {'--sweep':'163deg',duration:.42}, .48)
-      .to(paths, {strokeDashoffset:-1,duration:.18,stagger:.035}, .68)
-      .to(paths, {opacity:0,duration:.02,stagger:.035}, .85);
+      .fromTo(pattern, {'--sweep':'0deg'}, {'--sweep':'163deg',duration:.46}, .48);
     return () => turn.remove();
   }
 
@@ -58,11 +68,16 @@
     context?.revert();
     const reduced = media.matches || manual;
     document.documentElement.classList.toggle('motion-reduced',reduced);
-    if (reduced) return;
     context = gsap.context(() => {
       const cleanups = [];
+      if (reduced) {
+        document.querySelectorAll('.story .drink-pattern').forEach(pattern => {
+          cleanups.push(curlLabel(pattern.closest('.story'), pattern, 1, false));
+        });
+        return () => cleanups.forEach(remove => remove());
+      }
       const hero = gsap.timeline({scrollTrigger:{
-        trigger:'#families',start:'top top',end:'bottom top',scrub:true
+        trigger:'#families',start:'top top',end:'bottom top',scrub:scrollSmoothing
       },defaults:{ease:'none'}});
       hero.to('.splash',{scale:1.16},0)
           .to('#drinks-title',{yPercent:-60},0)
@@ -72,18 +87,19 @@
 
       document.querySelectorAll('.story').forEach((story,i) => {
         const direction = i%2 ? -1 : 1;
+        const pattern = story.querySelector('.drink-pattern');
+        if (pattern) cleanups.push(curlLabel(story, pattern, direction));
+        // Shots replay their own bottle and bubble entrance in discovery.js.
+        if (story.classList.contains('shot-view')) return;
         const motion = gsap.timeline({scrollTrigger:{
-          trigger:story,start:'top bottom',end:'bottom top',scrub:true
+          trigger:story,start:'top bottom',end:'bottom top',scrub:scrollSmoothing
         }});
         motion.fromTo(story.querySelector('.packshot'),
           {rotation:direction*-33,yPercent:24,scale:.82},
           {rotation:direction*12,yPercent:-13,scale:1.04,duration:1,ease:'power1.out'},0)
           .from(story.querySelector('.scribble'),{rotation:12,scale:.6,opacity:0,duration:.15},.18)
           .from(story.querySelector('h2'),{yPercent:16,duration:.4},0);
-        const pattern = story.querySelector('.drink-pattern');
-        if (pattern) {
-          cleanups.push(curlLabel(story, pattern, direction));
-        } else {
+        if (!pattern) {
           motion.from(story.querySelector('.aura'),{scale:.5,duration:.45},0);
         }
       });

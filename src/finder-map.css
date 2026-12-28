@@ -2,7 +2,110 @@
 .map-finder{background:#dad9d7;color:#00285b}
 .map-finder .find-heading{margin-bottom:38px;gap:32px}.map-finder .find-heading>p{font-size:.95rem;line-height:1.7;max-width:35ch}
 .map-toolbar{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}
-.map-city{display:grid;grid-template-columns:22px auto;gap:8px 10px;align-items:center;width:280px;font-size:.7rem}.map-city .icon{grid-row:1/3;width:22px;height:22px;align-self:center}.map-city>span{font-size:.66rem}.map-city select{grid-column:2;font:inherit;font-size:1.12rem;font-weight:600;background:transparent;border:1px solid #00285b60;padding:8px 26px 8px 12px;color:inherit;min-height:44px;width:100%;border-radius:12px}
+.map-city {
+  display: grid;
+  gap: 7px;
+  width: 280px;
+  font-size: .75rem;
+  font-weight: 650;
+}
+.map-city-field { position: relative; display: block; }
+.map-city-field .icon {
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: 15px;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  width: 19px;
+  height: 19px;
+  pointer-events: none;
+}
+.map-city-field::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 19px;
+  inset-block-start: 50%;
+  translate: 0 -70%;
+  pointer-events: none;
+}
+.map-city-field::after {
+  width: 8px;
+  height: 8px;
+  box-sizing: border-box;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+}
+.map-city select {
+  appearance: none;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 18px 10px 44px;
+  padding-inline-end: 44px;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #00285b60;
+  border-radius: 12px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1rem;
+}
+.map-city select:focus-visible {
+  outline: 2px solid #0074a9;
+  outline-offset: 3px;
+}
+
+@supports (appearance: base-select) and selector(select::picker(select)) {
+  .map-city select,
+  .map-city select::picker(select) { appearance: base-select; }
+  .map-city select { align-items: center; padding-inline-end: 18px; }
+  .map-city-field::after { display: none; }
+  .map-city select::picker-icon {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    box-sizing: border-box;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    rotate: 45deg;
+    margin-block-start: -4px;
+  }
+  .map-city select:open { border-color: #0074a9; }
+  .map-city select:open::picker-icon { rotate: 225deg; margin-block-start: 4px; }
+  .map-city select::picker(select) {
+    box-sizing: border-box;
+    inline-size: anchor-size(width);
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block;
+    justify-self: start;
+    max-block-size: min(250px, 55dvh);
+    overflow: auto;
+    margin-block: 6px;
+    padding: 5px;
+    color: #00285b;
+    background: white;
+    border: 1px solid #b6c8cf;
+    border-radius: 15px;
+    box-shadow: 0 12px 30px #00285b22;
+  }
+  .map-city option {
+    min-height: 44px;
+    padding: 10px 12px;
+    column-gap: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .map-city option:checked { background: #e2f6ee; font-weight: 700; }
+  .map-city option::checkmark { order: 1; margin-inline-start: auto; }
+  .map-city option:is(:hover, :focus-visible) {
+    background: #c7ecf7;
+    outline: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .map-city select::picker-icon { transition: rotate 180ms ease, margin-block-start 180ms ease; }
+  }
+}
 .map-filters{display:flex;gap:4px;flex-wrap:wrap}.map-filters button{border:1px solid transparent;background:transparent;color:inherit;min-height:44px;padding:11px 18px;font:inherit;font-size:.74rem;cursor:pointer;border-radius:999px}.map-filters button[aria-pressed=true]{background:#00285b;color:#ffffff}.map-filters button:hover{border-color:#00285b}
 .map-locator{display:grid;grid-template-columns:minmax(210px,.85fr) minmax(235px,.85fr) minmax(0,1.7fr);background:#ffffff;border:10px solid #ffffff;border-radius:clamp(18px,2vw,26px);gap:10px;min-height:540px}
 .map-partners{display:flex;flex-direction:column;min-width:0}.map-list-label{display:flex;align-items:center;justify-content:space-between;padding:23px 20px 19px;font-size:.53rem;margin:0}.map-list-label>span{font-family:DM,sans-serif;letter-spacing:0;font-size:.75rem}
