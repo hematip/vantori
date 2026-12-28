@@ -11,9 +11,8 @@
   .map-partner:focus-visible > .icon { opacity: 1; }
   #enquiry button:enabled:hover .link-arrow { color: currentColor; }
   main a.action:hover > span { background-color: #00285b; color: #fac10a; transform: none; }
-  main a:is(.text-link, .contact):hover { color: #005c86; border-color: currentColor; }
+  main a:is(.text-link, .contact):hover { color: #005c86; }
   main #zero a.contact:hover, .smart-links a:hover { color: #fac10a; }
-  main .wrap a.text-link:hover { border-bottom-width: 1px; }
 }
 @media (hover: hover) and (pointer: fine) {
   .family-action {
@@ -67,11 +66,32 @@ a[data-text-hover] > .cta-arrow {
 
   a[data-text-hover]:is(:hover, :focus-visible) > .cta-label { background-size: 100% 1px; }
 
-  a[data-text-hover]:is(.product-find, .contact, .text-link, .back-water, .skip-collection, .cinema-discover):hover {
+  a[data-text-hover]:is(.product-find, .back-water, .skip-collection):hover {
     text-decoration-color: transparent;
     border-bottom-color: transparent;
   }
 }
+
+/* Draw the rule across the entire link at the original border position. */
+main a:is(.text-link, .contact, .cinema-discover) {
+  position: relative;
+  border-bottom: 1px solid transparent;
+}
+
+main a:is(.text-link, .contact, .cinema-discover) > .cta-label {
+  background-image: none;
+}
+
+main a:is(.text-link, .contact, .cinema-discover)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 100% 1px;
+  pointer-events: none;
+}
+
+main a.cinema-discover::after { opacity: .47; }
 
 /* Move the control itself, then lift its directional icon independently. */
 
@@ -104,6 +124,11 @@ a[data-text-hover] > .cta-arrow {
     transition: translate 240ms ease, transform .45s var(--ease), background .25s;
   }
 
+  /* Keep arrows centered in the circular badge while the button lifts. */
+  a.action > span {
+    --cta-icon-offset: 0px;
+  }
+
   .map-partner > .icon {
     transition: translate 240ms ease, opacity 200ms ease;
   }
@@ -130,12 +155,13 @@ a.product-find[data-text-hover] { text-decoration: none; }
 a.product-find[data-text-hover] > .cta-label { background-size: 100% 1px; }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  main a:is(.text-link, .contact, .cinema-discover):is(:hover, :focus-visible)::after,
   a.product-find[data-text-hover]:hover > .cta-label {
-    animation: redraw-product-link 430ms ease;
+    animation: redraw-link-rule 430ms ease;
   }
 }
 
-@keyframes redraw-product-link {
+@keyframes redraw-link-rule {
   0%, 100% { background-size: 100% 1px; }
   45% { background-size: 0 1px; }
 }
