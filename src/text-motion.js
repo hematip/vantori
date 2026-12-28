@@ -97,7 +97,7 @@
        if (!stacked && (!enhanced || i === 0))flow($('h3',el),$('.moment-chapter-description',el),{duration:.76,spread:.12});
      });
      flow('#goods-title','.goods-edit-heading > p',{duration:.75,spread:.18,x:15});
-     flow('#find-title','.find-heading > p',{duration:.65,spread:.12,y:75});
+     flow('#find-title','.find-heading > .find-intro',{duration:.65,spread:.12,y:75});
      flow('#questions-title',null,{duration:.65,spread:.12,y:80});
    },
 

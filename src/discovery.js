@@ -50,6 +50,10 @@
     cleanup.forEach(stop => stop());
     cleanup = [];
     if (reducedMotion.matches || document.documentElement.classList.contains('motion-reduced')) return;
+    // Watch the text itself so a tall product can enter from either direction.
+    cleanup.push(watchEntrances(document.querySelectorAll('.smart-mark'), {
+      threshold: .85, pending: 'mark-ready', active: 'mark-painted', wrapper: mark => mark
+    }));
     cleanup.push(watchEntrances(document.querySelectorAll('.vitamin-row .blend'), {
       threshold: .28, pending: 'waiting', active: 'entering', wrapper: link => link
     }));

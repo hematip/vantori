@@ -3,11 +3,11 @@
 .families{position:relative;display:flex;isolation:isolate;background:#ffea9d;height:max(690px,100svh - var(--nav));text-align:center;overflow:hidden;container-type:size}
 .families-head{position:absolute;top:4.5%;width:100%;z-index:3;pointer-events:none}
 #ranges-title,.family-copy b{font:800 min(9cqh,6vw)/.95 var(--face);letter-spacing:-.025em;text-transform:uppercase}
-#ranges-title{margin-top:1.2cqh}
+#ranges-title{margin-top:1.2cqh;font-size:min(7cqh,5.6vw)}
 .family{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;min-width:0;padding:0 0 5cqh;transition:flex .6s cubic-bezier(.2,.8,.2,1);outline-offset:-6px}
 .family-content{display:contents}
 .shots{background:#c9efff}
-.fan{position:absolute;inset:22% 0 35%;display:flex;justify-content:center;align-items:center;order:-1}
+.fan{position:absolute;inset:25% 0 35%;display:flex;justify-content:center;align-items:center;order:-1}
 .piece{position:absolute;height:min(100%,23vw);aspect-ratio:369/779;filter:drop-shadow(6px 12px 8px #00285b29)}
 .shots .piece{aspect-ratio:426/1188}
 .piece>span,.piece svg,.piece img{width:100%;height:100%;display:block;object-fit:contain}
@@ -20,7 +20,8 @@
 .shots .p1{--x:48%;--size:.94;--angle:6deg}
 .family-copy{height:13.6cqh;font-size:clamp(12px,1vw,17px);font-weight:550}
 .family-copy b{display:block;font-size:min(6.6cqh,4.6vw);margin-bottom:1cqh}
-.new-note{display:block;text-wrap:balance;font-weight:750;margin-top:3px;font-size:.88em}
+.family-size{display:block;text-wrap:balance;font-weight:500;margin-top:4px;font-size:.92em}
+.family-copy{font-weight:650;line-height:1.35;text-wrap:balance}
 .family-action{display:flex;align-items:center;justify-content:center;gap:22px;border-radius:60px;background:#00285b;color:white;font-size:14px;font-weight:700;padding:0 24px;height:clamp(44px,6.4cqh,60px);margin-top:2cqh}
 .family-action svg{width:17px}
 .motion-on .vitamins .p0>span{transition:none}

@@ -86,11 +86,12 @@
   background: #e2f6ee;
 }
 .vitamin-view h2 {
-  font: 800 min(9vw, 12svh)/.95 Barlow, Impact, sans-serif;
+  font: 800 clamp(38px, min(6.7vw, 8.5svh), 94px)/.95 Barlow, Impact, sans-serif;
   text-transform: uppercase;
   letter-spacing: -.025em;
   margin: 1.2svh 0 2.5svh;
 }
+.vitamin-view h2 + p { text-wrap: balance; line-height: 1.5; }
 .vitamin-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -113,7 +114,7 @@
   display: grid;
   place-items: center;
   width: 100%;
-  height: min(44svh, 35vw, 550px);
+  height: min(41svh, 33vw, 550px);
   margin-bottom: 2.5svh;
 }
 .blend-art::before {
@@ -134,15 +135,16 @@
   object-fit: contain;
   filter: drop-shadow(5px 8px 6px #502d081c) drop-shadow(10px 12px 14px #502d0817);
 }
+/* Keep the arrow outside the text width so both lines centre on the bottle. */
 .blend strong {
+  position: relative;
   display: flex;
-  gap: .27em;
   align-items: center;
   font: 800 clamp(1.6rem, 3vw, 3.2rem)/1 Barlow, Impact, sans-serif;
   text-transform: uppercase;
   letter-spacing: -.015em;
 }
-.blend .icon { width: .56em; height: .56em; stroke-width: 2.3; }
+.blend .icon { position: absolute; left: calc(100% + .23em); width: .56em; height: .56em; stroke-width: 2.3; }
 .blend small { font-size: clamp(.85rem, 1.15vw, 1.15rem); font-weight: 550; }
 .blend:focus-visible strong { text-decoration: underline; text-underline-offset: .12em; }
 .blend:focus-visible { outline-offset: -2px; }
@@ -181,15 +183,15 @@
 }
 @media (max-width: 740px), (max-aspect-ratio: 4/5) {
   .vitamin-view { padding: 2.5svh 3vw; }
-  .vitamin-view h2 { font-size: min(12vw, 8svh); margin: 1svh 0 1.7svh; }
-  .vitamin-view h2 + p { font-size: clamp(.76rem, 3.4vw, 1rem); }
+  .vitamin-view h2 { font-size: clamp(32px, min(10vw, 6.7svh), 62px); margin: 1svh 0 1.7svh; }
+  .vitamin-view h2 + p { font-size: clamp(.85rem, 3.6vw, 1rem); max-width: 46ch; }
   .vitamin-row { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 2.5svh; row-gap: 2svh; }
   .blend { gap: .25rem; padding: 0; }
   .blend:nth-child(odd) { --side: -1; --delay: 0s; }
   .blend:nth-child(even) { --side: 1; --delay: .09s; }
-  .blend-art { height: min(22svh, 50vw); margin-bottom: 1.4svh; }
+  .blend-art { height: min(20svh, 45vw); margin-bottom: 1.4svh; }
   .blend strong { font-size: clamp(1.25rem, 6vw, 2.15rem); }
-  .blend small { font-size: clamp(.76rem, 3.2vw, 1rem); }
+  .blend small { font-size: clamp(.75rem, 3.1vw, 1rem); text-wrap: balance; }
 }
 
 /* Home shot portraits. The Drinks page keeps its detailed side-by-side layout. */
@@ -335,3 +337,113 @@
   .takeover .range-link { padding: 10px 20px; font-size: .8rem; }
   .shot-stage { flex-basis: 36svh; }
 }
+
+/* Match the text reveal to the moving edge of the brush. */
+@property --paint {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 100%;
+}
+#original .smart-mark { --stroke: #a74600; }
+#magnesium .smart-mark { --stroke: #316618; }
+#collag3n .smart-mark { --stroke: #b31642; }
+#zero .smart-mark { --stroke: #90dfff; --letter: #00285b; }
+#ginger .smart-mark { --stroke: #bcfda1; --letter: #00392d; }
+#r3charge .smart-mark { --stroke: #63edff; --letter: #001337; }
+.smart-mark {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  max-width: 100%;
+  padding-inline: .38em;
+  font-weight: 750;
+}
+.smart-mark::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: .01em 0;
+  background: var(--stroke);
+  mask: url("assets/smart-stroke.svg") center / 100% 100% no-repeat;
+  clip-path: inset(0 calc(100% - var(--paint, 100%)) 0 0);
+}
+.smart-mark > span { color: var(--letter, white); }
+@supports (background-clip: text) {
+  @media (prefers-reduced-motion: no-preference) {
+    .smart-mark > span {
+      display: block;
+      margin-inline: -.38em;
+      padding-inline: .38em;
+      background: linear-gradient(90deg, var(--letter, white) var(--paint, 100%), var(--ink) 0);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .smart-mark.mark-ready { --paint: 0%; }
+    .smart-mark.mark-painted { animation: smart-swipe .52s cubic-bezier(.36,.03,.19,1) .14s backwards; }
+  }
+}
+@keyframes smart-swipe { from { --paint: 0%; } to { --paint: 100%; } }
+@media (forced-colors: active), print {
+  .smart-mark::before { display: none; }
+  .smart-mark > span { background: none; color: inherit; -webkit-text-fill-color: currentColor; }
+}
+
+/* One small, slowly drifting bubble per bottle. */
+.blend {
+  position: relative;
+  --orb: clamp(58px, min(7vw, 11svh), 100px);
+}
+.blend-bubble {
+  --drift: calc(var(--side) * var(--orb) * .028);
+  --lift: calc(var(--orb) * .075);
+  position: absolute;
+  top: 5%;
+  left: min(calc(50% + min(8.5svh, 6.5vw)), calc(98% - var(--orb)));
+  pointer-events: none;
+  color: #00285b;
+  white-space: nowrap;
+  font: 800 calc(.25 * var(--orb))/1 Barlow, Impact, sans-serif;
+  display: grid;
+  place-items: center;
+  width: var(--orb);
+  aspect-ratio: 1;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 20% 9% at 35% 13%, white, transparent),
+    radial-gradient(circle at 75% 77%, #fff 1%, transparent 9%),
+    radial-gradient(circle at 50% 46%, #ffffff96 32%, #c1e9f27a 50%, #69bbd77d 63%, #fff 70%);
+  box-shadow: inset 1px 2px 3px #fff, inset -2px -3px 4px #008bb645, 1px 4px 8px #0038661a;
+}
+.blend:is(:hover, :focus-visible) small { font-weight: 750; }
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  .blend { --orb: clamp(54px, 16vw, 82px); }
+  .blend-bubble { top: 2%; left: min(calc(50% + 4svh), calc(98% - var(--orb))); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .blend-bubble { transition: scale .28s ease; }
+  .blend:is(:hover, :focus-visible) .blend-bubble { scale: 1.09; }
+  .blend.waiting .blend-bubble { opacity: 0; }
+  .blend.entering .blend-bubble {
+    --rise-delay: calc(.82s + var(--delay));
+    animation: nutrient-rise .66s cubic-bezier(.16,.76,.25,1.15) var(--rise-delay) backwards,
+               bubble-float var(--period, 4.7s) ease-in-out calc(var(--rise-delay) + .66s) infinite;
+  }
+  .blend-zero .blend-bubble { --period: 3.9s; }
+  .blend-magnesium .blend-bubble { --period: 5.3s; }
+  .blend-ginger .blend-bubble { --period: 4.2s; }
+  .blend:focus-visible .blend-bubble { opacity: 1; animation: none; }
+}
+@keyframes nutrient-rise {
+  from { transform: translate(-20%, 95%) scale(.48); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.drink .serve > strong {
+  display: block;
+  font-size: .78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  margin-bottom: .6em;
+}
+.drink .serve { line-height: 1.65; text-wrap: pretty; }
