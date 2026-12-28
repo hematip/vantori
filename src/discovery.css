@@ -70,7 +70,7 @@
   max-height: min(610px, calc(100svh - var(--nav) - 120px));
 }
 .moment-story .moment-chapter > .moment-chapter-art { aspect-ratio: 1.24; }
-.moment-story .moment-art-0 .moment-photo { object-position: 45% 20%; }
+.moment-story .moment-art-0 .moment-photo { object-position: 75% center; }
 .moment-story .moment-art-1 .moment-photo { object-position: center 12%; }
 .moment-story .moment-art-2 .moment-photo { object-position: center 22%; }
 #moments .moment-chapter-art::after {
