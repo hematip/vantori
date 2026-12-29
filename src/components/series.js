@@ -2,7 +2,7 @@
   'use strict';
   const section = document.querySelector('.vantori-series');
   const media = new URL('../assets/series/', document.currentScript.src);
-  const durations = ['2:00', '1:57', '2:22', '2:44'];
+  const durations = ['2:00', '1:53', '2:22', '2:44'];
   const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>';
   section.insertAdjacentHTML('beforeend', `
     <div class="series-actions">
@@ -37,20 +37,21 @@
   durations.forEach((duration, index) => {
     const title = 'Episode ' + (index + 1);
     const source = media.href + 'episode-' + (index + 1);
+    const assetVersion = index === 1 ? '?v=episode-2-final' : '';
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'series-episode';
     card.setAttribute('aria-label', 'Play ' + title + ', ' + duration);
     card.innerHTML = `
-      <img src="${source}.webp" width="540" height="960" loading="lazy" alt="">
+      <img src="${source}.webp${assetVersion}" width="540" height="960" loading="lazy" alt="">
       <span class="series-play" aria-hidden="true"></span>
       <span class="series-caption"><strong>${title}</strong><span>${duration}</span></span>`;
     card.addEventListener('click', () => {
       player.querySelector('strong').textContent = 'Vantori Series / ' + title;
       video.setAttribute('aria-label', title);
       error.hidden = true;
-      video.poster = source + '.webp';
-      video.src = source + '.mp4';
+      video.poster = source + '.webp' + assetVersion;
+      video.src = source + '.mp4' + assetVersion;
       player.showModal();
       close.focus({preventScroll: true});
       video.play().catch(() => { if (video.error) error.hidden = false; });
