@@ -104,7 +104,7 @@
   .hero .button{min-height:46px;padding:12px 21px;font-size:.875rem}
   .hero-bottom{display:none}
   .hero-photo{clip-path:circle(0% at 50% 51%)}
-  .hero-photo-caption{font-size:min(11.6vw,8.5cqh);bottom:5%}
+  .hero-photo-caption{font-size:min(10.8vw,7.8cqh);bottom:12px}
   .hero-shade{background:linear-gradient(0deg,#00285bec,transparent 48%)}
 }
 @media (max-height:579px) and (orientation:landscape){
@@ -126,10 +126,14 @@
   .hero-support{margin-top:10px}
   .hero-support p{font-size:.8125rem;line-height:1.28;margin-bottom:8px}
   .hero .button{font-size:.8125rem;gap:14px}
+  .hero-photo>img{object-position:50% 59%}
   .hero-photo-caption{font-size:8cqh}
+  .home-page .hero-stage > .essence-band{padding-block:10px;font-size:min(5.3vw,24px)}
+  .hero-stage > .essence-band svg{width:18px;height:18px}
 }
 @media(max-height:710px) and (orientation:portrait){
   .hero-stage{--axis:49%;--diameter:38cqh}
+  .hero-photo-caption{font-size:min(9vw,7cqh);bottom:8px}
   .hero-pack{--pack-size:40cqh}
   .hero-copy{padding-block:3cqh}
   .hero-support p{line-height:1.35;margin-bottom:1.4cqh}

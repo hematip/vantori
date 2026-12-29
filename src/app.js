@@ -26,45 +26,71 @@ function chillGlass(){
 chillGlass();
 
 function animateOpening(tl){
- // Map points in the doorway photograph to its cover crop on every refresh.
+ const image = photo.querySelector('img');
+ // Bottle coordinates in hero-good-taste.webp, measured in source pixels.
+ const bottle = {x: 1217, y: 995, height: 230, rotation: -3};
+
  function shot(){
-  const w=openingStage.clientWidth,h=openingStage.clientHeight;
-  const scale=Math.max(w/2560,h/1446);
-  const x=(w-2560*scale)*.5+1215*scale;
-  const y=(h-1446*scale)*.4+981*scale;
-  return {x:x-pack.offsetLeft-pack.offsetWidth/2,y:y-pack.offsetTop-pack.offsetHeight/2,origin:`${x}px ${y}px`,
-          size:258*scale/pack.offsetHeight};
+  const width = openingStage.clientWidth;
+  const height = openingStage.clientHeight;
+  const sourceWidth = Number(image.getAttribute('width'));
+  const sourceHeight = Number(image.getAttribute('height'));
+  const scale = Math.max(width / sourceWidth, height / sourceHeight);
+  const [positionX, positionY] = getComputedStyle(image).objectPosition
+    .split(' ').map(value => parseFloat(value) / 100);
+  const targetX = (width - sourceWidth * scale) * positionX + bottle.x * scale;
+  const targetY = (height - sourceHeight * scale) * positionY + bottle.y * scale;
+  const startX = pack.offsetLeft + pack.offsetWidth / 2;
+  const startY = pack.offsetTop + pack.offsetHeight / 2;
+  const radius = Math.hypot(Math.max(targetX, width - targetX), Math.max(targetY, height - targetY)) + 2;
+  return {
+   x: targetX - startX,
+   y: targetY - startY,
+   origin: `${targetX}px ${targetY}px`,
+   size: bottle.height * scale / pack.offsetHeight,
+   closed: `circle(0px at ${startX}px ${startY}px)`,
+   open: `circle(${radius}px at ${targetX}px ${targetY}px)`
+  };
  }
- tl.addLabel('opening').to({}, {duration:.08})
+ const handoff = {duration: .71, ease: 'sine.inOut'};
+ tl.addLabel('opening').to({}, {duration: .08})
    .addLabel('open')
-   .to('.hero-copy',{y:'-=48',autoAlpha:0,duration:.32,ease:'power1.in'},'open')
-   .to('.hero-bottom',{autoAlpha:0,duration:.22},'open')
-   .to('.glass-sheen',{x:635,duration:.48,ease:'sine.inOut'},'open')
-   .to('.flavour-note,.sun-rays,.hero .fizz',{autoAlpha:0,duration:.16},'open')
-   .to('.hero-sun',{scale:1.28,autoAlpha:0,duration:.38,ease:'sine.in'},'open+=.09')
-   // Keep the photographed bottle directly behind the pack as the frame opens.
-   .fromTo('.hero-photo>img',{
-     transformOrigin:()=>shot().origin,
-     x:()=>-shot().x,y:()=>-shot().y,scale:1.55
-   },{x:0,y:0,scale:1,duration:.54,ease:'power2.inOut'},'open+=.25')
-   .to(photo,{clipPath:'circle(90% at 50% 50%)',duration:.55,ease:'power1.inOut'},'open+=.19')
-   .to(pack,{rotation:-3,scale:1.035,duration:.25,ease:'sine.inOut'},'open')
-   .to(pack,{x:()=>shot().x,y:()=>shot().y,scale:()=>shot().size,rotation:-3,duration:.54,ease:'power2.inOut'},'open+=.25')
-   .to(pack,{autoAlpha:0,duration:.13},'open+=.69')
-   .to('.hero-shade',{opacity:1,duration:.34},'open+=.52')
-   .to('.hero-photo-caption',{opacity:1,y:0,duration:.34},'open+=.67')
-   .addLabel('together').to({}, {duration:.3});
+   .addLabel('bottle-handoff', 'open+=.16')
+   .to('.hero-copy', {y: '-=28', autoAlpha: 0, duration: .39, ease: 'sine.inOut'}, 'open')
+   .to('.hero-bottom', {autoAlpha: 0, duration: .32, ease: 'sine.inOut'}, 'open')
+   .fromTo('.glass-sheen', {opacity: 0}, {x: 635, opacity: .8, duration: .49, ease: 'sine.inOut'}, 'open')
+   .to('.flavour-note,.sun-rays,.hero .fizz', {autoAlpha: 0, duration: .31, ease: 'sine.inOut'}, 'open')
+   .to('.hero-sun', {scale: 1.16, autoAlpha: 0, duration: .43, ease: 'sine.inOut'}, 'open+=.06')
+   // Follow the same path with the pack, photo and reveal so they meet on either scroll direction.
+   .fromTo(image, {
+     transformOrigin: () => shot().origin,
+     x: () => -shot().x,
+     y: () => -shot().y,
+     scale: 1.38
+   }, {x: 0, y: 0, scale: 1, ...handoff}, 'bottle-handoff')
+   .fromTo(photo, {clipPath: () => shot().closed}, {clipPath: () => shot().open, ...handoff}, 'bottle-handoff')
+   .to(pack, {
+     x: () => shot().x,
+     y: () => shot().y,
+     scale: () => shot().size,
+     rotation: bottle.rotation,
+     ...handoff
+   }, 'bottle-handoff')
+   .to(pack, {autoAlpha: 0, duration: .27, ease: 'sine.inOut'}, 'open+=.64')
+   .to('.hero-shade', {opacity: 1, duration: .42, ease: 'sine.inOut'}, 'open+=.51')
+   .to('.hero-photo-caption', {opacity: 1, y: 0, duration: .39, ease: 'sine.inOut'}, 'open+=.62')
+   .addLabel('together').to({}, {duration: .3});
 }
 function buildMotion(){ctx?.revert();if(!window.gsap||!window.ScrollTrigger)return;gsap.set('.hero-copy,.hero-photo,.hero-bottom,.hero-shade,.hero-photo-caption',{clearProps:'all'});ctx=gsap.context(()=>{if(reduced.matches||document.documentElement.classList.contains('text-zoom'))return;
  if(window.Lenis){lenis=new Lenis({autoRaf:false,syncTouch:false,duration:1.0,anchors:false});lenis.on('scroll',ScrollTrigger.update);}
- const tick=t=>lenis?.raf(t*1000);gsap.ticker.add(tick);gsap.ticker.lagSmoothing(0);
+ const tick=t=>lenis?.raf(t*1000);gsap.ticker.add(tick);
  document.documentElement.classList.add('motion-on');
  const mobile=innerWidth<=850;
  const band=$('.essence-band'),bandParent=band?.parentNode,bandNext=band?.nextSibling;
  // Give the ribbon its own final scroll beat; keep the opening's scroll distance unchanged.
  const heroScrollFactor=mobile?.55:.75,bandScrollFactor=band?(mobile?.36:.45):0,bandDelayFactor=band?(mobile?.14:.18):0;
  if(band)$('.hero-stage').append(band);
- const heroTimeline=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{id:'brand-aperture',trigger:'.hero',start:()=>`top ${parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav'))}px`,end:()=>'+='+Math.round(innerHeight*(heroScrollFactor+bandScrollFactor+bandDelayFactor)),pin:'.hero-stage',scrub:.55,invalidateOnRefresh:true,anticipatePin:1,onUpdate:self=>{const openingProgress=self.progress*(heroScrollFactor+bandScrollFactor+bandDelayFactor)/heroScrollFactor;$('.hero-copy').inert=openingProgress>.18;$('.hero-bottom').inert=openingProgress>.18;}}});
+ const heroTimeline=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{id:'brand-aperture',trigger:'.hero',start:()=>`top ${parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav'))}px`,end:()=>'+='+Math.round(innerHeight*(heroScrollFactor+bandScrollFactor+bandDelayFactor)),pin:'.hero-stage',scrub:mobile?.66:.72,invalidateOnRefresh:true,anticipatePin:1,onUpdate:self=>{const openingProgress=self.progress*(heroScrollFactor+bandScrollFactor+bandDelayFactor)/heroScrollFactor;$('.hero-copy').inert=openingProgress>.18;$('.hero-bottom').inert=openingProgress>.18;}}});
  animateOpening(heroTimeline);
  if(band){
   const openingDuration=heroTimeline.duration();
