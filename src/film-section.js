@@ -4,8 +4,8 @@
   const sec = document.querySelector('.film-section');
   if (!sec) return;
   const $ = s => sec.querySelector(s);
-  const frame = $('.fs-frame'), lift = $('.fs-lift'), pause = $('.fs-pause'), play = $('.fs-play'), cta = $('.fs-cta'),
-        loop = $('.fs-loop'), loopBtn = $('.fs-loopbtn'), film = $('.fs-film'), sound = $('.fs-sound'), time = $('.fs-time'), rise = $('.fs-rise'), big = $('.fs-bigplay');
+  const frame = $('.fs-frame'), lift = $('.fs-lift'), pause = $('.fs-pause'), play = $('.fs-play'),
+        loop = $('.fs-loop'), loopBtn = $('.fs-loopbtn'), film = $('.fs-film'), sound = $('.fs-sound'), time = $('.fs-time'), rise = $('.fs-rise');
   const SRC = { m: 'assets/film/loop-720x900.mp4', s: 'assets/film/loop-720.mp4', l: 'assets/film/loop-1080.mp4', film: 'assets/film/film-1080.mp4',
     posterM: 'assets/film/loop-poster-720x900.webp', posterL: 'assets/film/loop-poster-1600.webp' };
   const C = { sage: [255, 255, 255], petrol: [0, 40, 91], cream: [255, 255, 255], yellow: [250, 193, 10], emSage: [0, 147, 215], emLife: [0, 147, 215] };
@@ -50,8 +50,8 @@
     if (!enh && mobile) { W = vw - 2 * g; H = W * 1.25; }
     else { W = Math.min(1200, vw - 2 * g, (S - 168) * 16 / 9); H = W * 9 / 16; }
     M = { vw, vh, nav, S, rm, enh, mobile, W, H };
-    [lift, pause, frame, cta].forEach(el => { el.style.transform = ''; el.style.opacity = ''; el.style.visibility = ''; });
-    frame.style.width = frame.style.height = ''; frame.style.clipPath = ''; big.style.opacity = ''; big.style.pointerEvents = '';
+    [lift, pause, frame].forEach(el => { el.style.transform = ''; el.style.opacity = ''; el.style.visibility = ''; });
+    frame.style.width = frame.style.height = ''; frame.style.clipPath = '';
     if (enh) {
       const X = (vw - W) / 2, Y = (S - H) / 2;
       // start = the live Moments art card, so the film card lands exactly where that card stood
@@ -75,7 +75,7 @@
       M.start = start; M.end = { x: X, y: Y, w: W, h: H };
       M.L0 = { x: leftX, y: S / 2 - lh }; M.P0 = { x: leftX, y: S / 2 };
       M.L1 = { x: X, y: Y - 12 - lh * s }; M.P1 = { x: X + W - pw * s, y: Y + H + 12 };
-      M.s = s; M.pin = 2 * vh; M.playPos = { x: X, y: Y + H + 14 };
+      M.s = s; M.pin = 2 * vh;
       sec.style.height = (S + M.pin) + 'px';
       sec.style.removeProperty('--fw'); sec.style.removeProperty('--fh');
     } else {
@@ -92,7 +92,7 @@
     let bg, wc, ec;
     if (M.enh) {
       const p = clamp((M.nav - r.top) / M.pin, 0, 1);
-      const e1 = ease(norm(p, 0, .22)), raw = norm(p, .22, .62), e2 = ease(raw), e3 = ease(norm(p, .84, 1)), c = norm(p, .58, .66);
+      const e1 = ease(norm(p, 0, .22)), raw = norm(p, .22, .62), e2 = ease(raw), e3 = ease(norm(p, .84, 1));
       bg = mix(mix(C.sage, C.petrol, e1), C.cream, e3);
       wc = mix(mix(C.petrol, C.cream, e1), C.petrol, e3);
       ec = mix(mix(C.emSage, C.yellow, e1), C.emLife, e3);
@@ -102,10 +102,6 @@
       const eY = ease(norm(raw, 0, .5)), eX = ease(norm(raw, .3, 1)), sc = lerp(1, M.s, e2);
       lift.style.transform = `translate(${lerp(M.L0.x, M.L1.x, eX)}px,${lerp(M.L0.y, M.L1.y, eY)}px) scale(${sc})`;
       pause.style.transform = `translate(${lerp(M.P0.x, M.P1.x, eX)}px,${lerp(M.P0.y, M.P1.y, eY)}px) scale(${sc})`;
-      cta.style.transform = `translate(${M.playPos.x}px,${M.playPos.y + (1 - c) * 10}px)`;
-      cta.style.opacity = c; cta.style.visibility = c > .02 ? 'visible' : 'hidden';
-      if (!filmMode) { big.style.opacity = c; big.style.pointerEvents = c > .5 ? 'auto' : 'none'; }
-      if (c < .02 && filmMode && !film.paused) film.pause();
     } else {
       const e1 = M.rm ? 1 : ease(norm(vh * .85 - r.top, 0, vh * .5));
       const e3 = M.rm ? 0 : ease(norm(vh * .75 - r.bottom, 0, vh * .5));
@@ -139,14 +135,18 @@
   function hideEnd() { clearTimeout(endT); sec.classList.remove('is-end'); if (endCard) { endCard.setAttribute('aria-hidden', 'true'); replay.tabIndex = -1; } }
   function sweep(dir) { rise.classList.remove('up', 'down'); void rise.offsetWidth; rise.classList.add(dir); }
   function startFilm() {
+    const fromReplay = document.activeElement === replay;
     hideEnd();
+    if (fromReplay) play.focus({preventScroll:true});
     if (!film.src) film.src = SRC.film;
     filmMode = true; loop.pause(); sweep('up'); sec.classList.add('is-film'); mark('pause');
     film.currentTime = 0; film.muted = false; sound.setAttribute('aria-pressed', 'false'); sound.setAttribute('aria-label', 'Mute film');
     const p = film.play(); if (p && p.catch) p.catch(() => {});
   }
   function endFilm() {
+    const restoreFocus = frame.contains(document.activeElement);
     hideEnd();
+    if (restoreFocus) play.focus({preventScroll:true});
     film.pause(); filmMode = false; sweep('down'); mark(null);
     sec.classList.remove('is-film', 'is-playing');
     time.textContent = '0:15'; play.setAttribute('aria-label', 'Play the 15-second film with sound, from pause to lift');
@@ -161,13 +161,13 @@
   film.addEventListener('timeupdate', () => { if (!filmMode) return; if (film.duration) time.textContent = fmt(film.duration - film.currentTime); mark(film.currentTime < TURN ? 'pause' : 'lift'); });
   function showEnd() {
     if (!endCard) { endFilm(); return; }
+    const restoreFocus = frame.contains(document.activeElement);
     mark('lift'); time.textContent = '0:00'; sec.classList.add('is-end'); endCard.setAttribute('aria-hidden', 'false'); replay.tabIndex = 0;
+    if (restoreFocus) replay.focus({preventScroll:true});
     clearTimeout(endT); endT = setTimeout(endFilm, 7500);
   }
   film.addEventListener('ended', showEnd);
   if (replay) replay.addEventListener('click', e => { e.stopPropagation(); startFilm(); });
-  big.addEventListener('click', e => { e.stopPropagation(); if (!filmMode) startFilm(); });
-  frame.addEventListener('click', e => { if (filmMode || e.target.closest('button')) return; if (!M.enh || parseFloat(big.style.opacity || '1') > .5) startFilm(); });
   sound.addEventListener('click', () => {
     film.muted = !film.muted; sound.setAttribute('aria-pressed', String(film.muted));
     sound.setAttribute('aria-label', film.muted ? 'Unmute film' : 'Mute film');
