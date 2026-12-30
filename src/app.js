@@ -86,9 +86,11 @@ function buildMotion(){ctx?.revert();if(!window.gsap||!window.ScrollTrigger)retu
  const tick=t=>lenis?.raf(t*1000);gsap.ticker.add(tick);
  document.documentElement.classList.add('motion-on');
  const mobile=innerWidth<=850;
- const band=$('.essence-band'),bandParent=band?.parentNode,bandNext=band?.nextSibling;
- // Give the ribbon its own final scroll beat; keep the opening's scroll distance unchanged.
- const heroScrollFactor=mobile?.55:.75,bandScrollFactor=band?(mobile?.36:.45):0,bandDelayFactor=band?(mobile?.14:.18):0;
+ const band=mobile ? null : $('.essence-band');
+ const bandParent=band?.parentNode,bandNext=band?.nextSibling;
+ // On mobile the ribbon scrolls in the document directly above the ranges.
+ // A separate ribbon animation is only needed when it sits inside the desktop pin.
+ const heroScrollFactor=mobile?.55:.75,bandScrollFactor=band?.45:0,bandDelayFactor=band?.18:0;
  if(band)$('.hero-stage').append(band);
  const heroTimeline=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{id:'brand-aperture',trigger:'.hero',start:()=>`top ${parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav'))}px`,end:()=>'+='+Math.round(innerHeight*(heroScrollFactor+bandScrollFactor+bandDelayFactor)),pin:'.hero-stage',scrub:mobile?.66:.72,invalidateOnRefresh:true,anticipatePin:1,onUpdate:self=>{const openingProgress=self.progress*(heroScrollFactor+bandScrollFactor+bandDelayFactor)/heroScrollFactor;$('.hero-copy').inert=openingProgress>.18;$('.hero-bottom').inert=openingProgress>.18;}}});
  animateOpening(heroTimeline);

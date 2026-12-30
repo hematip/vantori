@@ -128,8 +128,12 @@
   .hero .button{font-size:.8125rem;gap:14px}
   .hero-photo>img{object-position:50% 59%}
   .hero-photo-caption{font-size:8cqh}
-  .home-page .hero-stage > .essence-band{padding-block:10px;font-size:min(5.3vw,24px)}
-  .hero-stage > .essence-band svg{width:18px;height:18px}
+  .home-page .essence-band{padding-block:10px;font-size:min(5.3vw,24px)}
+  .home-page .essence-band svg{width:18px;height:18px}
+}
+@media (max-width:850px) and (orientation:portrait){
+  /* Keep the pinned photo filling the visible space as browser chrome moves. */
+  .motion-on .hero-stage{height:max(498px,calc(100dvh - var(--nav)))}
 }
 @media(max-height:710px) and (orientation:portrait){
   .hero-stage{--axis:49%;--diameter:38cqh}

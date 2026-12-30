@@ -58,10 +58,18 @@
 .photo .hand{display:flex;justify-content:space-between;align-items:center;padding:4% 3% 1%;font-size:clamp(25px,2.8vw,46px)}
 .photo b{flex:none;width:1.38em;height:1.38em;display:grid;place-items:center;font:500 .8em/1 var(--body);border:2px solid;border-radius:50%;padding:0}
 :checked+.photo b{background:var(--navy);border-color:var(--navy);color:white}
-.photo svg{position:absolute;width:23%;opacity:0;transition:opacity .4s,transform .55s var(--ease);transform:scale(.6)}
+.photo b .link-arrow{
+  display:block;
+  width:.9em;
+  height:.9em;
+  opacity:0;
+  transition:opacity .4s;
+}
+:checked+.photo b .link-arrow{opacity:1}
+.photo :is(.rays,.heart){position:absolute;width:23%;opacity:0;transition:opacity .4s,transform .55s var(--ease);transform:scale(.6)}
 .photo .rays{top:-12%;left:-12%;color:var(--pool)}
 .photo .heart{top:-10%;right:-8%;fill:var(--yellow);stroke-width:4}
-:checked+.photo svg{opacity:1;transform:scale(1)}
+:checked+.photo :is(.rays,.heart){opacity:1;transform:scale(1)}
 @media(hover:hover){
   .print:hover input:not(:checked)+.photo{transform:translateY(3%) rotate(calc(var(--angle)*1.25)) scale(.94)}
 }
