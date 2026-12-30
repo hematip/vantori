@@ -11,7 +11,8 @@
 .moment-story .moment-chapter-description {
   font-size: 1rem;
   line-height: 1.6;
-  max-width: 46ch;
+  max-width: 37ch;
+  text-wrap: balance;
   margin: 0 0 20px;
 }
 .moment-match {
