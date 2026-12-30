@@ -192,3 +192,60 @@ td{text-align:right;font-weight:750}
   .shot-copy .serve{font-size:clamp(14px,4vw,15px)}
   .r3charge .shot-art:after{inset:-4% 10%}
 }
+
+/* Keep the bottle, product story and label readable in one continuous flow. */
+@media (max-width: 700px) {
+  main .drink { padding-bottom: var(--arch-height); }
+  main .drink:last-child { padding-bottom: 20px; }
+  main .drink .story { gap: 16px; padding-block: 18px 24px; }
+  .drink .float { height: min(35svh, 70vw); }
+  .drink .shot-view.story .float.shot-art { width: min(35svh, 70vw); height: auto; }
+  .drink .voice h2, #magnesium h2 {
+    font-size: clamp(42px, min(15cqw, 7.5svh), 76px);
+    margin-block: 8px 12px;
+  }
+  .drink .lead { font-size: clamp(16px, 4.3vw, 19px); }
+  main .drink .serve { margin-top: 12px; line-height: 1.4; }
+  .drink .voice .serve > strong { margin-bottom: 4px; }
+
+  main .drink .fineprint { padding-block: 18px; gap: 18px; }
+  .fineprint h3 { font-size: 26px; }
+  .fineprint .nutrition {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    align-content: start;
+    gap: 6px 10px;
+  }
+  .fineprint .basis { margin: 0; }
+  .fineprint .nutrition .columns { flex: 0 0 100%; min-width: 0; }
+  .fineprint .columns { display: grid; gap: 16px; }
+  .fineprint table { font-size: .875rem; line-height: 1.25; }
+  .fineprint tr { display: flex; align-items: center; justify-content: space-between; }
+  .fineprint :is(th,td) { align-self: stretch; display: flex; align-items: center; padding-block: 4px; }
+  .fineprint th { flex: 1; min-width: 0; overflow-wrap: anywhere; padding-right: 5px; }
+  .fineprint td { justify-content: flex-end; white-space: nowrap; }
+  .fineprint table:first-child tr:first-child td { max-width: 56%; white-space: normal; text-wrap: balance; }
+  .fineprint .recipe p { margin-top: 6px; line-height: 1.4; }
+  .fineprint .recipe h3:not(:first-child) { margin-top: 14px; font-size: 21px; }
+  .fineprint .recipe a.contact { margin-top: 8px; }
+}
+
+@media (max-width: 700px) and (max-height: 760px) {
+  main .drink .story { padding-block: 12px 16px; gap: 10px; }
+  .drink .float { height: 28svh; }
+  .drink .shot-view.story .float.shot-art { width: 28svh; }
+  .drink .voice h2, #magnesium h2 { font-size: clamp(36px, 6svh, 46px); margin-block: 6px 8px; }
+  main .drink .serve { margin-top: 8px; }
+  main .drink .fineprint { padding-block: 12px; gap: 12px; }
+  .fineprint table { font-size: .8125rem; }
+  .fineprint :is(th,td) { padding-block: 3px; }
+  .fineprint .recipe p { font-size: .8125rem; line-height: 1.36; }
+  .drink .fineprint { margin-inline: -6px; }
+}
+@media (max-width: 359px) {
+  .drink .fineprint { margin-inline: -8px; }
+  .fineprint .columns { gap: 12px; }
+  .fineprint table { font-size: .8125rem; }
+}

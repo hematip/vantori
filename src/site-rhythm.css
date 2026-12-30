@@ -150,7 +150,7 @@
   .film-section.is-static .fs-stage,
   #find.has-retailer-picker > .world-wrap,
   .day-layout, .journal-page, .invitation, .last-sip .wrap,
-  .goods-section, .vantori-series, .drink .story {
+  .goods-section, .vantori-series {
     min-height: var(--mobile-view);
     align-content: center;
   }

@@ -23,7 +23,7 @@
  .shot-facts{margin:1.3svh 0 2svh;font-size:.8rem}
  .range-tag{font-size:.66rem}
  .moment-story .moment-chapter{gap:16px;padding:20px 0}
- .moment-story .moment-chapter-art{max-height:42svh}
+ .moment-story .moment-chapter > .moment-chapter-art { width: 100%; max-height: 42svh; }
 }
 @media(prefers-reduced-motion:no-preference){
  .shot-view.shot-preview-pending .shot-art > * { opacity: 0; }
@@ -59,10 +59,8 @@
 .moment-story .moment-art-word > span { margin-top: 8px; font-size: .65rem; }
 @media(max-width:600px) and (max-height:785px){
  .moment-story .moment-chapter{gap:12px;padding:14px 0}
- .moment-story .moment-chapter-art{max-height:34svh;aspect-ratio:auto;height:34svh}
- /* Both shot bottles sit near the bottom of their 5:4 photographs. */
+ /* Keep the bottles near the bottom of the shot photographs visible. */
  .moment-story .moment-chapter > :is(.moment-art-1, .moment-art-2) {
-   height: auto;
    max-height: none;
    aspect-ratio: 1.25;
  }
