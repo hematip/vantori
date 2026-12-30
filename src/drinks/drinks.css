@@ -147,8 +147,9 @@ td{text-align:right;font-weight:750}
     top:calc(35px + min(12svh, 23vw));
     width:min(14vw, 7svh);
   }
-  .drink-pattern + .float .scribble {font-size:5.7cqw;left:-3%;bottom:10%}
-  .drink:nth-of-type(even) .drink-pattern + .float .scribble {right:-3%}
+  /* Keep the handwritten note opposite the ribbon and clear of the tilted base. */
+  .drink-pattern + .float .scribble {font-size:min(5.5cqw, 28px);left:auto;right:2%;bottom:10%;rotate:8deg}
+  .drink:nth-of-type(even) .drink-pattern + .float .scribble {left:2%;right:auto;rotate:-11deg}
 }
 
 /* The crop starts 64 SVG units to the right of the circle centre. */

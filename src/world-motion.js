@@ -11,7 +11,11 @@
  let zoomed=document.documentElement.classList.contains('text-zoom');
  new MutationObserver(()=>{const now=document.documentElement.classList.contains('text-zoom');if(now!==zoomed){zoomed=now;gsap.matchMediaRefresh();}}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
  document.fonts.ready.then(()=>ScrollTrigger.refresh());
- let resizeTimer;
- addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>gsap.matchMediaRefresh(),300);});
+ let resizeTimer, width=innerWidth;
+ addEventListener('resize',()=>{
+   if(width===innerWidth && innerWidth<=850)return;
+   clearTimeout(resizeTimer);
+   width=innerWidth;
+   resizeTimer=setTimeout(()=>gsap.matchMediaRefresh(),300);});
  addEventListener('load',()=>ScrollTrigger.refresh(),{once:true});
 })();

@@ -3,6 +3,18 @@ if(location.hash)history.scrollRestoration='manual';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let lenis = null, ctx = null;
+// Browser chrome changes the visual viewport on a swipe. Keep a single
+// scroll distance and section baseline until the device layout changes.
+let layoutWidth=innerWidth, layoutHeight=innerHeight;
+const touchLayout=()=>innerWidth<=850 && navigator.maxTouchPoints>0;
+function measureLayout(){
+ layoutWidth=innerWidth;
+ layoutHeight=innerHeight;
+ const root=document.documentElement;
+ if(touchLayout())root.style.setProperty('--home-screen',layoutHeight+'px');
+ else root.style.removeProperty('--home-screen');
+}
+measureLayout();
 // The glass and the collection share the same packshot and SVG silhouette.
 const pack=$('.hero-pack'), openingStage=$('.hero-stage'), photo=$('.hero-photo');
 // Fixed distribution across the textured glass. Keep type and fruit clear.
@@ -82,7 +94,7 @@ function animateOpening(tl){
    .addLabel('together').to({}, {duration: .3});
 }
 function buildMotion(){ctx?.revert();if(!window.gsap||!window.ScrollTrigger)return;gsap.set('.hero-copy,.hero-photo,.hero-bottom,.hero-shade,.hero-photo-caption',{clearProps:'all'});ctx=gsap.context(()=>{if(reduced.matches||document.documentElement.classList.contains('text-zoom'))return;
- if(window.Lenis){lenis=new Lenis({autoRaf:false,syncTouch:false,duration:1.0,anchors:false});lenis.on('scroll',ScrollTrigger.update);}
+ if(window.Lenis && !touchLayout()){lenis=new Lenis({autoRaf:false,syncTouch:false,duration:1.0,anchors:false});lenis.on('scroll',ScrollTrigger.update);}
  const tick=t=>lenis?.raf(t*1000);gsap.ticker.add(tick);
  document.documentElement.classList.add('motion-on');
  const mobile=innerWidth<=850;
@@ -91,8 +103,11 @@ function buildMotion(){ctx?.revert();if(!window.gsap||!window.ScrollTrigger)retu
  // On mobile the ribbon scrolls in the document directly above the ranges.
  // A separate ribbon animation is only needed when it sits inside the desktop pin.
  const heroScrollFactor=mobile?.55:.75,bandScrollFactor=band?.45:0,bandDelayFactor=band?.18:0;
- if(band)$('.hero-stage').append(band);
- const heroTimeline=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{id:'brand-aperture',trigger:'.hero',start:()=>`top ${parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav'))}px`,end:()=>'+='+Math.round(innerHeight*(heroScrollFactor+bandScrollFactor+bandDelayFactor)),pin:'.hero-stage',scrub:mobile?.66:.72,invalidateOnRefresh:true,anticipatePin:1,onUpdate:self=>{const openingProgress=self.progress*(heroScrollFactor+bandScrollFactor+bandDelayFactor)/heroScrollFactor;$('.hero-copy').inert=openingProgress>.18;$('.hero-bottom').inert=openingProgress>.18;}}});
+ if(band)openingStage.append(band);
+ // The browser owns mobile pinning. GSAP only scrubs the artwork.
+ const travel=()=>Math.round((mobile?layoutHeight:innerHeight)*(heroScrollFactor+bandScrollFactor+bandDelayFactor));
+ if(mobile)$('.hero').style.setProperty('--hero-travel',travel()+'px');
+ const heroTimeline=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{id:'brand-aperture',trigger:'.hero',start:()=>`top ${parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav'))}px`,end:()=>'+='+travel(),pin:mobile?false:openingStage,scrub:mobile?.25:.72,invalidateOnRefresh:true,anticipatePin:1,onUpdate:self=>{const openingProgress=self.progress*(heroScrollFactor+bandScrollFactor+bandDelayFactor)/heroScrollFactor;$('.hero-copy').inert=openingProgress>.18;$('.hero-bottom').inert=openingProgress>.18;}}});
  animateOpening(heroTimeline);
  if(band){
   const openingDuration=heroTimeline.duration();
@@ -102,14 +117,34 @@ function buildMotion(){ctx?.revert();if(!window.gsap||!window.ScrollTrigger)retu
    .to('.hero-photo-caption',{y:()=>-band.offsetHeight,duration:bandDuration,ease:'sine.inOut'},'ribbon');
  }
  window.vantoriText?.hero(heroTimeline);
- return()=>{document.documentElement.classList.remove('motion-on');if(band)bandParent.insertBefore(band,bandNext);$('.hero-copy').inert=false;$('.hero-bottom').inert=false;gsap.ticker.remove(tick);lenis?.off('scroll',ScrollTrigger.update);lenis?.destroy();lenis=null;};
+ return()=>{$('.hero').style.removeProperty('--hero-travel');document.documentElement.classList.remove('motion-on');if(band)bandParent.insertBefore(band,bandNext);$('.hero-copy').inert=false;$('.hero-bottom').inert=false;gsap.ticker.remove(tick);lenis?.off('scroll',ScrollTrigger.update);lenis?.destroy();lenis=null;};
 });ScrollTrigger.refresh();lenis?.resize();}
-if(window.gsap&&window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
+if(window.gsap&&window.ScrollTrigger){
+ gsap.registerPlugin(ScrollTrigger);
+ ScrollTrigger.config({ignoreMobileResize:true});
+}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href');const target=id==='#top'?document.body:$(id);if(!target)return;e.preventDefault();const offset=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav'));const top=id==='#top'?0:target.getBoundingClientRect().top+scrollY-offset;history.replaceState(null,'',id==='#top'?location.pathname:id);const focus=()=>{if(target!==document.body){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}};if(lenis)lenis.scrollTo(top,{onComplete:focus});else{window.scrollTo({top,behavior:reduced.matches?'instant':'smooth'});focus();}});
 const probe=document.createElement('i');probe.style.cssText='position:absolute;visibility:hidden;pointer-events:none;width:1rem;height:1px';document.body.append(probe);
 function textZoom(){const zoom=probe.getBoundingClientRect().width>=24;const before=document.documentElement.classList.contains('text-zoom');document.documentElement.classList.toggle('text-zoom',zoom);if(before!==zoom)buildMotion();}
 new ResizeObserver(textZoom).observe(probe);reduced.addEventListener('change',buildMotion);
-let resizeTimer,layoutWidth=innerWidth;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(layoutWidth!==innerWidth){layoutWidth=innerWidth;buildMotion();}else{window.ScrollTrigger?.refresh();lenis?.resize();}},180);});
+let resizeTimer;
+addEventListener('resize',()=>{
+ clearTimeout(resizeTimer);
+ resizeTimer=setTimeout(()=>{
+  const chromeOnly=touchLayout() && layoutWidth===innerWidth && Math.abs(innerHeight-layoutHeight)<layoutHeight*.25;
+  if(chromeOnly){
+   // The photo uses object-fit:cover. Recalculate its focal point without
+   // resetting other timelines or changing the length of the hero scroll.
+   const hero=window.ScrollTrigger?.getById('brand-aperture');
+   if(hero)hero.refresh();
+   return;
+  }
+  const rebuild=layoutWidth!==innerWidth || touchLayout();
+  measureLayout();
+  if(rebuild)buildMotion();
+  else {window.ScrollTrigger?.refresh();lenis?.resize();}
+ },180);
+});
 textZoom();buildMotion();if(document.fonts.status!=='loaded')document.fonts.ready.then(buildMotion);
 addEventListener('load',()=>{document.fonts.ready.then(()=>{
  window.ScrollTrigger?.refresh();

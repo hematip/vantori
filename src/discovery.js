@@ -45,6 +45,7 @@
     };
   }
 
+  const mobile = matchMedia('(max-width: 700px)');
   let cleanup = [];
   function updateMotion() {
     cleanup.forEach(stop => stop());
@@ -58,7 +59,7 @@
       threshold: .28, pending: 'waiting', active: 'entering', wrapper: link => link
     }));
     cleanup.push(watchEntrances(document.querySelectorAll('.takeover[data-reveal] > .shot-stage'), {
-      threshold: .65, delay: 150, pending: 'shot-pending', active: 'arrived',
+      threshold: mobile.matches ? .32 : .65, delay: mobile.matches ? 80 : 150, pending: 'shot-pending', active: 'arrived',
       wrapper: stage => stage.parentElement
     }));
     cleanup.push(watchEntrances(document.querySelectorAll('.shot-view[data-reveal] > .shot-art'), {
@@ -75,4 +76,5 @@
     updateMotion();
   }
   reducedMotion.addEventListener('change', updateMotion);
+  if (document.querySelector('.takeover')) mobile.addEventListener('change', updateMotion);
 })();

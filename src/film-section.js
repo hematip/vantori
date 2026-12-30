@@ -122,7 +122,7 @@
 
   let ticking = false;
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } }, { passive: true });
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(measure, 120); });
+  let rt; addEventListener('resize', () => { if (M && M.vw === document.documentElement.clientWidth && M.vw < 600) return; clearTimeout(rt); rt = setTimeout(measure, 120); });
   if (mqRM.addEventListener) mqRM.addEventListener('change', measure);
 
   loopBtn.addEventListener('click', () => {
