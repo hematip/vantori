@@ -134,3 +134,49 @@
   .series-intro p, .journal .excerpt p { max-width: 42ch; }
   .series-intro h2 { margin-inline: auto; transform-origin: center; }
 }
+
+/* Mobile screens fill the space below the header. Scroll tracks and
+   decorative strips keep their own length, while their content fills the view. */
+@media (max-width: 700px) {
+  :root {
+    --mobile-view: calc(100vh - var(--header));
+  }
+  @supports (height: 100dvh) {
+    :root { --mobile-view: calc(100dvh - var(--header)); }
+  }
+
+  .home-page :is(.hero-stage, .families, .vitamin-view, .takeover, .moment-chapter,
+    .series-banner, .goods-edit),
+  .film-section.is-static .fs-stage,
+  #find.has-retailer-picker > .world-wrap,
+  .day-layout, .journal-page, .invitation, .last-sip .wrap,
+  .goods-section, .vantori-series, .drink .story {
+    min-height: var(--mobile-view);
+    align-content: center;
+  }
+
+  .home-page .families {
+    display: grid;
+    grid-template-rows: auto 1fr 1fr;
+    align-content: stretch;
+  }
+  .home-page .moment-chapter, .drink .story { justify-content: center; }
+  .home-page .series-art { height: max(72vw, 42dvh); }
+  .home-page .series-banner { padding-top: max(calc(51vw + 12px), 31dvh); }
+  .cinema-live .world-hero .cinema-stage { height: var(--mobile-view); }
+  html:not(.cinema-live) .world-hero .day-scene { min-height: max(660px, var(--mobile-view)); }
+  #families { min-height: var(--mobile-view); }
+  .home-page .families-head { padding-block: 24px 12px; }
+  .home-page .family { align-content: center; padding-block: clamp(12px, 2svh, 22px); }
+  .home-page #moments .moment-chapter { padding-block: 18px; }
+  #moments.moments-stacked .moment-chapter {
+    top: min(var(--header), calc(100dvh - var(--moment-card-height)));
+  }
+  .home-page .quick-sips, .answers.wrap { padding-block: clamp(40px, 11vw, 64px); }
+  .day-layout, .journal-page, .invitation {
+    padding-block: clamp(24px, 3svh, 48px);
+  }
+}
+@media (max-width: 460px) {
+  .home-page .fan { height: clamp(120px, 17svh, 172px); margin-bottom: 8px; }
+}
